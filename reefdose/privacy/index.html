@@ -31,7 +31,7 @@
                 <a href="/">LynxApps</a><span>/</span><a href="/reefdose/">ReefDose</a><span>/</span><span>Privacy Policy</span>
             </div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Last updated: September 2026</p>
+            <p class="updated">Last updated: December 2026</p>
         </div>
     </section>
 
@@ -48,21 +48,21 @@
             <p>All reef tank content lives locally on your device in the app sandbox (SwiftData):</p>
             <ul>
                 <li><strong>Tank and parameter data:</strong> Tank name, volume, type, water parameters (calcium, alkalinity, magnesium, pH, salinity, temperature, and custom parameters), dosing records, and task schedules.</li>
-                <li><strong>Livestock inventory:</strong> Species, category, add date, care notes, and history -- stored locally, never uploaded.</li>
+                <li><strong>Livestock inventory:</strong> Species, category, add date, care notes, and history, stored locally and, if iCloud sync is on, in your own iCloud account.</li>
                 <li><strong>Journal and timeline:</strong> Free-text journal entries and timeline events stored in the app sandbox.</li>
                 <li><strong>Expense records:</strong> Amounts, categories, and notes stored locally.</li>
                 <li><strong>Settings:</strong> Language preference, currency, notification settings, and other app preferences stored in UserDefaults.</li>
             </ul>
 
-            <h2>3. iCloud Sync (Pro Feature)</h2>
-            <p>When you enable iCloud sync, ReefDose stores your tank data in your personal iCloud account using Apple's CloudKit private database. This data is:</p>
+            <h2>3. iCloud Sync</h2>
+            <p>When you are signed in to iCloud and ReefDose is allowed to use it, ReefDose stores your tank data in your personal iCloud account using Apple's CloudKit private database. This data is:</p>
             <ul>
                 <li>Stored in your iCloud account, encrypted by Apple</li>
                 <li>Accessible only to you on devices signed in to the same Apple ID</li>
                 <li>Not accessible by LynxApps</li>
                 <li>Governed by Apple's iCloud Privacy Policy</li>
             </ul>
-            <p>iCloud sync is optional -- you can use ReefDose entirely offline without it.</p>
+            <p>iCloud sync is optional: you can use ReefDose entirely offline without it.</p>
 
             <h2>4. Analytics and Crash Reporting</h2>
             <p>ReefDose uses Firebase (by Google) for two purposes in release builds:</p>
@@ -76,7 +76,7 @@
             <p>ReefDose may request the following permissions:</p>
             <ul>
                 <li><strong>Notifications:</strong> To send task reminders and re-engagement nudges. You control this in iOS Settings and can decline it during onboarding. Task reminder notifications are scheduled locally -- no server is involved.</li>
-                <li><strong>iCloud (CloudKit):</strong> To sync your tank data across devices (Pro feature). Enabled via iOS Settings.</li>
+                <li><strong>iCloud (CloudKit):</strong> To sync your tank data across devices. You can turn it off for ReefDose in iOS Settings.</li>
                 <li><strong>Spotlight indexing:</strong> To allow Siri Shortcuts and Spotlight search to surface your tanks. Index entries contain only tank names -- no parameter values.</li>
             </ul>
 
