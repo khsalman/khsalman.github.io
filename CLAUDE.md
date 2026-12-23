@@ -66,7 +66,7 @@ Each app gets a `data-theme="<key>"` attribute on `<html>`, which maps to CSS va
 ```css
 [data-theme="photo"]       { --g1:#6366f1; --g2:#8b5cf6; --accent:#6d5dfb; --accent-soft:#eef0ff; --accent-border:#e0e3ff; }
 [data-theme="pill"]        { --g1:#0ea5e9; --g2:#14b8a6; --accent:#0d9488; --accent-soft:#ecfeff; --accent-border:#cffafe; }
-[data-theme="receipt"]     { --g1:#f59e0b; --g2:#f97316; --accent:#ea7317; --accent-soft:#fff7ed; --accent-border:#fed7aa; }
+[data-theme="receipt"]     { --g1:#1B36B4; --g2:#0A66F0; --accent:#2447D9; --accent-soft:#EEF2FF; --accent-border:#C9D4FF; }
 [data-theme="vow"]         { --g1:#7c3aed; --g2:#db2777; --accent:#7c3aed; --accent-soft:#faf5ff; --accent-border:#e9d5ff; }
 [data-theme="mhp"]         { --g1:#0ea5e9; --g2:#06b6d4; --accent:#0284c7; --accent-soft:#cffafe; --accent-border:#a5f3fc; }
 [data-theme="inspectkit"]  { --g1:#1B4FBF; --g2:#00C4FF; --accent:#1B4FBF; --accent-soft:#E3F2FD; --accent-border:#90CAF9; }
