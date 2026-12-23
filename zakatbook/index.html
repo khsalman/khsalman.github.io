@@ -9,15 +9,15 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://khsalman.github.io/zakatbook/">
-    <meta property="og:title" content="Zakat Book: Zakat Calculator - Track &amp; Record Your Zakat">
+    <meta property="og:title" content="Zakat Book: Know your Zakat in minutes">
     <meta property="og:description" content="Work out your Zakat with live gold and silver prices, track every payment, and keep a clear record for every year and every person in your family.">
-    <meta property="og:image" content="https://khsalman.github.io/zakatbook/app-icon.jpg">
+    <meta property="og:image" content="https://khsalman.github.io/zakatbook/og.jpg">
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Zakat Book: Zakat Calculator">
     <meta name="twitter:description" content="Work out your Zakat with live gold and silver prices, track every payment, and keep a clear record for every year and every person in your family.">
-    <meta name="twitter:image" content="https://khsalman.github.io/zakatbook/app-icon.jpg">
+    <meta name="twitter:image" content="https://khsalman.github.io/zakatbook/og.jpg">
 
     <!-- Canonical + Schema -->
     <link rel="canonical" href="https://khsalman.github.io/zakatbook/">
@@ -37,71 +37,8 @@
 
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/zakatbook/zb.css?v=1">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
-    <style>
-        /* Screenshot gallery */
-        .screenshot-gallery {
-            display: flex;
-            gap: 16px;
-            overflow-x: auto;
-            padding: 8px 0 24px;
-            scroll-snap-type: x proximity;
-            -webkit-overflow-scrolling: touch;
-        }
-        .screenshot-gallery img {
-            height: 560px;
-            width: auto;
-            border-radius: 20px;
-            scroll-snap-align: start;
-            flex-shrink: 0;
-            box-shadow: 0 8px 32px rgba(0,0,0,.15);
-        }
-        .icon-hero {
-            width: 96px;
-            height: 96px;
-            border-radius: 22px;
-            box-shadow: 0 4px 20px rgba(0,0,0,.18);
-            margin-bottom: 20px;
-        }
-        .highlight-box {
-            background: var(--accent-soft);
-            border: 1px solid var(--accent-border);
-            border-radius: var(--radius);
-            padding: 28px 32px;
-            margin-bottom: 48px;
-        }
-        .feature-detail {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-            align-items: start;
-        }
-        @media (max-width: 768px) {
-            .feature-detail { grid-template-columns: 1fr; }
-            .screenshot-gallery img { height: 420px; }
-        }
-        .feature-list { list-style: none; padding: 0; margin: 0; }
-        .feature-list li { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); display: flex; gap: 10px; align-items: flex-start; }
-        .feature-list li:last-child { border-bottom: none; }
-        .feature-list li::before { content: "✓"; color: var(--accent); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
-        .gallery-wrap { padding: 0 max(24px, calc((100vw - 1200px)/2)); }
-        @media (max-width: 920px) { .icon-hero { margin-left: auto; margin-right: auto; } }
-        @media (max-width: 760px) { .gallery-wrap { padding: 0 16px; } .highlight-box { padding: var(--space-5); margin-bottom: var(--space-8); } }
-        .feature-detail h3 { margin-bottom: var(--space-4); font-size: var(--text-xl); }
-        .feature-detail > div > p { color: var(--ink-2); margin-bottom: var(--space-5); }
-        .band-soft { background: var(--accent-soft); border-top: 1px solid var(--accent-border); border-bottom: 1px solid var(--accent-border); }
-        .lang-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-        .lang-list li { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 12px; text-align: center; }
-        .lang-list strong { display: block; color: var(--ink); font-size: var(--text-md); }
-        .lang-list span { font-size: var(--text-sm); color: var(--muted); }
-        @media (max-width: 760px) { .lang-list { grid-template-columns: repeat(2, 1fr); } }
-        .price-note { text-align: center; font-size: var(--text-sm); color: var(--muted); margin: 24px auto 0; max-width: 70ch; }
-        .privacy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
-        .privacy-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; text-align: center; }
-        .privacy-card .p-icon { font-size: 32px; margin-bottom: 12px; }
-        .privacy-card h4 { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
-        .privacy-card p { font-size: 13px; color: var(--ink-2); margin: 0; }
-    </style>
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -111,6 +48,7 @@
             <button class="nav-toggle" aria-label="Menu">☰</button>
             <nav class="nav">
                 <a href="/" class="muted">← All apps</a>
+                <a href="#calculator">Calculator</a>
                 <a href="#features">Features</a>
                 <a href="#pricing">Pricing</a>
                 <a href="/zakatbook/support/">Support</a>
@@ -120,415 +58,184 @@
     </header>
 
     <!-- Hero -->
-    <section id="main" class="hero">
-        <div class="container hero-grid">
+    <section id="main" class="zb-hero">
+        <div class="container">
+            <div class="zb-copy">
+                <div class="zb-app"><img src="/zakatbook/icon.webp" width="60" height="60" alt=""><span>Zakat Book for iPhone and iPad</span></div>
+                <h1>Know your Zakat in minutes.</h1>
+                <p class="lead">Add what you own. Zakat Book checks it against the nisab with live gold and silver prices, works out the 2.5%, and keeps track until it is paid.</p>
+                <div class="zb-actions">
+                    <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-gold btn-lg" target="_blank" rel="noopener">Download on the App Store</a>
+                    <a href="#calculator" class="btn btn-on-dark btn-lg">Try the calculator</a>
+                </div>
+                <p class="zb-facts">Free to start. No account. In 10 languages.</p>
+            </div>
+            <div class="zb-arch">
+                <svg viewBox="0 0 500 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E3A1"/><stop offset=".5" stop-color="#D0982A"/><stop offset="1" stop-color="#F0D27E"/></linearGradient>
+                        <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B8A5C"/><stop offset="1" stop-color="#063A28"/></linearGradient>
+                        <pattern id="st" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 4l8 18 18 8-18 8-8 18-8-18-18-8 18-8zM15 15h30v30H15z" fill="none" stroke="#fff" stroke-opacity=".11"/></pattern>
+                    </defs>
+                    <path id="arch" d="M24 680V262c0-58 36-80 82-104 62-32 122-66 144-140 22 74 82 108 144 140 46 24 82 46 82 104v418z" fill="url(#em)" stroke="url(#au)" stroke-width="7"/>
+                    <path d="M40 680V266c0-48 30-68 74-91 58-30 112-60 136-120 24 60 78 90 136 120 44 23 74 43 74 91v414z" fill="url(#st)" stroke="url(#au)" stroke-width="1.5"/>
+                </svg>
+                <div class="ph"><img src="/zakatbook/screens/year.webp" width="640" height="1391" alt="Zakat Book showing the Zakat due for a year, 88 percent paid, with the wealth compared to the nisab"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="zb-sec zb-pale" id="calculator">
+        <div class="container">
+            <h2>Work out your Zakat now</h2>
+            <p class="zb-intro">These are example amounts. Type over them with your own and the answer changes as you go.</p>
+            <div class="zb-calc">
+                <form id="zb-form" class="zb-form" autocomplete="off">
+                    <div><label for="cur">Currency</label><select id="cur"><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option><option>PKR</option><option>INR</option><option>BDT</option><option>SAR</option><option>AED</option><option>IDR</option><option>MYR</option><option>TRY</option></select></div>
+                    <fieldset><legend>Nisab</legend><div class="zb-seg">
+                        <label><input type="radio" name="nisab" value="gold" checked><span>Gold, 85 g</span></label>
+                        <label><input type="radio" name="nisab" value="silver"><span>Silver, 595 g</span></label></div></fieldset>
+                    <div><label for="cash">Cash and savings</label><input id="cash" type="number" inputmode="decimal" min="0" step="any" value="12000"></div>
+                    <div><label for="invest">Investments, crypto, business</label><input id="invest" type="number" inputmode="decimal" min="0" step="any" value="6500"></div>
+                    <div class="wide"><label for="gold">Gold, by weight</label><div class="zb-pair"><input id="gold" type="number" inputmode="decimal" min="0" step="any" value="40">
+                        <select id="gunit" aria-label="Gold weight unit"><option value="g">grams</option><option value="tola">tola</option></select>
+                        <select id="karat" aria-label="Gold karat"><option value="24">24K</option><option value="22" selected>22K</option><option value="21">21K</option><option value="18">18K</option></select></div></div>
+                    <div class="wide"><label for="silver">Silver, by weight</label><div class="zb-pair two"><input id="silver" type="number" inputmode="decimal" min="0" step="any" value="0">
+                        <select id="sunit" aria-label="Silver weight unit"><option value="g">grams</option><option value="tola">tola</option></select></div></div>
+                    <div class="wide"><label for="debts">Debts you owe</label><input id="debts" type="number" inputmode="decimal" min="0" step="any" value="1800"></div>
+                    <details class="wide zb-prices" id="prices"><summary id="stamp">Loading today's metal prices</summary><div>
+                        <div><label for="pgold">Pure gold, per gram</label><input id="pgold" type="number" inputmode="decimal" min="0" step="any"></div>
+                        <div><label for="psilver">Pure silver, per gram</label><input id="psilver" type="number" inputmode="decimal" min="0" step="any"></div></div></details>
+                </form>
+                <div class="zb-out">
+                    <span class="lbl">Zakat due</span>
+                    <output class="zb-due" id="due" for="cash invest gold silver debts" aria-live="polite">$0.00</output>
+                    <p class="zb-verdict" id="verdict"></p>
+                    <div class="zb-bar" aria-hidden="true"><i id="bar"></i><b></b></div>
+                    <dl class="zb-sum"><div><dt>Your wealth, less debts</dt><dd id="wealth">-</dd></div><div><dt>Nisab</dt><dd id="nis">-</dd></div></dl>
+                    <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-gold btn-lg" target="_blank" rel="noopener">Keep a record in the app</a>
+                </div>
+            </div>
+            <p class="zb-small">Worked out in your browser. Nothing you type here is saved or sent. Include only what you consider zakatable. This is an estimate, not a religious ruling, so ask a scholar you trust when you are unsure.</p>
+            <noscript><p class="zb-small">The calculator needs JavaScript. The app does the same sums with live prices.</p></noscript>
+        </div>
+    </section>
+
+    <!-- Years -->
+    <section class="zb-sec" id="features">
+        <div class="container zb-split">
             <div>
-                <img src="/zakatbook/ZakatBook-icon.png" alt="Zakat Book: Zakat Calculator app icon" class="icon-hero">
-                <span class="eyebrow">☽ Zakat Calculator &amp; Tracker</span>
-                <h1>Calculate your Zakat. <span class="gradient-text">Track every payment.</span> Keep your history.</h1>
-                <p class="lead">Add what you own and Zakat Book compares it with the Nisab using live gold and silver prices, then works out the 2.5%. Record each payment until your Zakat is complete, for you and your whole family. No account, and your records stay on your device and in your own iCloud.</p>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-primary" target="_blank" rel="noopener">Download on App Store</a>
-                    <a href="/zakatbook/support/" class="btn btn-ghost">Support</a>
-                </div>
-                <div class="hero-meta">
-                    <div><div class="m-val gradient-text">10</div><div class="m-lbl">Languages</div></div>
-                    <div><div class="m-val gradient-text">Live</div><div class="m-lbl">Gold &amp; silver prices</div></div>
-                    <div><div class="m-val gradient-text">Free</div><div class="m-lbl">to get started</div></div>
-                </div>
+                <h2>Every year on record, until it is paid</h2>
+                <p class="zb-intro">Zakat is rarely one payment. Each year keeps its assets, its calculation and everything you have given towards it.</p>
+                <dl class="zb-points">
+                    <div><dt>Pay in parts</dt><dd>Log the amount, date, recipient and method. The ring fills as you pay, and what is left is always in view.</dd></div>
+                    <div><dt>Keep the proof</dt><dd>Attach a photo of the receipt to a payment.</dd></div>
+                    <div><dt>Start next year in one tap</dt><dd>Your assets carry over, so you only update what changed.</dd></div>
+                    <div><dt>Never miss your date</dt><dd>Hijri and Gregorian dates side by side, with reminders before, on and after the day.</dd></div>
+                </dl>
             </div>
-            <div class="hero-visual">
-                <div class="device">
-                    <div class="device-screen">
-                        <div class="d-icon"><img src="/zakatbook/ZakatBook-icon.png" alt=""></div>
-                        <div class="d-title">Zakat Book</div>
-                        <div class="d-sub">Zakat Calculator &amp; Tracker</div>
-                    </div>
-                    <div class="device-float f1"><span class="dot">🪙</span> Live gold price</div>
-                    <div class="device-float f2"><span class="dot">✅</span> Zakat due calculated</div>
-                </div>
+            <div class="ph"><img src="/zakatbook/screens/years.webp" width="640" height="1391" loading="lazy" alt="The Zakat Years list with paid and remaining amounts for each Hijri year"></div>
+        </div>
+    </section>
+
+    <!-- Prices -->
+    <section class="zb-sec zb-pale">
+        <div class="container zb-price">
+            <div class="zb-pricecard"><img src="/zakatbook/screens/price-update.webp" width="900" height="636" loading="lazy" alt="The app showing how today's prices would change a Zakat amount from 1,580.80 to 1,573.99 dollars, with an Update Zakat button"></div>
+            <div>
+                <h2>Gold moved. Your Zakat might have too.</h2>
+                <p class="zb-intro">A metal price is used only when two independent sources agree, and the app shows when it was confirmed. If new prices would change your Zakat, you see before and after, then decide.</p>
+                <p class="zb-intro">Gold and silver are valued by weight and purity, from 24K to 18K. Past your due date? Use the prices from that day.</p>
             </div>
         </div>
     </section>
 
-    <!-- Screenshots -->
-    <section class="section-sm" style="overflow:hidden;">
+    <!-- Report -->
+    <section class="zb-report">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">App Screenshots</span>
-                <h2>See Zakat Book in action</h2>
+            <div class="txt">
+                <h2>A Zakat report worth keeping</h2>
+                <p>Every asset, each step of the calculation, all your payments and their receipts, in one PDF for your files or your family.</p>
+                <p class="pro">Preview it free for any year. Save, share or print it with Premium.</p>
             </div>
+            <div class="zb-page"><img src="/zakatbook/screens/report.webp" width="900" height="1278" loading="lazy" alt="Cover page of a Zakat report showing the amount due, wealth, nisab, assets, payments and receipts"></div>
         </div>
-        <div class="gallery-wrap">
-            <div class="screenshot-gallery">
-                <img src="/zakatbook/screenshots/zakat-years.jpg" width="720" height="1558" loading="lazy" alt="Zakat Book on iPhone: the Zakat years list with paid and remaining amounts for each year">
-                <img src="/zakatbook/screenshots/assets.jpg" width="720" height="1558" loading="lazy" alt="Zakat Book on iPhone: choosing an asset category such as cash, gold, silver, investments or crypto">
-                <img src="/zakatbook/screenshots/family.jpg" width="720" height="1558" loading="lazy" alt="Zakat Book on iPhone: separate Zakat records for each family member">
-                <img src="/zakatbook/screenshots/analytics.jpg" width="720" height="1558" loading="lazy" alt="Zakat Book on iPhone: analytics with lifetime totals and trends">
+    </section>
+
+    <!-- Family -->
+    <section class="zb-sec">
+        <div class="container">
+            <h2>For the whole family</h2>
+            <div class="zb-family">
+                <div class="zb-tile"><h3>A separate record for each person</h3><p>Yourself, your spouse, your parents, your children. Their own years, assets and payments, never mixed up.</p><div class="ph"><img src="/zakatbook/screens/people.webp" width="640" height="1391" loading="lazy" alt="The People screen with Zakat records for Adam, Sara and Yusuf"></div></div>
+                <div class="zb-tile"><h3>See who your Zakat reached</h3><p>Save the people and charities you give to, grouped by the eight categories in Qur'an 9:60.</p><div class="ph"><img src="/zakatbook/screens/recipients.webp" width="640" height="1391" loading="lazy" alt="The Recipients screen with total given and payments to each recipient"></div></div>
             </div>
         </div>
     </section>
 
-    <!-- Why Zakat Book -->
-    <section class="section" id="features">
+    <!-- Privacy and languages -->
+    <section class="zb-sec zb-pale">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Built for Muslims</span>
-                <h2>Your Zakat, organized year after year</h2>
-                <p>Instead of starting from scratch every year, keep your assets, calculation, payments and remaining balance together in one private place.</p>
-            </div>
-            <div class="grid grid-3">
-                <div class="feature reveal">
-                    <div class="f-icon">🪙</div>
-                    <h3>Live Gold &amp; Silver Prices</h3>
-                    <p>A metal price is used only when two independent sources agree, and the app shows who confirmed it and when. You can always type your own price instead.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🧮</div>
-                    <h3>A Calculation You Can Check</h3>
-                    <p>A step by step breakdown shows your assets, your debts, the Nisab comparison and the 2.5%, so you can see exactly how the amount was worked out.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">📋</div>
-                    <h3>Every Payment Recorded</h3>
-                    <p>Log the amount, date, recipient, method and notes, and attach a receipt photo. Pay in parts and always see what is paid and what is left.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">👨‍👩‍👧</div>
-                    <h3>Zakat for the Whole Family</h3>
-                    <p>Keep separate records for yourself, your spouse, your parents or your children. Each person has their own years, assets and payments.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🕌</div>
-                    <h3>Recipients in One Place</h3>
-                    <p>Save mosques, charities and people for quick entry, grouped by the eight categories of Zakat recipients in Qur'an 9:60, and see how much each has received.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🔔</div>
-                    <h3>Never Miss Your Hawl</h3>
-                    <p>A countdown to your Zakat due date, Hijri and Gregorian dates side by side, and reminders before the date, on the day, and after it if Zakat is still unpaid.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Zakat Calculation Detail -->
-    <section class="section">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Zakat Calculation</span>
-                <h2>Clear numbers, and your choice of what counts</h2>
-                <p>Zakat Book does not follow a single school of thought or decide what is zakatable. You add the assets you consider zakatable, and it does the math.</p>
-            </div>
-            <div class="feature-detail reveal">
+            <div class="zb-private">
+                <h2>Your wealth is nobody else's business</h2>
                 <div>
-                    <h3>Nisab, gold and silver</h3>
-                    <p>Choose the Gold (85g) or Silver (595g) Nisab. The threshold is worked out in your own currency from today's prices.</p>
-                    <ul class="feature-list">
-                        <li>Gold karat: 24K, 22K, 21K, 18K or custom</li>
-                        <li>Silver fineness: 999, 925 or 900</li>
-                        <li>Gold and silver jewellery valued by weight</li>
-                        <li>Update a year to today's prices, with a before and after comparison</li>
-                        <li>Past your due date? Use the prices from that day</li>
-                        <li>Assets in other currencies, converted at the day's rate</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Nine asset categories</h3>
-                    <p>Add only the categories that apply to you.</p>
-                    <ul class="feature-list">
-                        <li>Cash and savings</li>
-                        <li>Gold</li>
-                        <li>Silver</li>
-                        <li>Other precious metals</li>
-                        <li>Investments and stocks</li>
-                        <li>Cryptocurrency</li>
-                        <li>Business assets and inventory</li>
-                        <li>Property</li>
-                        <li>Debts you owe (deducted)</li>
-                    </ul>
+                    <p>Your records stay on your device and in your own iCloud. There is no account, and we have no server that holds them.</p>
+                    <p>Lock the app with Face ID, hide every amount with one tap, and keep using it offline. iCloud sync is free, and you can turn it off.</p>
+                    <p>The app does not decide what is zakatable or follow one school of thought. You choose what to include and which nisab to use. <a href="/zakatbook/privacy/">Read the privacy policy</a></p>
                 </div>
             </div>
+            <div class="zb-langs"><span lang="en">English</span><span lang="ar">العربية</span><span lang="ur">اردو</span><span lang="id">Bahasa Indonesia</span><span lang="tr">Türkçe</span><span lang="bn">বাংলা</span><span lang="fr">Français</span><span lang="ms">Bahasa Melayu</span><span lang="ru">Русский</span><span lang="de">Deutsch</span></div>
+            <p>The whole app and the report, in 10 languages. Arabic and Urdu read right to left.</p>
         </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section" id="how">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">How It Works</span>
-                <h2>From your assets to a completed Zakat</h2>
-                <p>Three steps for your first year. After that, Start Next Year carries your assets forward.</p>
-            </div>
-            <div class="steps">
-                <div class="step reveal">
-                    <h3>Create your Zakat year</h3>
-                    <p>Pick the Hijri year and your due date. The Nisab price is filled in for you when live prices are available.</p>
-                </div>
-                <div class="step reveal">
-                    <h3>Add what you own</h3>
-                    <p>Enter cash, gold by weight and karat, investments and more. You see how each asset changes your Zakat before you save it.</p>
-                </div>
-                <div class="step reveal">
-                    <h3>Record what you pay</h3>
-                    <p>Log each payment until the year is complete. If you pay more than you owe, the extra is kept separately as Sadaqah.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Report, analytics, sync -->
-    <section class="section">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Records You Can Keep</span>
-                <h2>See the full picture of your Zakat</h2>
-                <p>A report for your files, trends over the years, and your records on all your devices.</p>
-            </div>
-            <div class="grid grid-3">
-                <div class="feature reveal">
-                    <div class="f-icon">📄</div>
-                    <h3>Zakat Report PDF</h3>
-                    <p>Every asset, the full calculation, each payment and its receipt in one report. Preview it free for any year. Save, share or print it with Premium.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">📊</div>
-                    <h3>Analytics &amp; CSV Export</h3>
-                    <p>See your wealth, Zakat due and payments across the years with clear charts, and export your data as CSV. Available with Premium.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">☁️</div>
-                    <h3>Free iCloud Sync</h3>
-                    <p>Keep your records up to date across your iPhone and iPad through your own Apple Account. Free for everyone, and you can turn it off in Settings.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Coming in the next update (after 9.0): when it is live, change the heading and drop the "next update" notes on this page, support and the gold guide -->
-    <section class="section" id="next">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Coming in the Next Update</span>
-                <h2>Know your Zakat in minutes, with no ads</h2>
-                <p>These are finished and on their way. The free plan also grows from 5 to 10 assets per year, and setup is shorter and shows your own Zakat first.</p>
-            </div>
-            <div class="grid grid-3">
-                <div class="feature reveal">
-                    <div class="f-icon">🚫</div>
-                    <h3>No Ads, for Anyone</h3>
-                    <p>Every ad is gone, on the free plan too. So are the ad services behind them and the tracking question.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">⚡</div>
-                    <h3>Quick Calculate</h3>
-                    <p>Cash, gold, silver, investments and debts on one page, with a live total. Nothing is saved unless you choose to save it.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">⚖️</div>
-                    <h3>Tola or Grams</h3>
-                    <p>Enter gold and silver in the unit you use. One tola is counted as 11.66 grams, and the app tells you so.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">📈</div>
-                    <h3>Stocks &amp; Pensions</h3>
-                    <p>Count the full value of an investment or only the share you choose, such as 25% or 30%.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🗓️</div>
-                    <h3>Payment Plan</h3>
-                    <p>Pick a finish date and see how much to pay each month. Zakat left from earlier years stays in view too.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">💡</div>
-                    <h3>Help With Sources</h3>
-                    <p>Short help in every asset category, and the sources behind the nisab and the 2.5%, with links you can open.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Privacy -->
-    <section class="section band-soft">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Private by Design</span>
-                <h2>Your Zakat information is yours</h2>
-                <p>Your Zakat records contain sensitive financial information. Zakat Book keeps them on your device and in your own iCloud. We have no server that holds them, and we cannot see them.</p>
-            </div>
-            <div class="privacy-grid reveal">
-                <div class="privacy-card">
-                    <div class="p-icon">🚫</div>
-                    <h4>No Account Required</h4>
-                    <p>Open the app and get started immediately - no sign-up, no email, no password.</p>
-                </div>
-                <div class="privacy-card">
-                    <div class="p-icon">📵</div>
-                    <h4>Works Offline</h4>
-                    <p>Manage all your records without a connection. Live prices refresh when you are online.</p>
-                </div>
-                <div class="privacy-card">
-                    <div class="p-icon">📱</div>
-                    <h4>On-Device Storage</h4>
-                    <p>Your financial records are stored on your device - no server required to manage your Zakat.</p>
-                </div>
-                <div class="privacy-card">
-                    <div class="p-icon">🔒</div>
-                    <h4>Face ID &amp; Touch ID</h4>
-                    <p>Turn on App Lock to protect your records when you open the app.</p>
-                </div>
-                <div class="privacy-card">
-                    <div class="p-icon">☁️</div>
-                    <h4>Your Own iCloud</h4>
-                    <p>Sync goes through your Apple Account only. Turn it off in Settings if you prefer.</p>
-                </div>
-                <div class="privacy-card">
-                    <div class="p-icon">🙈</div>
-                    <h4>Hide Amounts</h4>
-                    <p>Hide every personal amount on screen with one tap, for when someone is next to you.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Languages -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">10 Languages</span>
-                <h2>Use Zakat Book in your language</h2>
-                <p>The whole app and the Zakat report are translated. Arabic and Urdu read right to left, and you can switch at any time in Settings.</p>
-            </div>
-            <ul class="lang-list reveal">
-                <li><strong>English</strong><span>English</span></li>
-                <li><strong>العربية</strong><span>Arabic</span></li>
-                <li><strong>اردو</strong><span>Urdu</span></li>
-                <li><strong>Indonesia</strong><span>Indonesian</span></li>
-                <li><strong>Türkçe</strong><span>Turkish</span></li>
-                <li><strong>বাংলা</strong><span>Bengali</span></li>
-                <li><strong>Français</strong><span>French</span></li>
-                <li><strong>Melayu</strong><span>Malay</span></li>
-                <li><strong>Русский</strong><span>Russian</span></li>
-                <li><strong>Deutsch</strong><span>German</span></li>
+    <!-- Coming after 9.0. When it is live: move these into the page as current, and update the free plan below, support and the gold guide -->
+    <section class="zb-sec" id="next">
+        <div class="container zb-next">
+            <div><h2>In the next update</h2><p class="zb-intro">Finished, and coming to everyone, on the free plan too.</p></div>
+            <ul>
+                <li><strong>No ads</strong><span>All ads are gone, for everyone.</span></li>
+                <li><strong>10 free assets</strong><span>Twice as many per year on the free plan.</span></li>
+                <li><strong>Quick Calculate</strong><span>Work out your Zakat on one page, and save it only if you want to.</span></li>
+                <li><strong>Tola</strong><span>Enter gold and silver in tola or grams.</span></li>
+                <li><strong>Stocks and pensions</strong><span>Count the full value or only the share you choose.</span></li>
+                <li><strong>Payment plan</strong><span>Pick a finish date and see what to pay each month.</span></li>
+                <li><strong>Help with sources</strong><span>Short answers for every asset, with links to where they come from.</span></li>
             </ul>
         </div>
     </section>
 
-    <!-- Comparison table -->
-    <section class="section" id="pricing">
+    <!-- Pricing -->
+    <section class="zb-sec zb-pale" id="pricing">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">What's Included</span>
-                <h2>Start free. Unlock more when you need it.</h2>
-                <p>Track a full Zakat year for free. Go Premium for more years, more assets, and a report you can save and share.</p>
+            <h2>Free for your first year</h2>
+            <p class="zb-intro">Go Premium when you want more years, more people, or a report to save.</p>
+            <div class="zb-plans">
+                <div class="zb-plan"><h3>Free</h3>
+                    <ul><li>1 Zakat year with up to 5 assets</li><li>Unlimited payments, 1 receipt photo</li><li>Live gold and silver prices</li><li>Reminders, recipients and iCloud sync</li><li>Report preview</li><li>Includes ads until the next update</li></ul>
+                    <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-soft" target="_blank" rel="noopener">Download free</a></div>
+                <div class="zb-plan prem"><h3>Premium</h3>
+                    <ul><li>Unlimited Zakat years, for everyone in the family</li><li>Unlimited assets</li><li>A receipt photo on every payment</li><li>Save, share and print the report</li><li>Charts and trends across years</li><li>CSV export, and no ads</li></ul>
+                    <dl class="zb-buy">
+                        <div><dt>Lifetime</dt><dd class="amt">$29.99</dd><dd class="per">Pay once</dd></div>
+                        <div><dt>Yearly</dt><dd class="amt">$19.99</dd><dd class="per">Per year</dd></div>
+                        <div><dt>Monthly</dt><dd class="amt">$2.99</dd><dd class="per">Per month</dd></div>
+                    </dl>
+                    <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-gold" target="_blank" rel="noopener">Get Zakat Book</a></div>
             </div>
-            <div class="table-wrap reveal">
-                <table class="comp-table">
-                    <thead>
-                        <tr>
-                            <th>Feature</th>
-                            <th>Free</th>
-                            <th>Premium</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Zakat years</td><td class="yes">1</td><td class="yes">Unlimited</td></tr>
-                        <tr><td>Assets per year</td><td class="yes">Up to 5 *</td><td class="yes">Unlimited</td></tr>
-                        <tr><td>Payments</td><td class="yes">Unlimited</td><td class="yes">Unlimited</td></tr>
-                        <tr><td>Receipt photos</td><td class="yes">1</td><td class="yes">Every payment</td></tr>
-                        <tr><td>Live gold &amp; silver prices</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Family profiles</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Recipients</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Zakat reminders</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>iCloud sync</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>10 languages</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Zakat report PDF</td><td class="yes">Preview</td><td class="yes">Save, share &amp; print</td></tr>
-                        <tr><td>Analytics &amp; trends</td><td class="no">✗</td><td class="yes">✓</td></tr>
-                        <tr><td>CSV export</td><td class="no">✗</td><td class="yes">✓</td></tr>
-                        <tr><td>Ads</td><td class="yes">Shown *</td><td class="yes">None</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="price-note">* In the current version, 9.0. From the next update the free plan has up to 10 assets per year, and nobody sees ads.</p>
+            <p class="zb-small">US prices. The App Store shows your local price before you buy. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</p>
         </div>
     </section>
 
-    <!-- Pricing cards -->
-    <section class="section">
+    <!-- Closing -->
+    <section class="zb-end">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Pricing</span>
-                <h2>Simple, transparent pricing</h2>
-                <p>Every plan unlocks the same Premium features. Pay once, or subscribe and cancel anytime.</p>
-            </div>
-            <div class="pricing reveal">
-                <div class="price-card">
-                    <h3>Free</h3>
-                    <div class="amount">$0</div>
-                    <div class="per">Forever</div>
-                    <ul>
-                        <li>1 Zakat year with up to 5 assets</li>
-                        <li>Unlimited payments</li>
-                        <li>Live gold and silver prices</li>
-                        <li>Reminders and iCloud sync</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-soft" target="_blank" rel="noopener">Download Free</a>
-                </div>
-                <div class="price-card featured">
-                    <div class="tag-pop">Pay once</div>
-                    <h3>Lifetime</h3>
-                    <div class="amount">$29.99</div>
-                    <div class="per">One-time purchase</div>
-                    <ul>
-                        <li>All Premium features</li>
-                        <li>Pay once, keep it</li>
-                        <li>No renewals</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-primary" target="_blank" rel="noopener">Get Zakat Book</a>
-                </div>
-                <div class="price-card">
-                    <h3>Yearly</h3>
-                    <div class="amount">$19.99</div>
-                    <div class="per">Per year</div>
-                    <ul>
-                        <li>All Premium features</li>
-                        <li>Renews every year</li>
-                        <li>Cancel anytime</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-soft" target="_blank" rel="noopener">Get Zakat Book</a>
-                </div>
-                <div class="price-card">
-                    <h3>Monthly</h3>
-                    <div class="amount">$2.99</div>
-                    <div class="per">Per month</div>
-                    <ul>
-                        <li>All Premium features</li>
-                        <li>Renews every month</li>
-                        <li>Cancel anytime</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-soft" target="_blank" rel="noopener">Get Zakat Book</a>
-                </div>
-            </div>
-            <p class="price-note">US prices. Your local price is shown in the App Store before you buy. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.</p>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="cta reveal">
-                <h2>Download Zakat Book: Zakat Calculator on the App Store</h2>
-                <p>For iPhone and iPad with iOS 18 or later. Free to start, no account needed.</p>
-                <div style="display:flex;justify-content:center;margin:8px 0 28px;">
-                    <div class="qr">
-                        <img src="/zakatbook/appstore-qr.svg" alt="Scan to download Zakat Book: Zakat Calculator on the App Store">
-                        <span>Scan with your iPhone camera</span>
-                    </div>
-                </div>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-white" target="_blank" rel="noopener">Download on App Store</a>
-                    <a href="/zakatbook/support/" class="btn btn-on-dark">Support &amp; FAQ</a>
-                </div>
+            <h2>Start with this year's Zakat.</h2>
+            <p>For iPhone and iPad with iOS 18 or later.</p>
+            <div class="row">
+                <a href="https://apps.apple.com/us/app/zakat-book-zakat-calculator/id6789597763" class="btn btn-gold btn-lg" target="_blank" rel="noopener">Download on the App Store</a>
+                <div class="code"><img src="/zakatbook/appstore-qr.svg" alt="QR code for Zakat Book on the App Store" loading="lazy"><span>Or scan with your iPhone camera</span></div>
             </div>
         </div>
     </section>
@@ -544,6 +251,7 @@
                 <div class="footer-col">
                     <h4>Zakat Book</h4>
                     <a href="/zakatbook/">Overview</a>
+                    <a href="/zakatbook/#calculator">Zakat calculator</a>
                     <a href="/zakatbook/#features">Features</a>
                     <a href="/zakatbook/#pricing">Pricing</a>
                     <a href="/zakatbook/guides/zakat-on-gold/">Zakat on gold guide</a>
@@ -570,5 +278,6 @@
     </footer>
 
     <script src="/assets/js/lynx.js"></script>
+    <script src="/zakatbook/zb.js?v=1"></script>
 </body>
 </html>
