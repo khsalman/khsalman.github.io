@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - Zakat Book: Zakat Calculator</title>
-    <meta name="description" content="Privacy Policy for Zakat Book: Zakat Calculator by LynxApps. Your Zakat data stays on your device - always. No account required, works offline.">
+    <meta name="description" content="Privacy Policy for Zakat Book: Zakat Calculator by LynxApps. Your Zakat records stay on your device and in your own iCloud. No account required.">
     <link rel="canonical" href="https://khsalman.github.io/zakatbook/privacy/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
     <link rel="stylesheet" href="/assets/css/lynx.css">
@@ -31,90 +31,91 @@
                 <a href="/">LynxApps</a><span>/</span><a href="/zakatbook/">Zakat Book</a><span>/</span><span>Privacy Policy</span>
             </div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Last updated: July 2026</p>
+            <p class="updated">Last updated: December 23, 2026</p>
         </div>
     </section>
 
     <main id="main" class="doc-body">
         <div class="container-doc">
             <div class="callout">
-                <p><strong>Your Zakat data is private.</strong> Zakat Book stores everything - years, assets, payments, and recipients - locally on your device. We do not collect, transmit, or store your financial data on any server.</p>
+                <p><strong>Your Zakat records are private.</strong> Zakat Book keeps your years, assets, payments, people and recipients on your device and, if iCloud sync is on, in your own iCloud account. LynxApps has no server that holds them and cannot see them.</p>
             </div>
 
-            <h2>1. Data We Don't Collect</h2>
+            <h2>1. What We Never Collect</h2>
             <p>Zakat Book does not:</p>
             <ul>
-                <li>Transmit your Zakat years, asset values, or payment history to any server</li>
-                <li>Create or require user accounts</li>
-                <li>Sell or share your personal or financial information with third parties</li>
-                <li>Access your contacts beyond optional import you explicitly initiate</li>
-                <li>Store your data outside your device or your personal iCloud account</li>
+                <li>Send your Zakat years, asset values, payment amounts, names, notes or receipt photos to LynxApps or to analytics or advertising services</li>
+                <li>Create or require a user account</li>
+                <li>Sell your personal or financial information</li>
+                <li>Read your contacts or your location</li>
             </ul>
 
             <h2>2. Data Stored on Your Device</h2>
-            <p>All data lives in SwiftData on your device:</p>
             <ul>
-                <li><strong>Zakat years:</strong> Hawl dates, nisab standard, metal prices, year status, and notes you enter</li>
-                <li><strong>Assets:</strong> Category, value, weight (for metals), and description - stored locally only</li>
+                <li><strong>Zakat years:</strong> Due dates, nisab standard, metal prices and notes</li>
+                <li><strong>Assets:</strong> Category, name, value, weight and purity (for metals), currency and notes</li>
                 <li><strong>Payments:</strong> Amount, date, recipient name, payment method, notes, and any receipt photo you attach</li>
-                <li><strong>Recipients:</strong> Saved recipient names and categories you add for reuse</li>
-                <li><strong>People:</strong> Names and relationships for multi-person Zakat tracking</li>
-                <li><strong>Settings:</strong> Language preference, currency, nisab standard, and notification preferences</li>
+                <li><strong>Recipients:</strong> Names, categories and notes you save for reuse</li>
+                <li><strong>People:</strong> Names, relationships and optional photos for family tracking</li>
+                <li><strong>Settings:</strong> Language, currency, nisab standard, notification and privacy preferences</li>
             </ul>
+            <p>The app also keeps a few backup copies of its own database on your device, so your records can be recovered if something goes wrong. They are removed when you delete the app.</p>
 
-            <h2>3. iCloud Sync (Premium)</h2>
-            <p>Premium subscribers may enable iCloud sync. When enabled, your Zakat data syncs via CloudKit to your personal iCloud account - the same account you use for all Apple services. LynxApps never has access to your iCloud data. iCloud sync is optional and off by default; you can disable it at any time in Settings.</p>
+            <h2>3. iCloud Sync</h2>
+            <p>iCloud sync is free. When it is on, your records, including receipt photos, sync through Apple's CloudKit to your personal iCloud account, so they are available on your other devices. LynxApps has no access to your iCloud data. Sync is on by default for new installs. You can turn it off at any time in Settings; the change applies after you close and reopen the app.</p>
 
             <h2>4. App Permissions</h2>
-            <p>Zakat Book may request the following permissions:</p>
+            <p>Zakat Book may ask for the following permissions. The app works without them.</p>
             <ul>
-                <li><strong>Notifications:</strong> To deliver Zakat reminders at dates you configure. You control this in iOS Settings.</li>
-                <li><strong>Camera &amp; Photos:</strong> To attach receipt photos to payment records. Photos are stored in your app's local sandbox and never uploaded.</li>
-                <li><strong>Contacts (optional):</strong> To import a contact name when adding a recipient. Contact data is used in-app only and never transmitted.</li>
-                <li><strong>App Tracking Transparency (ATT):</strong> Required by Apple if we serve ads. Declining ATT means you may see less relevant ads; it does not affect any app functionality. Ad revenue helps keep the free tier available.</li>
-                <li><strong>Face ID / Touch ID:</strong> Used for app lock only. Biometric data never leaves your device.</li>
+                <li><strong>Notifications:</strong> To send Zakat reminders. They are scheduled on your device, not from a server.</li>
+                <li><strong>Photos:</strong> To attach a receipt to a payment or a photo to a person. You choose them in Apple's photo picker, so the app only receives the photos you pick.</li>
+                <li><strong>Face ID / Touch ID:</strong> For the optional App Lock. Biometric data is handled by iOS and never reaches the app.</li>
+                <li><strong>Tracking (version 9.0 and earlier only):</strong> Used for advertising, as described below. Declining does not affect any feature.</li>
             </ul>
 
-            <h2>5. Advertising (Free Tier)</h2>
-            <p>The free tier displays banner ads via Google AdMob. Ads appear only on the Home Dashboard - never on financial data screens. AdMob may use your device's advertising identifier (IDFA) to serve ads if you grant ATT permission. Google's data use is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. Premium subscribers see no ads.</p>
+            <h2>5. Live Prices</h2>
+            <p>To show gold and silver prices and exchange rates, the app downloads public price data from gold-api.com, Swissquote, and a public currency file hosted on jsDelivr and Cloudflare. These requests contain no personal or Zakat data. As with any internet request, those services can see your IP address.</p>
 
-            <h2>6. Firebase Analytics &amp; Crashlytics</h2>
-            <p>Zakat Book uses Firebase (by Google) for two purposes:</p>
+            <h2>6. Advertising</h2>
+            <p><strong>Version 9.0 and earlier:</strong> People on the free plan may see full-screen ads after some actions, such as adding an asset or recording a payment. Ads are provided by Google AdMob and Unity Ads. These services may collect device information, IP address, ad interactions and, only if you allow tracking, your device's advertising identifier. Your Zakat records are never shared with them. Premium users see no ads. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Unity's privacy policy</a>.</p>
+            <p><strong>Versions after 9.0:</strong> The app contains no ads and no advertising services, and does not ask to track you.</p>
+
+            <h2>7. Analytics, Crash Reports &amp; Purchases</h2>
+            <p>Zakat Book uses two Firebase services by Google, to learn which features are used and to fix crashes:</p>
             <ul>
-                <li><strong>Analytics:</strong> Anonymised, aggregated event data (e.g. which features are used, app open counts). No asset values, payment amounts, names, or other personal financial data is ever included in analytics events.</li>
-                <li><strong>Crashlytics:</strong> If the app crashes, a report is sent containing device model, iOS version, and a stack trace. No personal data or financial information is included.</li>
+                <li><strong>Analytics:</strong> Events such as "a year was created" or "a payment was recorded", with general details like asset category, payment type, currency, app language and whether you have Premium. Firebase also collects a random app identifier, device model, iOS version and approximate region. We never include amounts, names, notes or photos.</li>
+                <li><strong>Crashlytics:</strong> If the app crashes, a report with the device model, iOS version, a random identifier and technical details of the crash.</li>
             </ul>
-            <p>Firebase data is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. You can opt out of analytics collection in Settings → Privacy.</p>
-
-            <h2>7. In-App Purchases</h2>
-            <p>Premium subscriptions are processed entirely by Apple via StoreKit 2. LynxApps never sees or stores your payment details. Purchase receipt validation happens on-device.</p>
+            <p>This data is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+            <p>Purchases are processed entirely by Apple. LynxApps never sees or stores your payment details.</p>
 
             <h2>8. Data Retention &amp; Deletion</h2>
-            <p>Your data exists only on your device (and your personal iCloud if sync is enabled). To delete it:</p>
+            <p>Your records stay until you delete them:</p>
             <ul>
-                <li>Delete individual Zakat years, assets, payments, or recipients from within the app at any time</li>
-                <li>Delete the app from your iPhone to permanently remove all Zakat Book data from your device</li>
-                <li>To remove iCloud data, disable iCloud sync in Settings and delete the app - iCloud data can also be managed via iPhone Settings → [Your Name] → iCloud → Manage Storage</li>
+                <li>Delete individual years, assets, payments, people or recipients in the app at any time</li>
+                <li>Use Clear All Data in the app's Settings to delete every record. If iCloud sync is on, this also deletes them from your iCloud and your other devices</li>
+                <li>Delete the app to remove its data from that device. Records in your iCloud stay there until you remove them in iPhone Settings → [Your Name] → iCloud → Storage</li>
             </ul>
+            <p>Analytics and crash data is kept by Firebase for a limited time under Google's retention settings.</p>
 
             <h2>9. Security</h2>
-            <p>Zakat Book relies on iOS's built-in security model:</p>
             <ul>
-                <li>SwiftData databases are stored in the app sandbox, protected by iOS data protection (encrypted at rest)</li>
-                <li>Optional Face ID / Touch ID app lock adds a biometric gate before the app opens</li>
-                <li>No financial data is transmitted over the network except anonymised analytics events described above</li>
+                <li>Your records are kept in the app's private storage, protected by iOS</li>
+                <li>Optional App Lock asks for Face ID or Touch ID when you open the app</li>
+                <li>Hide Amounts covers your personal amounts on screen</li>
+                <li>All network connections are encrypted</li>
             </ul>
 
             <h2>10. Children's Privacy</h2>
             <p>Zakat Book is not directed to children under 13. We do not knowingly collect information from children under 13. If you believe a child has used the app, contact us and we will assist with data removal.</p>
 
             <h2>11. Your Rights (GDPR / CCPA / LGPD)</h2>
-            <p>Because Zakat Book stores all personal data locally on your device:</p>
+            <p>Because your Zakat records are kept on your device and in your own iCloud, you control them directly:</p>
             <ul>
-                <li><strong>Access &amp; portability:</strong> All data is on your device; export via PDF or CSV at any time</li>
-                <li><strong>Deletion:</strong> Delete individual records in-app or delete the app entirely</li>
-                <li><strong>Correction:</strong> Edit any record at any time</li>
-                <li><strong>Analytics opt-out:</strong> Disable Firebase analytics in Settings → Privacy</li>
+                <li><strong>Access &amp; correction:</strong> View and edit any record in the app at any time</li>
+                <li><strong>Deletion:</strong> Delete single records, or everything with Clear All Data</li>
+                <li><strong>Copies of your data:</strong> You can export records from the app with Premium. If you do not have Premium and want a copy of your data, email us and we will help</li>
+                <li><strong>Analytics:</strong> For questions or requests about analytics data, email us</li>
                 <li><strong>No data sale:</strong> We do not sell personal data</li>
             </ul>
 
@@ -129,7 +130,7 @@
             </ul>
 
             <div class="callout callout-warn">
-                <p><strong>Financial privacy by design.</strong> We built Zakat Book so your wealth details, asset values, and payment history never leave your device. Your Zakat data is among the most personal financial information you hold - and it stays yours.</p>
+                <p><strong>Financial privacy by design.</strong> Your wealth, asset values and payment history are among the most personal information you have. They stay on your device and in your own iCloud, and they stay yours.</p>
             </div>
 
             <div class="doc-contact">
