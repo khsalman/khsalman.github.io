@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - InspectKit</title>
-    <meta name="description" content="Privacy Policy for InspectKit by LynxApps. Your inspection data stays on your device.">
+    <meta name="description" content="What InspectKit stores on your device and in your iCloud, what leaves the device, and how to delete it.">
     <link rel="canonical" href="https://khsalman.github.io/inspectkit/privacy/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
     <link rel="stylesheet" href="/assets/css/lynx.css">
@@ -31,117 +31,111 @@
                 <a href="/">LynxApps</a><span>/</span><a href="/inspectkit/">InspectKit</a><span>/</span><span>Privacy Policy</span>
             </div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Last updated: September 2026</p>
+            <p class="updated">Last updated: December 23, 2026</p>
         </div>
     </section>
 
     <main id="main" class="doc-body">
         <div class="container-doc">
             <div class="callout">
-                <p><strong>Your inspection data stays on your device.</strong> All inspection data, photos, video clips, voice notes, and reports are stored locally on your device. We never upload your inspection content to our servers. iCloud sync (Pro feature) stores your data in your own private iCloud account under Apple's encryption -- not on our servers.</p>
+                <p><strong>Your inspections are yours.</strong> They are stored on your device and, if you use iCloud, in your own private iCloud account. We do not run a server that receives them. The only data we receive is app usage and crash information, described in section 6.</p>
             </div>
 
             <h2>1. Who We Are</h2>
-            <p>InspectKit is developed by LynxApps ("we", "us", "our"). This Privacy Policy explains how we handle your information when you use InspectKit on iPhone or iPad.</p>
+            <p>InspectKit is developed by LynxApps ("we", "us", "our"). This policy explains what the InspectKit app for iPhone and iPad does with your information, where it is stored, and what leaves your device.</p>
 
-            <h2>2. Data Stored on Your Device</h2>
-            <p>All inspection content lives locally on your device:</p>
+            <h2>2. Information Stored on Your Device</h2>
             <ul>
-                <li><strong>Inspections and findings:</strong> Client details, property info, checklist results, notes, severity ratings -- stored in SwiftData in the app sandbox.</li>
-                <li><strong>Photos and annotations:</strong> Stored in the app sandbox. Photo evidence stamps (date, time, address, GPS coordinates) are burned into the image and stored with it on your device. Camera frames are never uploaded anywhere.</li>
-                <li><strong>Video clips:</strong> Stored on your device in the app's local storage only (not in iCloud, not synced to other devices). They are included in your normal iOS device backup. Clips are deleted when you delete the finding or inspection they belong to.</li>
-                <li><strong>Voice notes:</strong> Audio files and transcripts stored locally. Transcription happens on-device using Apple's speech recognition -- no audio is sent to any external server.</li>
-                <li><strong>PDF reports:</strong> Generated and stored locally; shared only when you explicitly share them via the system share sheet.</li>
-                <li><strong>Business profile:</strong> Your company name, logo, signature, and contact details -- stored locally, used only to populate your reports.</li>
-                <li><strong>Settings:</strong> Language preference, photo stamp toggle, notification preferences, and other app settings stored in UserDefaults.</li>
+                <li><strong>Business profile:</strong> your business name, your name, phone, email, license number, logo, signature, report disclaimer, default agreement text, and any payment link, payment details and review link you add.</li>
+                <li><strong>Inspections:</strong> client name, email and phone, property address, reference number, checklist results, notes, severity, repair estimates, repair lists and the date of the next inspection.</li>
+                <li><strong>Photos and drawings:</strong> photos you take or choose, with any markup and evidence stamp.</li>
+                <li><strong>Voice notes:</strong> the written transcript of what you said. The recording itself is not kept.</li>
+                <li><strong>Video clips:</strong> stored only on the device where you added them. They do not sync to iCloud.</li>
+                <li><strong>Documents:</strong> PDF reports, signed agreements, client signatures and invoices.</li>
+                <li><strong>Templates, saved phrases and settings.</strong></li>
+            </ul>
+            <p>The app adds each inspection's client name, address, reference number and date to the Spotlight search index on your device, so you can find it from the Home Screen. iOS can show these results on the Lock Screen if you allow Search there. This index is not sent to us.</p>
+            <p>While an inspection is in progress, the app can show its progress on the Lock Screen and in the Dynamic Island. It shows no client name or address. You can turn off Live Activities for InspectKit in iOS Settings.</p>
+
+            <h2>3. iCloud Sync</h2>
+            <p>If you are signed in to iCloud and iCloud is allowed for InspectKit, your records sync to your private iCloud database through Apple's CloudKit. This is available on the free plan and with Pro. We cannot read this data. Apple's handling of it is described in <a href="https://www.apple.com/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>.</p>
+            <p>To keep records on one device only, turn off iCloud for InspectKit in iOS Settings, then restart the app. Video clips never sync. They are part of your normal device backup and of any backup you export from the app.</p>
+
+            <h2>4. Location</h2>
+            <p>If you allow it, the app reads your location while you take photos, so it can stamp the coordinates and street address on them. It does not track you in the background.</p>
+            <ul>
+                <li>To turn coordinates into a street address, the app sends the coordinates to Apple's address lookup service.</li>
+                <li>The location is stored with the photo on your device, and in your iCloud account if you use sync. It is not sent to LynxApps.</li>
+                <li>Photos from your library can already contain the place and time they were taken. The app reads this from the photo to create its stamp.</li>
+                <li>A stamp is part of the image, so anyone who receives the photo or report can see it.</li>
+            </ul>
+            <p>You can turn stamps off in Settings &gt; Photos &gt; "Stamp Date &amp; Location", or refuse location access in iOS Settings.</p>
+
+            <h2>5. Voice Notes and AI</h2>
+            <p>Voice notes are transcribed with Apple's speech recognition. When your device supports it, this happens on the device. When it does not, Apple's speech service processes the audio.</p>
+            <p>"Improve with AI" and the AI template builder use Apple Intelligence on your device, and only when you tap them. Your notes are not sent to LynxApps or to another AI provider.</p>
+
+            <h2>6. Usage and Crash Data</h2>
+            <p>The App Store version uses Google Firebase:</p>
+            <ul>
+                <li><strong>Analytics:</strong> which features are used, for example that a report was shared, the category of template, the number of photos added, and whether the app is on the free plan or Pro. Firebase gives each installation a random identifier and also receives basic device information, such as model and iOS version.</li>
+                <li><strong>Crashlytics:</strong> technical details of a crash, such as device model, iOS version and where in the code it happened.</li>
+            </ul>
+            <p>These events do not contain client names, addresses, notes, photos or invoice amounts. We use them to understand which features help and to fix problems. We do not use them for advertising, and we do not track you across other apps or websites. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+
+            <h2>7. What You Choose to Share</h2>
+            <p>Documents leave the app only when you send or save them:</p>
+            <ul>
+                <li><strong>Reports, comparisons, repair lists, invoices and CSV files</strong> go wherever you choose in the iOS share sheet.</li>
+                <li><strong>Emails and texts to clients</strong> open in Apple Mail or Messages for you to check. You send them from your own account or number, and we receive no copy.</li>
+                <li><strong>Payment links</strong> on invoices open the page you chose, such as Stripe or PayPal. The app does not process payments or receive payment information from your clients.</li>
+                <li><strong>Shared templates</strong> contain the checklist only, with no client or business details.</li>
+                <li><strong>Backups</strong> you export contain your inspections, photos, video clips, signatures and business profile. Store them somewhere safe.</li>
             </ul>
 
-            <h2>3. iCloud Sync (Pro Feature)</h2>
-            <p>When you enable iCloud sync, InspectKit stores your inspections, findings, photos, and reports in your personal iCloud account using Apple's CloudKit private database. This data is:</p>
+            <h2>8. App Permissions</h2>
             <ul>
-                <li>Stored in your iCloud account, encrypted by Apple</li>
-                <li>Accessible only to you on devices signed in to the same Apple ID</li>
-                <li>Not accessible by LynxApps</li>
-                <li>Governed by Apple's iCloud Privacy Policy</li>
+                <li><strong>Camera:</strong> to take inspection photos and record short video clips.</li>
+                <li><strong>Microphone and speech recognition:</strong> to write down voice notes. The microphone is also used for the sound of video clips.</li>
+                <li><strong>Location while using the app:</strong> for photo stamps.</li>
+                <li><strong>Notifications:</strong> for inspection reminders, reminders to book a repeat inspection, and the optional Gentle Reminders.</li>
+                <li><strong>Calendar, add only:</strong> to add an inspection to your calendar when you choose "Add to Calendar". The app cannot read your existing events.</li>
             </ul>
-            <p>Video clips are explicitly excluded from iCloud sync by design -- they never count against your iCloud storage quota. They remain on the device where they were recorded and are included in your normal iOS device backup.</p>
+            <p>When you pick photos from your library, the app receives only the photos you select. You can change permissions in iOS Settings at any time.</p>
 
-            <h2>4. Photo Location Data</h2>
-            <p>When you take a new photo inside InspectKit, the app requests "When In Use" location permission to obtain your current GPS coordinates and reverse-geocode them into a street address. This location data is:</p>
+            <h2>9. Purchases</h2>
+            <p>Apple processes all Pro purchases. We never see your payment details. The app checks with the App Store on your device whether Pro is active, and sends the product and price of a new purchase to Firebase as a usage event.</p>
+
+            <h2>10. Keeping and Deleting Data</h2>
             <ul>
-                <li>Used only to create the evidence stamp burned into that photo</li>
-                <li>Stored with the photo on your device (and in iCloud if you have sync enabled)</li>
-                <li>Never transmitted to LynxApps or any third party</li>
-                <li>Not used for advertising or tracking of any kind</li>
-            </ul>
-            <p>For library photos, InspectKit reads EXIF GPS metadata already embedded in the photo. If a library photo has no EXIF GPS, no location stamp is added. You can disable evidence stamps at any time in Settings &gt; Photos &gt; "Stamp Date &amp; Location".</p>
-
-            <h2>5. On-Device AI</h2>
-            <p>On devices running iOS 26 with Apple Intelligence, InspectKit can rewrite finding notes and generate templates using Apple Foundation Models. All AI processing happens entirely on your device. No finding content, notes, or voice transcripts are ever sent to LynxApps or any third-party AI service. LynxApps does not operate an AI backend for InspectKit.</p>
-
-            <h2>6. Analytics and Crash Reporting</h2>
-            <p>InspectKit uses Firebase (by Google) for two purposes in release builds:</p>
-            <ul>
-                <li><strong>Analytics:</strong> Anonymous, aggregated event data such as "inspection created", "report shared", "template used". No inspection content, client names, property addresses, finding details, photos, or voice content is ever included in analytics events.</li>
-                <li><strong>Crashlytics:</strong> If the app crashes, a report containing device model, iOS version, and a stack trace is sent. No personal data, inspection content, or photos are included in crash reports.</li>
-            </ul>
-            <p>Analytics events are fired only from release (App Store / TestFlight) builds, not from debug or simulator builds. Firebase data is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
-
-            <h2>7. App Permissions</h2>
-            <p>InspectKit may request the following permissions:</p>
-            <ul>
-                <li><strong>Camera:</strong> To capture photos and record video for findings. Frames and recordings are processed on-device and never uploaded.</li>
-                <li><strong>Microphone:</strong> To record voice notes. Audio is processed on-device for transcription and never sent to external servers.</li>
-                <li><strong>Location (When In Use):</strong> To obtain GPS coordinates and reverse-geocode them into a street address for photo evidence stamps. Requested when you open the camera inside InspectKit. Used only at the moment of capture; not tracked in the background.</li>
-                <li><strong>Photo Library:</strong> To let you add existing photos or video from your library to findings.</li>
-                <li><strong>Notifications:</strong> To send optional inspection reminders before a scheduled inspection date. You control this in iOS Settings and can decline it during onboarding.</li>
+                <li>Your records stay until you delete them. Deleting a record in the app also removes it from iCloud when sync is on.</li>
+                <li>Deleting the app removes the data stored on that device, including video clips. It does <strong>not</strong> delete data already in your iCloud account.</li>
+                <li>To remove the iCloud copy, delete InspectKit's data in iOS Settings under your name &gt; iCloud &gt; storage.</li>
+                <li>Copies you have already sent to clients or saved elsewhere are outside the app's control.</li>
             </ul>
 
-            <h2>8. In-App Purchases</h2>
-            <p>Pro subscriptions and the Lifetime purchase are processed entirely by Apple via StoreKit. LynxApps never sees or stores your payment details. Purchase receipt validation happens on-device.</p>
+            <h2>11. Your Clients' Information</h2>
+            <p>You decide which client and property details to record and who receives them. If privacy laws apply to your business, you are responsible for following them, including telling your clients how you use their information.</p>
 
-            <h2>9. Data Retention and Deletion</h2>
-            <p>Your data exists only on your device (and in your iCloud account if sync is enabled). To delete it:</p>
-            <ul>
-                <li>Delete individual inspections, findings, photos, or video clips from within the app at any time.</li>
-                <li>Delete the app from your device to permanently remove all local InspectKit data, including video clips and cached data.</li>
-                <li>If iCloud sync is enabled, deleting data in the app also removes it from iCloud.</li>
-            </ul>
+            <h2>12. Security</h2>
+            <p>App data is protected by the security built into iOS, including encryption while the device is locked. Use a passcode on your device, and a strong password for your Apple Account.</p>
 
-            <h2>10. Security</h2>
-            <p>InspectKit relies on iOS's built-in security model. App data is stored in the app sandbox, encrypted at rest by iOS data protection. No inspection content, photos, or video clips are transmitted over the network except when you explicitly share them via the system share sheet.</p>
+            <h2>13. Your Rights</h2>
+            <p>You can view, correct, export and delete your records in the app yourself. We do not sell personal data. If you have a question or request about the usage and crash data in section 6, email us.</p>
 
-            <h2>11. Children's Privacy</h2>
-            <p>InspectKit is not directed to children under 13. We do not knowingly collect information from children under 13.</p>
+            <h2>14. Children</h2>
+            <p>InspectKit is made for work use and is not directed at children under 13. We do not knowingly collect information from them.</p>
 
-            <h2>12. Your Rights (GDPR / CCPA)</h2>
-            <p>Because InspectKit stores all personal data locally on your device (or in your own iCloud):</p>
-            <ul>
-                <li><strong>Access:</strong> All your inspection data is visible within the app at any time.</li>
-                <li><strong>Deletion:</strong> Delete individual records in-app, or delete the app entirely to remove all data.</li>
-                <li><strong>No data sale:</strong> We do not sell personal data.</li>
-                <li><strong>Location opt-out:</strong> Deny or revoke location permission in iOS Settings at any time; evidence stamps will fall back to date/time-only.</li>
-                <li><strong>Notification opt-out:</strong> Disable inspection reminders at any time in iOS Settings or InspectKit Settings.</li>
-            </ul>
+            <h2>15. Changes to This Policy</h2>
+            <p>We may update this policy as the app changes. The date at the top shows the latest version.</p>
 
-            <h2>13. Changes to This Policy</h2>
-            <p>We may update this policy from time to time. Material changes will be reflected in the "Last updated" date above. Continued use of the app constitutes acceptance of the revised policy.</p>
-
-            <h2>14. Contact</h2>
-            <p>Privacy questions? Reach us at:</p>
-            <ul>
-                <li><strong>Email:</strong> <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a></li>
-                <li><strong>Response time:</strong> within 2-3 business days</li>
-            </ul>
-
-            <div class="callout callout-warn">
-                <p><strong>Privacy by design.</strong> Your inspection findings, client details, and site photos are sensitive professional data. InspectKit keeps all of it on your device -- what you inspect is your business, not ours.</p>
-            </div>
+            <h2>16. Contact</h2>
+            <p>Email <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a>. We usually reply within 2 to 3 business days.</p>
 
             <div class="doc-contact">
-                <h2>Questions about our Privacy Policy?</h2>
-                <p>We are committed to protecting your data. Reach out anytime.</p>
-                <a href="mailto:lynxapps.contact@gmail.com" class="btn btn-white">Contact our team</a>
+                <h2>Questions about privacy?</h2>
+                <p>Ask us anything about how InspectKit handles your data.</p>
+                <a href="mailto:lynxapps.contact@gmail.com?subject=InspectKit%20Privacy" class="btn btn-white">Email us</a>
             </div>
 
         </div>

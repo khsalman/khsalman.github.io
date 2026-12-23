@@ -3,39 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home Inspection Report App for iPhone | InspectKit</title>
-    <meta name="description" content="Create home inspection reports on your iPhone with photos, video and voice notes, then send a branded PDF. 19 checklist templates, iCloud sync. Free to start.">
+    <title>InspectKit: Home &amp; Rental Inspection Report App for iPhone</title>
+    <meta name="description" content="Inspect homes and rentals on iPhone or iPad, compare move-in and move-out, track repairs, and send a branded PDF report and invoice. Free to start.">
+    <meta property="og:title" content="InspectKit: Home and Rental Inspection Reports">
+    <meta property="og:description" content="Inspect homes and rentals on iPhone or iPad, compare move-in and move-out, track repairs, and send a branded PDF report and invoice. Free to start.">
+    <meta property="og:image" content="https://khsalman.github.io/inspectkit/og.jpg">
+    <meta property="og:url" content="https://khsalman.github.io/inspectkit/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="apple-itunes-app" content="app-id=6782454914">
     <link rel="canonical" href="https://khsalman.github.io/inspectkit/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
     <link rel="stylesheet" href="/assets/css/lynx.css">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "InspectKit: Inspection Reports",
+  "operatingSystem": "iOS 18.0 or later",
+  "applicationCategory": "BusinessApplication",
+  "url": "https://khsalman.github.io/inspectkit/",
+  "downloadUrl": "https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914",
+  "image": "https://khsalman.github.io/inspectkit/og.jpg",
+  "description": "Inspection checklists, photo evidence, PDF reports, repair lists and invoices for homes, rentals and buildings.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "LynxApps",
+    "url": "https://khsalman.github.io/"
+  }
+}
+    </script>
     <style>
-        .tpl-grid { row-gap: var(--space-7); }
-        .tpl-grid .stat:nth-child(4n+1) { border-left: 0; }
-        .tpl-grid .stat .s-val { font-size: 2rem; }
-        @media (max-width: 920px) { .tpl-grid .stat:nth-child(4n+1) { border-left: 1px solid var(--line); } .tpl-grid .stat:nth-child(odd) { border-left: 0; } }
+        /* InspectKit page only. The visuals are the documents a client receives, drawn in HTML. */
+        .hero.site { background: linear-gradient(165deg, #1b4fbf 0%, #143c94 48%, #0c2458 100%); border: 0; color: #fff; }
+        .hero.site::before { background: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 100% 44px, linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 44px 100%; -webkit-mask-image: linear-gradient(110deg, transparent 30%, #000); mask-image: linear-gradient(110deg, transparent 30%, #000); }
+        .hero.site h1 { color: #fff; }
+        .hero.site .lead { color: rgba(255,255,255,.9); }
+        .hero.site .hero-note { margin-top: var(--space-6); font-size: var(--text-sm); color: rgba(255,255,255,.82); }
+        .hero.site :focus-visible { outline-color: #fff; }
+        .ik-icon { width: 72px; height: 72px; border-radius: 17px; margin-bottom: var(--space-6); box-shadow: 0 12px 30px -8px rgba(0,0,0,.5); }
+
+        .sheet { background: #fff; color: #17233c; border-radius: 6px; padding: 24px; font-size: 13px; line-height: 1.5; box-shadow: 0 1px 2px rgba(12,28,66,.1), 0 30px 60px -28px rgba(12,28,66,.5); border: 1px solid #dfe6f2; width: 100%; max-width: 440px; margin: 0 auto; }
+        .sheet p { margin: 0; max-width: none; font-size: 13px; line-height: 1.5; color: #44516a; }
+        .sheet-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid #1b4fbf; padding-bottom: 10px; margin-bottom: 14px; }
+        .sheet-top b { font-size: 16px; color: #17233c; }
+        .sheet-top span { color: #56637c; font-size: 12px; text-align: right; }
+        .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid #e8edf6; }
+        .row:last-child { border-bottom: 0; padding-bottom: 0; }
+        .row b { display: block; font-size: 14px; color: #17233c; }
+        .row small { display: block; font-size: 12px; color: #56637c; }
+        .tag { flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .t-safety { background: #fde4e2; color: #a3211a; } .t-major { background: #ffeadb; color: #974008; } .t-minor { background: #fdf1cd; color: #765300; }
+        .t-ok { background: #dcf5e6; color: #14643a; } .t-info { background: #e3edff; color: #1b4fbf; } .t-grey { background: #e9edf4; color: #47536b; }
+
+        .stack { position: relative; padding-bottom: 76px; }
+        .stack .cover { width: 100%; border-radius: 4px; aspect-ratio: 520 / 218; object-fit: cover; margin-bottom: 14px; }
+        .tally { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+        .tally div { border-radius: 6px; padding: 8px 10px; font-weight: 600; font-size: 12px; }
+        .tally strong { display: block; font-size: 20px; line-height: 1.15; color: inherit; }
+        .finding { display: grid; grid-template-columns: 84px 1fr; gap: 14px; border-left: 4px solid #d96b1c; padding-left: 12px; }
+        .finding img { width: 84px; height: 84px; object-fit: cover; border-radius: 4px; }
+        .finding b { font-size: 14px; }
+        .slip { position: absolute; right: -14px; bottom: 0; width: 232px; padding: 16px 18px; transform: rotate(2.5deg); }
+        .slip .total { font-size: 22px; font-weight: 800; color: #17233c; line-height: 1.3; }
+
+        .show { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-10); align-items: center; }
+        .show > * { min-width: 0; }
+        .show + .show { margin-top: var(--space-12); }
+        .show.flip .show-text { order: 2; }
+        .show h2 { font-size: var(--text-3xl); margin-bottom: var(--space-4); }
+        .show-text > p { color: var(--ink-2); font-size: var(--text-lg); line-height: 1.6; max-width: 50ch; margin-bottom: var(--space-6); }
+        .stamped { position: relative; max-width: 440px; margin: 0 auto; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-lg); }
+        .stamped img { width: 100%; aspect-ratio: 1.15; object-fit: cover; }
+        .stamped .stamp { position: absolute; left: 14px; bottom: 48px; background: rgba(8,14,28,.78); color: #fff; padding: 9px 13px; border-radius: 6px; font-size: 12.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+        .answers { max-width: 400px; margin: -34px auto 0; position: relative; }
+        .answers .sheet { padding: 16px; border-radius: 14px; }
+        .pfn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+        .pfn span { text-align: center; padding: 11px 0; border-radius: 9px; font-weight: 700; font-size: 14px; background: #eef2f8; color: #47536b; }
+        .pfn .on { background: #b3261e; color: #fff; }
+        .cmp { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 0 12px; align-items: center; }
+        .cmp > * { padding: 10px 0; border-bottom: 1px solid #e8edf6; height: 100%; display: flex; align-items: center; }
+        .cmp > :nth-last-child(-n+3) { border-bottom: 0; padding-bottom: 0; }
+        .cmp .h { font-size: 12px; font-weight: 600; color: #56637c; padding-top: 0; }
+        .cmp .n { font-weight: 700; font-size: 14px; }
         .band { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .plain h3 { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+        .plain p { color: var(--muted); font-size: 15px; line-height: 1.65; }
+        .plain { row-gap: var(--space-9); column-gap: var(--space-9); }
+        .shots { display: flex; gap: 16px; overflow-x: auto; padding: 8px 4px 20px; scroll-snap-type: x proximity; }
+        .shots img { height: 480px; width: auto; border-radius: 20px; box-shadow: var(--shadow); flex-shrink: 0; scroll-snap-align: start; }
+        .tpl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8); }
+        .tpl h3 { font-size: var(--text-base); padding-bottom: var(--space-3); border-bottom: 2px solid var(--accent); margin-bottom: var(--space-3); }
+        .tpl ul { list-style: none; } .tpl li { padding: 5px 0; color: var(--ink-2); font-size: 15px; }
         .fine-print { text-align: center; color: var(--muted); font-size: var(--text-sm); margin: var(--space-6) auto 0; max-width: 64ch; }
+        .faq-wrap { max-width: 780px; margin: 0 auto; }
         .qr-wrap { display: flex; justify-content: center; margin: var(--space-2) 0 var(--space-7); }
-        .center-row { display: flex; justify-content: center; margin-top: var(--space-7); }
-        .screenshots-row {
-            display: flex;
-            gap: 16px;
-            overflow-x: auto;
-            padding: 8px 4px 20px;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-        .screenshots-row::-webkit-scrollbar { display: none; }
-        .screenshots-row img {
-            height: 420px;
-            width: auto;
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0,0,0,.14);
-            flex-shrink: 0;
+        @media (max-width: 900px) {
+            .ik-icon { margin-inline: auto; }
+            .show { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+            .show.flip .show-text { order: 0; }
+            .show + .show { margin-top: var(--space-11); }
+            .tpl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stack { max-width: 440px; margin: 0 auto; width: 100%; text-align: left; }
+            .slip { right: 0; }
         }
         @media (max-width: 600px) {
-            .screenshots-row img { height: 300px; }
+            .shots img { height: 400px; }
+            .sheet { padding: 18px; }
+            .tpl { gap: var(--space-6); }
+            .cmp { gap: 0 8px; }
+            .stack { padding-bottom: 112px; }
         }
     </style>
 </head>
@@ -48,197 +131,180 @@
             <nav class="nav">
                 <a href="/" class="muted">&#8592; All apps</a>
                 <a href="#features">Features</a>
+                <a href="#templates">Templates</a>
                 <a href="#pricing">Pricing</a>
-                <a href="/inspectkit/support/" class="nav-cta">Support</a>
+                <a href="/inspectkit/support/">Support</a>
+                <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="nav-cta">Download</a>
             </nav>
         </div>
     </header>
 
     <!-- Hero -->
-    <section id="main" class="hero">
+    <section id="main" class="hero site">
         <div class="container hero-grid">
             <div>
-                <span class="eyebrow">&#128203; Professional Inspection Reports</span>
-                <h1>Inspect. Document. <span class="gradient-text">Deliver reports in minutes.</span></h1>
-                <p class="lead">InspectKit turns your iPhone into a professional inspection tool. Capture findings with photos, video, and voice notes, stamp evidence with date and location, then generate a branded PDF report before you leave the site.</p>
+                <img class="ik-icon" src="/inspectkit/icon.webp" width="144" height="144" alt="InspectKit app icon">
+                <h1>From inspection to invoice, before you leave the site.</h1>
+                <p class="lead">Work through a checklist, photograph what you find, and hand your client a branded PDF report. For home inspectors, landlords, property managers and contractors.</p>
                 <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-primary">Download on App Store</a>
-                    <a href="#features" class="btn btn-ghost">Explore features</a>
+                    <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-white">Download on App Store</a>
+                    <a href="#features" class="btn btn-on-dark">See how it works</a>
                 </div>
-                <div class="hero-meta">
-                    <div><div class="m-val gradient-text">19</div><div class="m-lbl">Built-in templates</div></div>
-                    <div><div class="m-val gradient-text">5</div><div class="m-lbl">Languages</div></div>
-                    <div><div class="m-val gradient-text">iOS 18+</div><div class="m-lbl">iPhone &amp; iPad</div></div>
+                <p class="hero-note">Free to start. iPhone and iPad, iOS 18 or later.</p>
+            </div>
+            <div class="stack" role="img" aria-label="Example inspection report with a cover photo, findings by severity and a siding finding, next to an invoice marked paid">
+                <div class="sheet" aria-hidden="true">
+                    <div class="sheet-top"><b>Inspection Report</b><span>Sarah &amp; Tom Bennett</span></div>
+                    <img class="cover" src="/inspectkit/screens/house.webp" width="520" height="218" alt="" fetchpriority="high">
+                    <b>142 Oakwood Drive, Austin, TX</b>
+                    <div class="tally"><div class="t-safety"><strong>1</strong>Safety</div><div class="t-major"><strong>2</strong>Major</div><div class="t-minor"><strong>4</strong>Minor</div></div>
+                    <div class="finding">
+                        <img src="/inspectkit/screens/siding.webp" width="84" height="84" alt="">
+                        <div><b>Siding &amp; Trim</b> <span class="tag t-major">Major</span>
+                        <p>Moisture staining and decay along the lower edge. Recommend evaluation by a qualified contractor.</p></div>
+                    </div>
+                </div>
+                <div class="sheet slip" aria-hidden="true">
+                    <p>Invoice INV-0042</p>
+                    <div class="total">$450.00</div>
+                    <span class="tag t-ok">Paid</span>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="device">
-                    <div class="device-screen">
-                        <div class="d-icon"><img src="/inspectkit/IK-Icon.png" alt="InspectKit app icon"></div>
-                        <div class="d-title">InspectKit</div>
-                        <div class="d-sub">Professional reports in seconds</div>
-                    </div>
-                    <div class="device-float f1"><span class="dot">&#128247;</span> Evidence-stamped photos</div>
-                    <div class="device-float f2"><span class="dot">&#127909;</span> Video findings</div>
+        </div>
+    </section>
+
+    <!-- Feature rows -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="show reveal">
+                <div class="show-text">
+                    <h2>Document it while you are looking at it</h2>
+                    <p>Mark each item Pass, Fail or N/A. When something fails, add photos, a short video or a spoken note right there.</p>
+                    <ul class="feat">
+                        <li>The camera stays open, so you can take several photos in a row</li>
+                        <li>Photos are stamped with date, time, address and coordinates</li>
+                        <li>Rate findings Minor, Major or Safety</li>
+                        <li>Start from 86 ready-written findings, then edit them to match what you saw</li>
+                    </ul>
                 </div>
+                <div>
+                    <div class="stamped">
+                        <img src="/inspectkit/screens/siding.webp" width="592" height="570" alt="Damaged siding photo with an evidence stamp" loading="lazy">
+                        <div class="stamp">Sep 25, 2026, 5:43 PM<br>142 Oakwood Drive, Austin, TX<br>30.2672, -97.7431</div>
+                    </div>
+                    <div class="answers" aria-hidden="true"><div class="sheet"><b>Siding &amp; Trim</b><div class="pfn"><span>Pass</span><span class="on">Fail</span><span>N/A</span></div></div></div>
+                </div>
+            </div>
+
+            <div class="show flip reveal">
+                <div class="show-text">
+                    <h2>Compare move&#8209;in with move&#8209;out</h2>
+                    <p>Every inspection at an address is kept together. Pick two and see what is new, what was fixed and what stayed the same.</p>
+                    <ul class="feat">
+                        <li>Before and after photos for each item</li>
+                        <li>Show changes only, or the whole checklist</li>
+                        <li>Share the comparison as a PDF with Pro</li>
+                    </ul>
+                </div>
+                <div class="sheet">
+                    <div class="sheet-top"><b>Inspection Comparison</b><span>18 Pinecrest Ave</span></div>
+                    <div class="cmp">
+                        <span class="h">Item</span><span class="h">Change</span><span class="h">Move-out</span>
+                        <span class="n">Walls &amp; Paint</span><span><i class="tag t-safety" style="font-style:normal">New issue</i></span><span>Fail</span>
+                        <span class="n">Sinks &amp; Faucets</span><span><i class="tag t-ok" style="font-style:normal">Resolved</i></span><span>Pass</span>
+                        <span class="n">Flooring</span><span><i class="tag t-major" style="font-style:normal">Still an issue</i></span><span>Fail</span>
+                        <span class="n">Smoke Detectors</span><span><i class="tag t-grey" style="font-style:normal">No change</i></span><span>Pass</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="show reveal">
+                <div class="show-text">
+                    <h2>Follow repairs until they are verified</h2>
+                    <p>Turn findings into a repair list. Say who will fix each one and by when, then re-inspect only those items.</p>
+                    <ul class="feat">
+                        <li>Add your own low and high cost estimates</li>
+                        <li>Send contractors a list with or without the estimates</li>
+                        <li>Give the owner a repair verification report at the end</li>
+                    </ul>
+                </div>
+                <div class="sheet">
+                    <div class="sheet-top"><b>Repair List</b><span>142 Oakwood Drive</span></div>
+                    <div class="row"><div><b>GFCI Protection</b><small>Electrical, assigned to Dana, licensed electrician</small></div><span class="tag t-ok">Verified</span></div>
+                    <div class="row"><div><b>Siding &amp; Trim</b><small>Exterior, estimate $1,200 to $1,800</small></div><span class="tag t-info">Fixed</span></div>
+                    <div class="row"><div><b>Gutters &amp; Downspouts</b><small>Exterior, due Oct 9</small></div><span class="tag t-major">In Progress</span></div>
+                    <div class="row"><div><b>Water Heater</b><small>Plumbing, due Oct 16</small></div><span class="tag t-grey">Open</span></div>
+                </div>
+            </div>
+
+            <div class="show flip reveal">
+                <div class="show-text">
+                    <h2>Send the invoice with a way to pay it</h2>
+                    <p>Create the invoice from the inspection. Add your own Stripe, PayPal or bank link and it prints with a QR code.</p>
+                    <ul class="feat">
+                        <li>See which invoices are unpaid and how old they are</li>
+                        <li>Send a ready-written payment reminder by text or email</li>
+                        <li>Clients pay you directly. InspectKit never handles the money</li>
+                    </ul>
+                </div>
+                <div class="sheet">
+                    <div class="sheet-top"><b>Invoice</b><span>INV-0043</span></div>
+                    <div class="row"><div><b>Full home inspection</b><small>1 at $450.00</small></div><span>$450.00</span></div>
+                    <div class="row"><div><b>Radon test</b><small>1 at $120.00</small></div><span>$120.00</span></div>
+                    <div class="row"><div><b>Total</b><small>Unpaid, sent today</small></div><b style="font-size:20px">$570.00</b></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- More features -->
+    <section class="section band">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2>The rest of the job, covered too</h2>
+            </div>
+            <div class="grid grid-3 plain reveal">
+                <div><h3>Reports that open with the findings</h3><p>A cover with the property photo, linked contents, a summary, then numbered findings with the most serious first. The checklist, photos and signatures follow.</p></div>
+                <div><h3>Agreements and signatures</h3><p>Your client reads and signs the pre-inspection agreement on your device, and can sign off the finished report the same way.</p></div>
+                <div><h3>Repeat inspections</h3><p>Choose when a property is due again. You get a reminder in time to book it, and the next inspection starts with the client and address filled in.</p></div>
+                <div><h3>Messages for clients</h3><p>Booking confirmed, on my way, report ready, payment reminder, review request. You check each one and send it from your own phone or mail.</p></div>
+                <div><h3>On-device AI</h3><p>Turn rough notes into a clear finding, or describe a job and get a checklist to edit. Needs a device with Apple Intelligence. Nothing is sent to us.</p></div>
+                <div><h3>Five languages</h3><p>English, Spanish, French, Japanese and Portuguese, in the app and in the PDF. Client messages can use a different language from the app.</p></div>
+                <div><h3>Works without a signal</h3><p>Inspect in basements, crawl spaces and remote sites. Your work is saved on the device and syncs when you are back online.</p></div>
+                <div><h3>Your data stays yours</h3><p>Inspections sync through your own private iCloud, not our servers. Export a full backup whenever you want.</p></div>
+                <div><h3>Spreadsheet export</h3><p>Send findings as a CSV file with results, severity, notes, estimates and repair status. Opens in Numbers and Excel.</p></div>
             </div>
         </div>
     </section>
 
     <!-- Screenshots -->
-    <section class="section-sm">
+    <section class="section">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">See it in action</span>
-                <h2>Built for the way you actually work</h2>
-                <p>From checklist to branded PDF report, entirely on your device.</p>
-            </div>
-            <div class="screenshots-row reveal">
-                <img src="/inspectkit/01.png" alt="InspectKit inspection list">
-                <img src="/inspectkit/02.png" alt="InspectKit active inspection">
-                <img src="/inspectkit/03.png" alt="InspectKit finding with photo">
-                <img src="/inspectkit/04.png" alt="InspectKit video finding">
-                <img src="/inspectkit/05.png" alt="InspectKit PDF report">
-                <img src="/inspectkit/06.png" alt="InspectKit report cover">
-                <img src="/inspectkit/07.png" alt="InspectKit templates">
-                <img src="/inspectkit/08.png" alt="InspectKit settings">
-            </div>
-        </div>
-    </section>
-
-    <!-- Features -->
-    <section class="section" id="features">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">What's new in 6.0</span>
-                <h2>Everything you need for professional inspections</h2>
-                <p>Photos, video, voice notes, AI polish, and a full PDF report with your branding -- from site to inbox before you drive away.</p>
-            </div>
-            <div class="grid grid-3">
-                <div class="feature reveal">
-                    <div class="f-icon">&#127909;</div>
-                    <h3>Video Findings</h3>
-                    <p>Attach up to 20 seconds of video to any finding. Record with the camera or pick from your library. Compressed to HEVC on-device, each clip lands in your PDF as a poster-frame tile with a play glyph and duration pill.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">&#128247;</div>
-                    <h3>Evidence-Stamped Photos</h3>
-                    <p>New photos are automatically stamped with the date, time, street address, and GPS coordinates. Library photos use their own EXIF date. Stamps appear in the PDF, too -- undeniable, on-device proof.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">&#129504;</div>
-                    <h3>On-Device AI</h3>
-                    <p>"Improve with AI" rewrites a finding's notes into a professional observation and suggests a severity. Powered by Apple Intelligence, runs entirely on your device. Available on iPhone 15 Pro and later with Apple Intelligence enabled.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">&#127775;</div>
-                    <h3>Finding Severity</h3>
-                    <p>Tag each flagged finding as Minor, Major, or Safety. The PDF Recommendations page sorts by severity, adds colored tags, and shows a tally -- Minor N / Major N / Safety N -- so clients see what needs attention first.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">&#127758;</div>
-                    <h3>5 Languages</h3>
-                    <p>English, Spanish, French, Japanese, and Portuguese. Switch language at any time in Settings -- the app, all built-in templates, and the entire PDF report update instantly. Reports print in the language the app was in when you generated them.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">&#127381;</div>
-                    <h3>AI Template Builder</h3>
-                    <p>Describe your inspection in a sentence and InspectKit generates a full checklist -- sections and items -- live in the editor. On-device AI only, no backend, no cost. Available on Apple Intelligence devices.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">&#128248;</div>
-                    <h3>Photos &amp; Annotations</h3>
-                    <p>Capture photos directly in the app and annotate them with drawing tools. Mark issues, highlight problems, and add detailed notes -- all linked to the exact finding they document.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">&#127908;</div>
-                    <h3>Voice Notes</h3>
-                    <p>Record findings hands-free with automatic on-device transcription. Transcription now follows the app language, so notes and PDF content stay in one language throughout.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">&#9729;&#65039;</div>
-                    <h3>iCloud Sync</h3>
-                    <p>Inspections and reports sync automatically across iPhone and iPad via your private iCloud. Video clips stay on-device only -- they never touch your iCloud storage quota.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="section band">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Streamlined workflow</span>
-                <h2>From site to professional report in minutes</h2>
-            </div>
-            <div class="steps">
-                <div class="step reveal"><h3>Create</h3><p>Start a new inspection from one of 19 built-in templates or a custom template you built. Add client info, property details, and up to 6 property overview photos. Reuse past clients in a tap.</p></div>
-                <div class="step reveal"><h3>Document</h3><p>Work through each section. Capture annotated photos, stamp evidence with date and location, record a video, or dictate a voice note -- all linked to the exact finding. Add custom items on the fly.</p></div>
-                <div class="step reveal"><h3>Report</h3><p>Tap Generate Report. InspectKit compiles everything into a polished PDF -- cover, property overview, findings, recommendations sorted by severity, photo gallery, and dual-signature sign-off -- with your branding on every page.</p></div>
+            <div class="section-head reveal"><h2>A closer look at the app</h2></div>
+            <div class="shots reveal" tabindex="0" role="region" aria-label="App screenshots, scroll sideways">
+                <img src="/inspectkit/screens/capture-findings.webp" width="621" height="1344" loading="lazy" alt="Capture every finding with photos, video, voice and severity">
+                <img src="/inspectkit/screens/pdf-report.webp" width="621" height="1344" loading="lazy" alt="Professional PDF reports created on the spot">
+                <img src="/inspectkit/screens/photo-stamp.webp" width="621" height="1344" loading="lazy" alt="Photos stamped with date, time, address and GPS coordinates">
+                <img src="/inspectkit/screens/video-findings.webp" width="621" height="1344" loading="lazy" alt="Short video findings on any inspection item">
+                <img src="/inspectkit/screens/ai-notes.webp" width="621" height="1344" loading="lazy" alt="Rough notes turned into professional findings with on-device AI">
+                <img src="/inspectkit/screens/ai-template.webp" width="621" height="1344" loading="lazy" alt="A checklist built with AI from a short description">
+                <img src="/inspectkit/screens/dashboard.webp" width="621" height="1344" loading="lazy" alt="Dashboard with active inspections and recent reports">
             </div>
         </div>
     </section>
 
     <!-- Templates -->
-    <section class="section-sm">
+    <section class="section band" id="templates">
         <div class="container">
             <div class="section-head reveal">
-                <span class="eyebrow">19 built-in templates</span>
-                <h2>Ready for every inspection type</h2>
-                <p>Choose a template or build your own from scratch -- or use the AI Template Builder to generate one from a description.</p>
+                <h2>22 templates, ready to use</h2>
+                <p>All included in the free plan. Need something else? Build your own checklist, or import one a colleague shared with you.</p>
             </div>
-            <div class="stats tpl-grid reveal">
-                <div class="stat"><div class="s-val">&#127968;</div><div class="s-lbl">Home Inspection</div></div>
-                <div class="stat"><div class="s-val">&#127970;</div><div class="s-lbl">Building Inspection</div></div>
-                <div class="stat"><div class="s-val">&#127978;</div><div class="s-lbl">Commercial Property</div></div>
-                <div class="stat"><div class="s-val">&#128308;</div><div class="s-lbl">Roof Inspection</div></div>
-                <div class="stat"><div class="s-val">&#128168;</div><div class="s-lbl">HVAC Inspection</div></div>
-                <div class="stat"><div class="s-val">&#9728;&#65039;</div><div class="s-lbl">Solar Panel</div></div>
-                <div class="stat"><div class="s-val">&#128688;</div><div class="s-lbl">Rental Move-In/Out</div></div>
-                <div class="stat"><div class="s-val">&#128295;</div><div class="s-lbl">Punch List</div></div>
-                <div class="stat"><div class="s-val">&#128660;</div><div class="s-lbl">Vehicle Fleet</div></div>
-                <div class="stat"><div class="s-val">&#128273;</div><div class="s-lbl">Safety Audit</div></div>
-                <div class="stat"><div class="s-val">&#127807;</div><div class="s-lbl">Land / Lot</div></div>
-                <div class="stat"><div class="s-val">&#128736;&#65039;</div><div class="s-lbl">+ 8 more</div></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Free vs Pro -->
-    <section class="section band">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">What's included</span>
-                <h2>Free to try. Pro when you need unlimited.</h2>
-                <p>Start with a free inspection and report. Upgrade Pro for unlimited inspections, watermark-free branded reports, and iCloud sync across all your devices.</p>
-            </div>
-            <div class="table-wrap reveal">
-                <table class="comp-table">
-                    <thead>
-                        <tr>
-                            <th>Feature</th>
-                            <th>Free</th>
-                            <th>Pro</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Create inspections</td><td class="yes">&#10003; 1</td><td class="yes">&#10003; Unlimited</td></tr>
-                        <tr><td>Generate reports</td><td class="yes">&#10003; 1</td><td class="yes">&#10003; Unlimited</td></tr>
-                        <tr><td>Photo capture &amp; annotation</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>Evidence-stamped photos</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>Video findings (20s)</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>Voice note transcription</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>Finding severity (Minor/Major/Safety)</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>19 built-in templates</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>Custom templates</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>5-language support</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>On-device AI (requires Apple Intelligence)</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>Watermark-free reports</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>Custom branding (logo &amp; signature)</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>iCloud sync</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
-                        <tr><td>Priority support</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
-                    </tbody>
-                </table>
+            <div class="tpl reveal">
+                <div><h3>Homes</h3><ul><li>Home Inspection</li><li>Full Home Inspection (122 items)</li><li>Pre-Listing Inspection</li><li>Four-Point Insurance</li><li>Deck &amp; Dock</li></ul></div>
+                <div><h3>Rentals</h3><ul><li>Property Move-In</li><li>Property Move-Out</li><li>Rental Turnover</li></ul></div>
+                <div><h3>Systems</h3><ul><li>Roof</li><li>HVAC Service Report</li><li>Electrical Safety</li><li>Plumbing</li><li>Septic System</li><li>Solar Panel</li><li>Pool &amp; Spa</li></ul></div>
+                <div><h3>Safety, sites and more</h3><ul><li>Commercial Building</li><li>Fire Safety</li><li>Mold &amp; Moisture</li><li>Radon Test</li><li>Pest Control</li><li>Land / Lot</li><li>Vehicle Fleet</li></ul></div>
             </div>
         </div>
     </section>
@@ -247,62 +313,88 @@
     <section class="section" id="pricing">
         <div class="container">
             <div class="section-head reveal">
-                <span class="eyebrow">Pricing</span>
-                <h2>Simple, professional pricing</h2>
-                <p>Start free. Upgrade for unlimited inspections, branded watermark-free reports, and iCloud sync.</p>
+                <h2>Try a whole inspection free</h2>
+                <p>Go Pro when you are ready to send the report. Subscribe, or pay once and keep it.</p>
             </div>
             <div class="pricing reveal">
                 <div class="price-card">
                     <h3>Free</h3>
                     <div class="amount">$0</div>
-                    <div class="per">Forever</div>
+                    <div class="per">No time limit</div>
                     <ul>
-                        <li>1 inspection</li>
-                        <li>1 report generation</li>
-                        <li>Photos, video &amp; voice notes</li>
-                        <li>All 19 templates + custom</li>
-                        <li>5-language support</li>
+                        <li>1 inspection with every capture tool</li>
+                        <li>All 22 templates, plus your own</li>
+                        <li>A preview of your PDF report</li>
+                        <li>iCloud sync and backups</li>
                     </ul>
-                    <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-soft">Download Free</a>
+                    <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-soft">Download free</a>
                 </div>
-                <div class="price-card featured">
-                    <div class="tag-pop">Popular</div>
+                <div class="price-card">
                     <h3>Pro Monthly</h3>
-                    <div class="amount">$2.99</div>
+                    <div class="amount">$9.99</div>
                     <div class="per">Per month</div>
                     <ul>
                         <li>Unlimited inspections</li>
-                        <li>Unlimited reports</li>
-                        <li>Watermark-free branded reports</li>
-                        <li>iCloud sync</li>
-                        <li>Priority support</li>
+                        <li>Send reports, invoices and repair lists</li>
+                        <li>Your logo, no watermark</li>
                     </ul>
-                    <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-primary">Get Pro</a>
+                    <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-soft">Get Pro Monthly</a>
                 </div>
                 <div class="price-card">
-                    <h3>Pro Annual</h3>
-                    <div class="amount">$24.99</div>
-                    <div class="per">Per year &middot; save 30%</div>
+                    <h3>Pro Yearly</h3>
+                    <div class="amount">$89.99</div>
+                    <div class="per">Per year, saves about 25%</div>
                     <ul>
-                        <li>All Pro features</li>
-                        <li>Best annual value</li>
-                        <li>Annual billing</li>
+                        <li>Everything in Pro</li>
+                        <li>One payment a year</li>
                     </ul>
-                    <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-soft">Get Pro</a>
+                    <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-soft">Get Pro Yearly</a>
                 </div>
                 <div class="price-card">
                     <h3>Pro Lifetime</h3>
-                    <div class="amount">$39.99</div>
+                    <div class="amount">$149.99</div>
                     <div class="per">One-time purchase</div>
                     <ul>
-                        <li>Lifetime Pro access</li>
-                        <li>All features, no subscription</li>
-                        <li>No recurring charges</li>
+                        <li>Everything in Pro</li>
+                        <li>No subscription, no renewals</li>
                     </ul>
-                    <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-soft">Get Pro</a>
+                    <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-soft">Get Pro Lifetime</a>
                 </div>
             </div>
-            <p class="fine-print">On-device AI requires iOS 26 and Apple Intelligence (iPhone 15 Pro or later with AI enabled). AI features are available to all plan tiers on compatible devices.</p>
+            <p class="fine-print">US prices. The App Store shows the price for your country before you buy. Subscriptions renew until you cancel.</p>
+
+            <div class="table-wrap reveal" style="margin-top: var(--space-10);">
+                <table class="comp-table">
+                    <thead><tr><th>Feature</th><th>Free</th><th>Pro</th></tr></thead>
+                    <tbody>
+                        <tr><td>Inspections</td><td>1</td><td class="yes">Unlimited</td></tr>
+                        <tr><td>Photos, video, voice notes, severity</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                        <tr><td>Built-in and custom templates</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                        <tr><td>On-device AI, on supported devices</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                        <tr><td>iCloud sync and backup export</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+                        <tr><td>PDF report</td><td>Preview</td><td class="yes">Complete, with your logo</td></tr>
+                        <tr><td>Send reports and CSV files</td><td class="no">No</td><td class="yes">Yes</td></tr>
+                        <tr><td>Send invoices with a payment link</td><td class="no">No</td><td class="yes">Yes</td></tr>
+                        <tr><td>Send repair lists and comparisons</td><td class="no">No</td><td class="yes">Yes</td></tr>
+                        <tr><td>Re-inspections and repeat inspections</td><td class="no">No</td><td class="yes">Yes</td></tr>
+                        <tr><td>Share your templates</td><td class="no">No</td><td class="yes">Yes</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section band" id="faq">
+        <div class="container">
+            <div class="section-head reveal"><h2>Common questions</h2></div>
+            <div class="faq faq-wrap reveal">
+                <details class="faq-item"><summary class="faq-q"><span>Can I send a report on the free plan?</span><span class="chev">+</span></summary><div class="faq-a"><p>No. The free plan shows a preview of your report on screen, with photos in low resolution and most notes hidden. Sending or saving the complete PDF needs Pro.</p></div></details>
+                <details class="faq-item"><summary class="faq-q"><span>Does it work offline?</span><span class="chev">+</span></summary><div class="faq-a"><p>Yes. You can inspect, take photos and create the report without a connection. Photo stamps show coordinates when the street address can't be looked up. Some devices need a connection to transcribe voice notes.</p></div></details>
+                <details class="faq-item"><summary class="faq-q"><span>Which devices can use the AI features?</span><span class="chev">+</span></summary><div class="faq-a"><p>Devices that support Apple Intelligence, such as iPhone 15 Pro or later, running iOS 26 with Apple Intelligence turned on. On other devices the AI buttons don't appear and everything else works the same.</p></div></details>
+                <details class="faq-item"><summary class="faq-q"><span>Is InspectKit certified for a home inspection standard?</span><span class="chev">+</span></summary><div class="faq-a"><p>No. The templates are general checklists. Check them against the rules and standards that apply to your work, and edit them where needed.</p></div></details>
+                <details class="faq-item"><summary class="faq-q"><span>Is there an Android version?</span><span class="chev">+</span></summary><div class="faq-a"><p>It is in development. See <a href="/inspectkit-android/">InspectKit for Android</a>.</p></div></details>
+            </div>
         </div>
     </section>
 
@@ -310,8 +402,8 @@
     <section class="section-sm">
         <div class="container">
             <div class="cta reveal">
-                <h2>Now Available on the App Store</h2>
-                <p>InspectKit is live and ready to streamline your inspection workflow. Download now and create your first professional report in minutes.</p>
+                <h2>Try it on your next inspection</h2>
+                <p>Your first inspection is free, with every template and capture tool.</p>
                 <div class="qr-wrap">
                     <div class="qr">
                         <img src="/inspectkit/appstore-qr.svg" alt="Scan to download InspectKit on the App Store">
@@ -338,6 +430,7 @@
                     <h4>InspectKit</h4>
                     <a href="/inspectkit/">Overview</a>
                     <a href="/inspectkit/#features">Features</a>
+                    <a href="/inspectkit/#templates">Templates</a>
                     <a href="/inspectkit/#pricing">Pricing</a>
                     <a href="/inspectkit/guides/home-inspection-report/">Home inspection report guide</a>
                     <a href="/inspectkit/support/">Support &amp; FAQ</a>

@@ -29,7 +29,7 @@ The skip link targets `#main`: use `<main id="main">` when the page has one. Lan
 | `duplicate-photo-finder` | Duplicate Photo &amp; Video Finder | ✅ Live | https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761 |
 | `receipt-digitizer` | Receipt Digitizer | ✅ Live | https://apps.apple.com/us/app/receipt-digitizer/id6771928139 |
 | `vow` | Vow | ✅ Live | https://apps.apple.com/us/app/vow-commitment-tracker/id6777075479 |
-| `inspectkit` | InspectKit Site Reports Pro | ✅ Live | https://apps.apple.com/us/app/inspectkit-site-reports-pro/id6782454914 |
+| `inspectkit` | InspectKit: Inspection Reports | ✅ Live | https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914 |
 | `reefdose` | ReefDose | ✅ Live | https://apps.apple.com/us/app/reefdose-dosing-calculator/id6782320223 |
 | `honestfast` | Honest Fast | ✅ Live | https://apps.apple.com/us/app/honest-fast-track-your-fasts/id6786001645 |
 | `homelogbook` | Home Logbook | ✅ Live | https://apps.apple.com/us/app/home-logbook/id6786788852 |
