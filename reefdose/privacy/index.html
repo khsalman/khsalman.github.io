@@ -50,6 +50,7 @@
                 <li><strong>Tank and parameter data:</strong> Tank name, volume, type, water parameters (calcium, alkalinity, magnesium, pH, salinity, temperature, and custom parameters), dosing records, and task schedules.</li>
                 <li><strong>Livestock inventory:</strong> Species, category, add date, care notes, and history, stored locally and, if iCloud sync is on, in your own iCloud account.</li>
                 <li><strong>Journal and timeline:</strong> Free-text journal entries and timeline events stored in the app sandbox.</li>
+                <li><strong>Photos:</strong> Tank and livestock photos you add, stored locally and, if iCloud sync is on, in your own iCloud account.</li>
                 <li><strong>Expense records:</strong> Amounts, categories, and notes stored locally.</li>
                 <li><strong>Settings:</strong> Language preference, currency, notification settings, and other app preferences stored in UserDefaults.</li>
             </ul>
@@ -77,7 +78,10 @@
             <ul>
                 <li><strong>Notifications:</strong> To send task reminders and re-engagement nudges. You control this in iOS Settings and can decline it during onboarding. Task reminder notifications are scheduled locally, no server is involved.</li>
                 <li><strong>iCloud (CloudKit):</strong> To sync your tank data across devices. You can turn it off for ReefDose in iOS Settings.</li>
-                <li><strong>Spotlight indexing:</strong> To allow Siri Shortcuts and Spotlight search to surface your tanks. Index entries contain only tank names, no parameter values.</li>
+                <li><strong>Camera:</strong> To take photos of your tank and livestock, and to scan test results and lab reports. The camera is used only when you choose to take a photo.</li>
+                <li><strong>Photos:</strong> To add pictures you choose to your photo journal and livestock, or to read test results from them. ReefDose uses only the pictures you pick. Numbers in a picture are read on your device, and the picture is not sent to us.</li>
+                <li><strong>Local network:</strong> To import readings from an aquarium controller, such as a Neptune Apex, when you choose to connect one. ReefDose sends the login you enter only to the controller address you enter. The password is saved in the Keychain on that device and is not synced.</li>
+                <li><strong>Spotlight indexing:</strong> To let you find your tanks and parameters in Spotlight search. Entries contain the tank name, type and volume, and the latest reading of each parameter. They stay in the search index on your device.</li>
             </ul>
 
             <h2>6. In-App Purchases</h2>
@@ -87,12 +91,12 @@
             <p>Your data exists only on your device (and in your iCloud account if sync is enabled). To delete it:</p>
             <ul>
                 <li>Delete individual tanks, parameters, livestock, or journal entries from within the app at any time.</li>
-                <li>Delete the app from your device to permanently remove all local ReefDose data.</li>
+                <li>Delete the app from your device to permanently remove all local ReefDose data. iOS may keep a saved controller password in the Keychain on your device.</li>
                 <li>If iCloud sync is enabled, deleting data in the app also removes it from iCloud.</li>
             </ul>
 
             <h2>8. Security</h2>
-            <p>ReefDose relies on iOS's built-in security model. App data is stored in the app sandbox, encrypted at rest by iOS data protection. No tank content is transmitted over the network except when you export and share it via the system share sheet, or when iCloud sync is enabled (encrypted by Apple).</p>
+            <p>ReefDose relies on iOS's built-in security model. App data is stored in the app sandbox, encrypted at rest by iOS data protection. No tank content is transmitted over the network except when you export and share it via the system share sheet, or when iCloud sync is enabled (encrypted by Apple). If you connect an aquarium controller, ReefDose talks to it directly, without going through our servers.</p>
 
             <h2>9. Children's Privacy</h2>
             <p>The App is rated 4+ and is appropriate for all ages. We do not knowingly collect personal information from children under 13.</p>
