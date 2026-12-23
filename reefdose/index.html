@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReefDose: Reef Tank Tracker and Dosing Calculator for iPhone</title>
-    <meta name="description" content="Log reef tank water tests, get exact doses, follow trends and never miss a water change. Siri, widgets and iCloud sync on iPhone and iPad. Free to start.">
-    <meta property="og:title" content="ReefDose: Reef Tank Tracker and Dosing Calculator">
-    <meta property="og:description" content="Log reef tank water tests, get exact doses, follow trends and never miss a water change. Siri, widgets and iCloud sync on iPhone and iPad. Free to start.">
-    <meta property="og:image" content="https://khsalman.github.io/reefdose/og.jpg">
+    <title>ReefDose: Aquarium Tracker, Reef Tank Log and Coral Dosing</title>
+    <meta name="description" content="Aquarium tracker for reef tanks. Log water tests, get exact coral doses and never miss a water change. Siri, widgets and iCloud sync. Free to start.">
+    <meta property="og:title" content="ReefDose: Aquarium Tracker">
+    <meta property="og:description" content="Aquarium tracker for reef tanks. Log water tests, get exact coral doses and never miss a water change. Siri, widgets and iCloud sync. Free to start.">
+    <meta property="og:image" content="https://khsalman.github.io/reefdose/og.jpg?v=7">
     <meta property="og:url" content="https://khsalman.github.io/reefdose/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -20,13 +20,14 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "ReefDose",
-  "operatingSystem": "iOS 18.0 or later",
+  "name": "ReefDose: Aquarium Tracker",
+  "alternateName": "ReefDose",
+  "operatingSystem": "iOS 18.0 or later, iPadOS 18.0 or later, macOS 15.0 or later",
   "applicationCategory": "UtilitiesApplication",
   "url": "https://khsalman.github.io/reefdose/",
   "downloadUrl": "https://apps.apple.com/us/app/reefdose-dosing-calculator/id6782320223",
-  "image": "https://khsalman.github.io/reefdose/og.jpg",
-  "description": "Reef tank tracker for water tests, dosing, maintenance and livestock.",
+  "image": "https://khsalman.github.io/reefdose/og.jpg?v=7",
+  "description": "Aquarium tracker for reef tanks: water tests, coral dosing, maintenance and livestock.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -66,6 +67,23 @@
         .hero-phones .phone { position: absolute; max-width: 290px; top: 0; }
         .hero-phones .front { left: 2%; z-index: 2; }
         .hero-phones .back { right: 0; top: 64px; }
+        .gallery { overflow: hidden; padding-bottom: var(--space-12); }
+        .gallery-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-5); }
+        .gallery-bar[hidden], .strip[hidden] { display: none; }
+        .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: #dcebf2; }
+        .seg button, .arrows button { font: inherit; font-weight: 700; border: 0; cursor: pointer; height: 44px; min-height: 0; color: var(--ink); box-shadow: none; transform: none; }
+        .seg button { padding: 0 22px; border-radius: 999px; background: none; }
+        .seg button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgba(7,47,85,.22); }
+        .arrows { display: flex; gap: 8px; }
+        .arrows button { width: 44px; padding: 0; border-radius: 50%; background: #dcebf2; font-size: 20px; }
+        .arrows button:disabled { opacity: .4; cursor: default; }
+        .strip { list-style: none; margin: 0 auto; padding: 0 max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); display: flex; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter))); scrollbar-width: none; }
+        .strip::-webkit-scrollbar { display: none; }
+        .strip:focus-visible { outline-offset: -3px; }
+        .strip li { flex: 0 0 auto; margin: 0 -1px 0 0; scroll-snap-align: start; }
+        .strip img { display: block; height: 600px; width: auto; max-width: none; }
+        .strip li:first-child img { border-radius: 28px 0 0 28px; }
+        .strip li:last-child img { border-radius: 0 28px 28px 0; }
         .show { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: var(--space-10); align-items: center; }
         .show + .show { margin-top: var(--space-12); }
         .show.flip .show-text { order: 2; }
@@ -83,6 +101,7 @@
             .reef-icon { margin-inline: auto; }
             .hero-phones { height: 470px; max-width: 420px; width: 100%; margin: 0 auto; }
             .hero-phones .phone { max-width: 230px; }
+            .strip img { height: 520px; }
             .show { grid-template-columns: 1fr; gap: var(--space-8); }
             .show.flip .show-text { order: 0; }
             .show + .show { margin-top: var(--space-11); }
@@ -98,6 +117,7 @@
             <button class="nav-toggle" aria-label="Menu">&#9776;</button>
             <nav class="nav">
                 <a href="/" class="muted">&#8592; All apps</a>
+                <a href="#screens">Screenshots</a>
                 <a href="#features">Features</a>
                 <a href="#pricing">Pricing</a>
                 <a href="/reefdose/support/">Support</a>
@@ -111,24 +131,66 @@
         <div class="bubbles" aria-hidden="true"><i style="left:4%;--s:10px;--d:13s;--w:0s"></i><i style="left:11%;--s:6px;--d:10s;--w:4s"></i><i style="left:22%;--s:14px;--d:17s;--w:7s"></i><i style="left:35%;--s:7px;--d:12s;--w:2s"></i><i style="left:47%;--s:9px;--d:15s;--w:9s"></i><i style="left:58%;--s:5px;--d:9s;--w:5s"></i><i style="left:66%;--s:12px;--d:16s;--w:1s"></i><i style="left:77%;--s:7px;--d:11s;--w:6s"></i><i style="left:86%;--s:10px;--d:14s;--w:3s"></i><i style="left:94%;--s:6px;--d:10s;--w:8s"></i></div>
         <div class="container hero-grid">
             <div class="hero-copy">
-                <img class="reef-icon" src="/reefdose/icon.webp" width="144" height="144" alt="ReefDose app icon">
+                <img class="reef-icon" src="/reefdose/icon.webp" width="288" height="288" alt="ReefDose app icon">
                 <h1>Keep your reef <em>stable</em>.</h1>
                 <p class="lead">Log a water test in seconds, get the exact dose for your tank, and see problems coming before your corals do.</p>
                 <div class="hero-cta">
                     <a href="https://apps.apple.com/us/app/reefdose-dosing-calculator/id6782320223" class="btn btn-white">Download on App Store</a>
                     <a href="#features" class="btn btn-on-dark">See how it works</a>
                 </div>
-                <p class="hero-note">Free to start. iPhone and iPad, iOS 18 or later.</p>
+                <p class="hero-note">Free to start. For iPhone, iPad and Mac with Apple silicon.</p>
             </div>
             <div class="hero-phones">
-                <div class="phone front"><img src="/reefdose/screens/dashboard.webp" width="603" height="1311" alt="ReefDose dashboard with the reef health score and latest readings" fetchpriority="high"></div>
-                <div class="phone back"><img src="/reefdose/screens/analytics.webp" width="603" height="1311" alt="ReefDose analytics for the same tank" fetchpriority="high"></div>
+                <div class="phone front"><img src="/reefdose/screens/dashboard.webp" width="640" height="1391" alt="ReefDose dashboard with the reef health score and latest readings" fetchpriority="high"></div>
+                <div class="phone back"><img src="/reefdose/screens/analytics.webp" width="640" height="1391" alt="ReefDose analytics for the same tank" fetchpriority="high"></div>
             </div>
         </div>
     </section>
 
+    <!-- Store screenshots: the eight pictures join into one scene, so there is no gap between them -->
+    <section class="section gallery" id="screens">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2>One day with your reef</h2>
+                <p>From the first test in the morning to one last look at night.</p>
+            </div>
+            <div class="gallery-bar" hidden>
+                <div class="seg" role="group" aria-label="Choose a device">
+                    <button type="button" aria-pressed="true" data-strip="strip-iphone">iPhone</button>
+                    <button type="button" aria-pressed="false" data-strip="strip-ipad">iPad</button>
+                </div>
+                <div class="arrows">
+                    <button type="button" data-dir="-1" aria-label="Previous screenshots">&#8592;</button>
+                    <button type="button" data-dir="1" aria-label="Next screenshots">&#8594;</button>
+                </div>
+            </div>
+        </div>
+        <div class="strip-wrap">
+            <ul class="strip" id="strip-iphone" tabindex="0" aria-label="iPhone screenshots, scroll sideways">
+                <li><img src="/reefdose/store/iphone-1.webp" width="660" height="1435" alt="Keep your reef thriving: the ReefDose dashboard with a reef health score of 98" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/iphone-2.webp" width="660" height="1435" alt="Know the exact dose: 11.0 mL calculated for a 90 gallon tank" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/iphone-3.webp" width="660" height="1435" alt="Snap the test, skip the typing: a handwritten test log read into values" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/iphone-4.webp" width="660" height="1435" alt="Catch a drop before it hurts: an alkalinity chart falling out of range" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/iphone-5.webp" width="660" height="1435" alt="Check tank mates before you buy: a warning that a Purple Tang needs a bigger tank" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/iphone-6.webp" width="660" height="1435" alt="Never forget a water change: a task timer on the Lock Screen" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/iphone-7.webp" width="660" height="1435" alt="Your reef, one glance away: Home Screen widgets" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/iphone-8.webp" width="660" height="1435" alt="Your reef log, on every device: ReefDose on iPhone and iPad" loading="lazy" draggable="false"></li>
+            </ul>
+            <ul class="strip" id="strip-ipad" tabindex="0" aria-label="iPad screenshots, scroll sideways" hidden>
+                <li><img src="/reefdose/store/ipad-1.webp" width="900" height="1200" alt="Keep your reef thriving: the ReefDose dashboard with a reef health score of 98" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/ipad-2.webp" width="900" height="1200" alt="Know the exact dose: 11.0 mL calculated for a 90 gallon tank" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/ipad-3.webp" width="900" height="1200" alt="Snap the test, skip the typing: a handwritten test log read into values" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/ipad-4.webp" width="900" height="1200" alt="Catch a drop before it hurts: an alkalinity chart falling out of range" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/ipad-5.webp" width="900" height="1200" alt="Check tank mates before you buy: a warning that a Purple Tang needs a bigger tank" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/ipad-6.webp" width="900" height="1200" alt="Never forget a water change: a task timer on the Lock Screen" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/ipad-7.webp" width="900" height="1200" alt="Your reef, one glance away: Home Screen widgets" loading="lazy" draggable="false"></li>
+                <li><img src="/reefdose/store/ipad-8.webp" width="900" height="1200" alt="Your reef log, on every device: ReefDose on iPhone and iPad" loading="lazy" draggable="false"></li>
+            </ul>
+        </div>
+    </section>
+
     <!-- Feature rows -->
-    <section class="section" id="features">
+    <section class="section" id="features" style="background:#fff;">
         <div class="container">
             <div class="show reveal">
                 <div class="show-text">
@@ -137,16 +199,16 @@
                     <p>Enter your latest reading and your target. ReefDose works out the dose from your tank volume and the product label.</p>
                     <ul class="feat"><li>Works for products that raise or lower a parameter</li><li>Tells you why when no dose is needed</li><li>Estimates when your bottle runs out</li></ul>
                 </div>
-                <div class="phone "><img src="/reefdose/screens/dosing.webp" width="603" height="1311" alt="Dosing calculator showing the dose for a tank" loading="lazy"></div>
+                <div class="phone "><img src="/reefdose/screens/dosing.webp" width="640" height="1391" alt="Dosing calculator showing the dose for a tank" loading="lazy"></div>
             </div>
             <div class="show flip reveal">
                 <div class="show-text">
                     <span class="eyebrow">Trends</span>
                     <h2>Spot drift before your corals do</h2>
                     <p>Corals care about stability more than perfect numbers. See each parameter against its target range, and how steady it has been.</p>
-                    <ul class="feat"><li>Slide your finger along a chart to read any test</li><li>A Stability Score for your tank and each parameter</li><li>Warnings when a value leaves its range</li></ul>
+                    <ul class="feat"><li>19 parameters built in, plus your own</li><li>Slide your finger along a chart to read any test</li><li>A Stability Score for your tank and each parameter</li><li>Warnings when a value leaves its range</li></ul>
                 </div>
-                <div class="phone "><img src="/reefdose/screens/chart.webp" width="603" height="1311" alt="Alkalinity chart with target range and history" loading="lazy"></div>
+                <div class="phone "><img src="/reefdose/screens/chart.webp" width="640" height="1391" alt="Alkalinity chart with target range and history" loading="lazy"></div>
             </div>
             <div class="show reveal">
                 <div class="show-text">
@@ -155,16 +217,34 @@
                     <p>Set how often each job repeats. ReefDose reminds you, and plans the next one when you tick it off.</p>
                     <ul class="feat"><li>Start a timer and follow it on your Lock Screen</li><li>Mark a task done from a Home Screen widget</li><li>Use a Focus to show only what is due today</li></ul>
                 </div>
-                <div class="phone "><img src="/reefdose/screens/tasks.webp" width="603" height="1311" alt="Task list with upcoming maintenance" loading="lazy"></div>
+                <div class="phone "><img src="/reefdose/screens/tasks.webp" width="640" height="1391" alt="Task list with upcoming maintenance" loading="lazy"></div>
             </div>
             <div class="show flip reveal">
                 <div class="show-text">
                     <span class="eyebrow">Livestock</span>
                     <h2>Every fish and coral on record</h2>
-                    <p>Keep species, dates, photos and notes together. Pro checks new arrivals against your tank and warns about bad matches.</p>
+                    <p>Keep species, dates, photos and notes together. Pro checks new arrivals against 151 common marine species and warns about bad matches.</p>
                     <ul class="feat"><li>Fish, corals and invertebrates</li><li>Notes and history for each one</li><li>Species database and compatibility checks with Pro</li></ul>
                 </div>
-                <div class="phone "><img src="/reefdose/screens/livestock.webp" width="603" height="1311" alt="Livestock list with fish and corals" loading="lazy"></div>
+                <div class="phone "><img src="/reefdose/screens/livestock.webp" width="640" height="1391" alt="Livestock list with fish and corals" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New in 7.0 -->
+    <section class="section" id="new">
+        <div class="container">
+            <div class="section-head reveal">
+                <h2>New in version 7.0</h2>
+                <p>The biggest update so far, with a new look and faster ways to log.</p>
+            </div>
+            <div class="grid grid-3">
+                <div class="feature reveal"><h3>A living reef</h3><p>A new icon and a new design, with moving water, passing fish and a health gauge that fills up.</p></div>
+                <div class="feature reveal"><h3>Log with your voice</h3><p>Tell Siri a test result and it is saved to your tank. It works in Shortcuts too.</p></div>
+                <div class="feature reveal"><h3>Timers on your Lock Screen</h3><p>Start a water change, put the phone down, and mark it done without opening the app.</p></div>
+                <div class="feature reveal"><h3>Better iCloud sync</h3><p>Changes reach your other devices faster, and Settings tells you if something has not synced yet.</p></div>
+                <div class="feature reveal"><h3>Refreshed widgets</h3><p>Reef health, your latest reading and the next task, now in all five languages.</p></div>
+                <div class="feature reveal"><h3>Better reports <span class="pro-tag">Pro</span></h3><p>A new Excel workbook with charts, and redesigned PDF reports that are easier to read.</p></div>
             </div>
         </div>
     </section>
@@ -179,7 +259,7 @@
             <div class="grid grid-3">
                 <div class="feature reveal"><div class="f-icon">&#127908;</div><h3>Siri and Shortcuts</h3><p>Say your test result out loud and it is saved to your tank, even with wet hands.</p></div>
                 <div class="feature reveal"><div class="f-icon">&#128247;</div><h3>Scan a test</h3><p>Photograph a checker display or your handwritten log. ReefDose reads the numbers for you to confirm.</p></div>
-                <div class="feature reveal"><div class="f-icon">&#128241;</div><h3>Home Screen widgets</h3><p>Reef health, your latest reading and the next task, for the tank you choose.</p></div>
+                <div class="feature reveal"><div class="f-icon">&#128241;</div><h3>Widgets</h3><p>Reef health, your latest reading and the next task on your Home Screen or Lock Screen, for the tank you choose.</p></div>
                 <div class="feature reveal"><div class="f-icon">&#9729;&#65039;</div><h3>iCloud sync</h3><p>Your tanks on all your devices, stored in your own iCloud account. A clear status shows when everything is synced.</p></div>
                 <div class="feature reveal"><div class="f-icon">&#127793;</div><h3>New Tank Guide</h3><p>Step by step help while a new tank cycles, with the right tests at the right time.</p></div>
                 <div class="feature reveal"><div class="f-icon">&#128214;</div><h3>Journal and timeline</h3><p>Write down what you see, and look back at everything that happened in your tank.</p></div>
@@ -223,7 +303,7 @@
                         <li>Journal, timeline and achievements</li>
                         <li>Siri logging and test scanning</li>
                         <li>iCloud sync across devices</li>
-                        <li>Home Screen widgets</li>
+                        <li>Home Screen and Lock Screen widgets</li>
                     </ul>
                     <a href="https://apps.apple.com/us/app/reefdose-dosing-calculator/id6782320223" class="btn btn-soft">Download free</a>
                 </div>
@@ -281,7 +361,7 @@
                 <details class="reveal"><summary>Is ReefDose free?</summary><p>Yes. The free plan has one active tank, unlimited test logging, reminders, one dosing product, widgets and iCloud sync, with no time limit.</p></details>
                 <details class="reveal"><summary>Where is my data stored?</summary><p>On your device and, when you are signed in to iCloud, in your own private iCloud account. We can't see your tank data. The app sends anonymous usage and crash data, without your tank details.</p></details>
                 <details class="reveal"><summary>What happens if I cancel Pro?</summary><p>Nothing is deleted. Your extra tanks are locked until you subscribe again, and your first tank keeps working.</p></details>
-                <details class="reveal"><summary>Which devices does it work on?</summary><p>iPhone and iPad with iOS or iPadOS 18 or later.</p></details>
+                <details class="reveal"><summary>Which devices does it work on?</summary><p>iPhone and iPad with iOS or iPadOS 18 or later, and Macs with Apple silicon on macOS 15 or later. The app is in English, Spanish, French, Portuguese and Japanese.</p></details>
             </div>
         </div>
     </section>
@@ -344,5 +424,37 @@
     </footer>
 
     <script src="/assets/js/lynx.js"></script>
+    <script>
+        /* Screenshot strip: device switch and arrow buttons. Without JS the iPhone strip still scrolls. */
+        (function () {
+            var bar = document.querySelector('.gallery-bar');
+            var strips = document.querySelectorAll('.strip');
+            var arrows = bar.querySelectorAll('[data-dir]');
+            var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+            function current() { return document.querySelector('.strip:not([hidden])'); }
+            function update() {
+                var s = current();
+                arrows[0].disabled = s.scrollLeft < 4;
+                arrows[1].disabled = s.scrollLeft > s.scrollWidth - s.clientWidth - 4;
+            }
+            bar.addEventListener('click', function (e) {
+                var b = e.target.closest('button');
+                if (!b) return;
+                if (b.dataset.dir) {
+                    var s = current(), step = s.querySelector('li').offsetWidth;
+                    var n = Math.max(1, Math.floor(s.clientWidth / step) - 1);
+                    s.scrollBy({ left: b.dataset.dir * n * step, behavior: calm.matches ? 'auto' : 'smooth' });
+                    return;
+                }
+                strips.forEach(function (s) { s.hidden = s.id !== b.dataset.strip; });
+                bar.querySelectorAll('[data-strip]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+                update();
+            });
+            strips.forEach(function (s) { s.addEventListener('scroll', update, { passive: true }); });
+            window.addEventListener('resize', update);
+            bar.hidden = false;
+            update();
+        })();
+    </script>
 </body>
 </html>
