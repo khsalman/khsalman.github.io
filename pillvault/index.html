@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pill Reminder and Medication Tracker App for iPhone | PillVault</title>
-    <meta name="description" content="Pill reminder and medication tracker app for iPhone. Set dose reminders, log every dose, track refills and prescriptions. Data stays on your device, with optional iCloud. Free to start.">
+    <meta name="description" content="Pill reminder and medication tracker app for iPhone and iPad. Take, snooze or skip from the reminder, scan labels, and know when to refill. Private, with no account. Free to start.">
     <meta name="keywords" content="medication tracker, pill reminder, dose log, refill tracker, prescription organizer, medicine adherence, medication compliance, tablet schedule, medication history, adherence insights, doselog, pill organizer, medication schedule">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://khsalman.github.io/pillvault/">
     <meta property="og:title" content="PillVault: Medication Tracker - Pill Reminder, Dose Log &amp; Refill Tracker">
-    <meta property="og:description" content="Track every dose, stay ahead of refills, understand your adherence, and bring a clear medication report to your next doctor visit.">
-    <meta property="og:image" content="https://khsalman.github.io/pillvault/PillVault-icon.png">
+    <meta property="og:description" content="Pill reminders you can answer, a clear record of every dose, and a warning before you run out. Private, with no account.">
+    <meta property="og:image" content="https://khsalman.github.io/pillvault/icon.png">
     <meta property="og:site_name" content="LynxApps">
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="PillVault: Medication Tracker">
-    <meta name="twitter:description" content="Track every dose, stay ahead of refills, understand your adherence, and bring a clear medication report to your next doctor visit.">
-    <meta name="twitter:image" content="https://khsalman.github.io/pillvault/PillVault-icon.png">
+    <meta name="twitter:description" content="Pill reminders you can answer, a clear record of every dose, and a warning before you run out. Private, with no account.">
+    <meta name="twitter:image" content="https://khsalman.github.io/pillvault/icon.png">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://khsalman.github.io/pillvault/">
@@ -40,7 +40,7 @@
         },
         "url": "https://khsalman.github.io/pillvault/",
         "downloadUrl": "https://apps.apple.com/us/app/pillvault-pill-reminder/id6773266360",
-        "image": "https://khsalman.github.io/pillvault/PillVault-icon.png",
+        "image": "https://khsalman.github.io/pillvault/icon.png",
         "author": {
             "@type": "Organization",
             "name": "LynxApps",
@@ -100,25 +100,6 @@
             width: 100%;
             height: auto;
             display: block;
-        }
-        /* placeholder shown before image loads */
-        .screenshot-card .sc-placeholder {
-            aspect-ratio: 9/19.5;
-            background: linear-gradient(145deg, var(--accent-soft), var(--accent-border));
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 24px;
-            text-align: center;
-        }
-        .screenshot-card .sc-placeholder .sc-emoji { font-size: 2.4rem; }
-        .screenshot-card .sc-placeholder .sc-label {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--accent);
-            line-height: 1.3;
         }
         .sc-caption {
             font-size: 12px;
@@ -197,30 +178,12 @@
         }
         .screen-feature-img img {
             width: min(260px, 90%);
+            height: auto;
             border-radius: 28px;
             box-shadow: 0 16px 56px rgba(0,0,0,.14), 0 4px 16px rgba(0,0,0,.08);
         }
-        .screen-feature-img .img-placeholder {
-            width: min(260px, 90%);
-            aspect-ratio: 9/19.5;
-            border-radius: 28px;
-            background: linear-gradient(145deg, var(--accent-soft), var(--accent-border));
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            box-shadow: 0 16px 56px rgba(0,0,0,.14);
-        }
-        .screen-feature-img .img-placeholder .ph-emoji { font-size: 3rem; }
-        .screen-feature-img .img-placeholder .ph-label {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--accent);
-            text-align: center;
-            padding: 0 20px;
-        }
         @media (max-width: 760px) {
+            .pill-app-icon { margin-left: auto; margin-right: auto; }
             .screen-feature-inner,
             .screen-feature-inner.reverse {
                 grid-template-columns: 1fr;
@@ -247,33 +210,30 @@
         </div>
     </header>
 
+    <!-- This page describes version 7.0. Until 7.0 is on the App Store, keep the "from version 7.0" notes; after that they can go. -->
     <!-- Hero -->
     <section id="main" class="hero">
         <div class="container hero-grid">
             <div>
-                <img src="/pillvault/PillVault-icon.png"
-                     alt="PillVault: Medication Tracker app icon"
-                     class="pill-app-icon"
-                     onerror="this.style.display='none'">
-                <span class="eyebrow">Medication Tracker &amp; Pill Reminder for iPhone</span>
-                <h1>Your medications. <span class="gradient-text">Under control.</span></h1>
-                <p class="lead">Track every dose, stay ahead of refills, understand your adherence, and bring a clear medication report to your next doctor visit.</p>
+                <img src="/pillvault/icon.png" width="96" height="96" alt="PillVault app icon" class="pill-app-icon">
+                <span class="eyebrow">Pill Reminder &amp; Medication Tracker for iPhone and iPad</span>
+                <h1>Take every dose, <span class="gradient-text">on time.</span></h1>
+                <p class="lead">PillVault reminds you to take your medicine, then reminds you again if you forget. See what is due, what you have taken and when to refill.</p>
                 <div class="hero-cta">
                     <a href="https://apps.apple.com/us/app/pillvault-pill-reminder/id6773266360" class="btn btn-primary">Download on App Store</a>
                     <a href="/pillvault/support/" class="btn btn-ghost">Get help</a>
                 </div>
                 <div class="hero-meta">
-                    <div><div class="m-val gradient-text">iCloud</div><div class="m-lbl">Sync across devices</div></div>
+                    <div><div class="m-val gradient-text">No ads</div><div class="m-lbl">From version 7.0</div></div>
                     <div><div class="m-val gradient-text">No</div><div class="m-lbl">Account needed</div></div>
                     <div><div class="m-val gradient-text">Free</div><div class="m-lbl">To get started</div></div>
-                    <div><div class="m-val gradient-text">iOS+</div><div class="m-lbl">iPhone &amp; iPad</div></div>
+                    <div><div class="m-val gradient-text">iOS 18+</div><div class="m-lbl">iPhone &amp; iPad</div></div>
                 </div>
             </div>
             <div class="hero-visual">
                 <div class="screen-feature-img">
-                    <img src="/pillvault/screenshots/PV-Splash-01.png"
-                         alt="PillVault today screen showing 100% adherence for 2 doses"
-                         onerror="this.outerHTML='<div class=\'device\'><div class=\'device-screen\'><div class=\'d-icon\'>💊</div><div class=\'d-title\'>PillVault</div><div class=\'d-sub\'>Medication Tracker</div></div><div class=\'device-float f1\'><span class=\'dot\'>⏰</span> Dose reminder</div><div class=\'device-float f2\'><span class=\'dot\'>📊</span> 94% adherence</div></div>'">
+                    <img src="/pillvault/screens/today.webp" width="640" height="1391"
+                         alt="PillVault Today screen with the next dose and a Take button">
                 </div>
             </div>
         </div>
@@ -284,41 +244,47 @@
         <div class="container">
             <div class="section-head reveal">
                 <span class="eyebrow">See it in action</span>
-                <h2>Everything you need, beautifully simple</h2>
-                <p>Swipe through to see PillVault in action - from today's doses to detailed analytics and shareable reports.</p>
+                <h2>Your medicines in one calm place</h2>
+                <p>These are screens from version 7.0, a new design with faster ways to log a dose. If your app looks different, update it in the App Store.</p>
             </div>
         </div>
         <div class="screenshots-wrapper">
             <div class="screenshots-scroll">
                 <div class="screenshot-card reveal">
-                    <img src="/pillvault/screenshots/PV-Splash-01.png"
-                         alt="PillVault today screen - dose tracker showing 100% adherence">
-                    <div class="sc-caption">Today - doses &amp; adherence at a glance</div>
+                    <img src="/pillvault/screens/today.webp" width="640" height="1391" alt="Today screen with the next dose, Skip and Take buttons, and the doses still to take" loading="lazy">
+                    <div class="sc-caption">Today: what is due and what is done</div>
                 </div>
                 <div class="screenshot-card reveal">
-                    <img src="/pillvault/screenshots/PV-Splash-02.png"
-                         alt="PillVault medications list - all active prescriptions in one view">
-                    <div class="sc-caption">Medications - every prescription organised</div>
+                    <img src="/pillvault/screens/reminder.webp" width="640" height="1391" alt="Dose reminder on the Lock Screen with Take, Snooze and Skip" loading="lazy">
+                    <div class="sc-caption">Reminders: answer without opening the app</div>
                 </div>
                 <div class="screenshot-card reveal">
-                    <img src="/pillvault/screenshots/PV-Splash-03.png"
-                         alt="PillVault reminders - custom dose schedules and notification times">
-                    <div class="sc-caption">Reminders - timed alerts for every dose</div>
+                    <img src="/pillvault/screens/label-scan.webp" width="640" height="1391" alt="Medicine label being read, with each detail listed for you to confirm" loading="lazy">
+                    <div class="sc-caption">Label scan: you confirm every line</div>
                 </div>
                 <div class="screenshot-card reveal">
-                    <img src="/pillvault/screenshots/PV-Splash-04.png"
-                         alt="PillVault analytics - adherence percentage, streaks, and trend chart">
-                    <div class="sc-caption">Analytics - know how you're doing</div>
+                    <img src="/pillvault/screens/widget.webp" width="640" height="1391" alt="Home Screen widget showing the next dose with a Take button" loading="lazy">
+                    <div class="sc-caption">Widgets: your next dose in view (Premium)</div>
                 </div>
                 <div class="screenshot-card reveal">
-                    <img src="/pillvault/screenshots/PV-Splash-05.png"
-                         alt="PillVault history - complete dose log with taken and missed entries">
-                    <div class="sc-caption">History - every dose, every day</div>
+                    <img src="/pillvault/screens/critical-alarm.webp" width="640" height="1391" alt="Full-screen alarm for a critical medicine with a Take button" loading="lazy">
+                    <div class="sc-caption">Critical alarms: for iOS 26 (Premium)</div>
                 </div>
                 <div class="screenshot-card reveal">
-                    <img src="/pillvault/screenshots/PV-Splash-06.png"
-                         alt="PillVault reports - PDF and CSV export for sharing with your doctor">
-                    <div class="sc-caption">Reports - share with your doctor</div>
+                    <img src="/pillvault/screens/calendar.webp" width="640" height="1391" alt="Month calendar with a ring for each day showing taken and missed doses" loading="lazy">
+                    <div class="sc-caption">Calendar: every day at a glance</div>
+                </div>
+                <div class="screenshot-card reveal">
+                    <img src="/pillvault/screens/refills.webp" width="640" height="1391" alt="Medications list showing the pills left and the days until a refill" loading="lazy">
+                    <div class="sc-caption">Refills: know before you run out</div>
+                </div>
+                <div class="screenshot-card reveal">
+                    <img src="/pillvault/screens/doctor-report.webp" width="640" height="1391" alt="First page of the PDF medication report" loading="lazy">
+                    <div class="sc-caption">Doctor report: share it as a PDF (Premium)</div>
+                </div>
+                <div class="screenshot-card reveal">
+                    <img src="/pillvault/screens/history.webp" width="640" height="1391" alt="History screen with 30-day adherence, taken and missed doses" loading="lazy">
+                    <div class="sc-caption">History: how the last 30 days went</div>
                 </div>
             </div>
         </div>
@@ -330,143 +296,134 @@
             <div class="section-head reveal">
                 <span class="eyebrow">Features</span>
                 <h2>Everything you need to stay on track</h2>
+                <p>Features of version 7.0. Reminders, label scan and refill tracking are free.</p>
             </div>
 
-            <!-- 1. Medications -->
+            <!-- 1. Dose Reminders -->
             <div class="screen-feature">
                 <div class="screen-feature-inner">
-                    <div class="screen-feature-copy reveal">
-                        <span class="eyebrow">Medication Organizer</span>
-                        <h2>Every medication. <strong>One clear view.</strong></h2>
-                        <p class="lead">Organize medicines, doses, instructions, and schedules in one place - whether you take one medication or manage several prescriptions.</p>
-                        <ul>
-                            <li>Add medications with daily, weekly, interval, or custom schedules</li>
-                            <li>Schedule multiple doses throughout the day</li>
-                            <li>Support for tablets, capsules, liquids, drops, sprays, patches, injections, inhalers &amp; more</li>
-                            <li>Add prescribing doctor details and personal notes</li>
-                            <li>Set start and end dates for short-term courses</li>
-                            <li>Keep complete medication history even for inactive prescriptions</li>
-                        </ul>
-                    </div>
-                    <div class="screen-feature-img reveal">
-                        <img src="/pillvault/screenshots/PV-Splash-02.png"
-                             alt="PillVault medications list showing active prescriptions with dose times and color coding">
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. Reminders -->
-            <div class="screen-feature">
-                <div class="screen-feature-inner reverse">
                     <div class="screen-feature-copy reveal">
                         <span class="eyebrow">Dose Reminders</span>
-                        <h2>Reminders built <strong>around your routine.</strong></h2>
-                        <p class="lead">Set the right time for every dose and stay on schedule - never lose track of a dose again.</p>
+                        <h2>Reminders you can <strong>answer.</strong></h2>
+                        <p class="lead">Take, snooze or skip a dose right from the notification. If it is still open after 30 minutes, PillVault reminds you once more.</p>
                         <ul>
-                            <li>Personalised reminders for each medication and dose time</li>
-                            <li>Custom schedules with multiple doses per day</li>
-                            <li>See overdue doses at a glance</li>
-                            <li>View your next dose with Live Activities on the Lock Screen</li>
-                            <li>Use Siri &amp; Shortcuts to log doses and check adherence hands-free</li>
+                            <li>Take, snooze for 10 minutes, or skip without opening the app</li>
+                            <li>A second reminder if a dose is still open. You can switch it off</li>
+                            <li>Daily, every few days, chosen weekdays, or cycles such as 21 days on and 7 off</li>
+                            <li>As-needed medicines, logged when you take them</li>
+                            <li>Your next dose on the Lock Screen with Live Activities</li>
                         </ul>
                     </div>
                     <div class="screen-feature-img reveal">
-                        <img src="/pillvault/screenshots/PV-Splash-03.png"
-                             alt="PillVault reminders screen showing per-medication notification toggles and times">
+                        <img src="/pillvault/screens/reminder.webp" width="640" height="1391" loading="lazy"
+                             alt="Dose reminder with Take, Snooze 10 min and Skip actions">
                     </div>
                 </div>
             </div>
 
-            <!-- 3. Analytics -->
-            <div class="screen-feature">
-                <div class="screen-feature-inner">
-                    <div class="screen-feature-copy reveal">
-                        <span class="eyebrow">Medication Adherence</span>
-                        <h2>Know how <strong>you're doing.</strong></h2>
-                        <p class="lead">Turn your medication history into powerful adherence insights. See patterns, build streaks, and have informed conversations with your healthcare provider.</p>
-                        <ul>
-                            <li>Track daily, weekly, and monthly adherence</li>
-                            <li>See completed and missed doses with trend charts</li>
-                            <li>Build medication streaks and track your personal best</li>
-                            <li>Per-medication adherence breakdown</li>
-                            <li>Actionable insights to help you improve</li>
-                        </ul>
-                    </div>
-                    <div class="screen-feature-img reveal">
-                        <img src="/pillvault/screenshots/PV-Splash-04.png"
-                             alt="PillVault analytics screen showing 92% adherence, 14-day streak, and weekly trend chart">
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4. History -->
+            <!-- 2. Label Scan -->
             <div class="screen-feature">
                 <div class="screen-feature-inner reverse">
                     <div class="screen-feature-copy reveal">
-                        <span class="eyebrow">Dose Log &amp; History</span>
-                        <h2>Every dose. <strong>Every day.</strong></h2>
-                        <p class="lead">Review your complete medication history and stay accountable - see exactly what was taken, when, and what was missed.</p>
+                        <span class="eyebrow">Label Scan</span>
+                        <h2>Scan the label. <strong>Skip the typing.</strong></h2>
+                        <p class="lead">Take a photo of the box or bottle and PillVault fills in the name, strength and schedule it can read. You check every line before it is saved.</p>
                         <ul>
-                            <li>Log each dose with a single tap</li>
-                            <li>Undo a mistaken log instantly</li>
-                            <li>Clearly shows taken, on-time, and missed doses</li>
-                            <li>Detailed timeline with scheduled vs actual times</li>
-                            <li>30-day history with running adherence percentage</li>
-                            <li>Review your medication history in a calendar view</li>
+                            <li>The photo is read on your device, and is never saved or sent</li>
+                            <li>If the label does not say clearly how often, PillVault asks you instead of guessing</li>
+                            <li>Prefer to type? A name and a time are enough</li>
+                            <li>Tablets, capsules, liquids, drops, sprays, patches, injections, inhalers and more</li>
+                            <li>Add notes, your doctor, and start and end dates when you need them</li>
                         </ul>
                     </div>
                     <div class="screen-feature-img reveal">
-                        <img src="/pillvault/screenshots/PV-Splash-05.png"
-                             alt="PillVault history screen showing dose log with taken and missed entries across multiple days">
+                        <img src="/pillvault/screens/label-scan.webp" width="640" height="1391" loading="lazy"
+                             alt="Scan Label screen listing the details read from a medicine label">
                     </div>
                 </div>
             </div>
 
-            <!-- 5. Reports -->
+            <!-- 3. Dose Log &amp; Calendar -->
             <div class="screen-feature">
                 <div class="screen-feature-inner">
                     <div class="screen-feature-copy reveal">
-                        <span class="eyebrow">Medication Reports</span>
-                        <h2>Reports you can <strong>actually share.</strong></h2>
-                        <p class="lead">Create detailed reports to share with your doctor, caregiver, or for your personal records - generated in seconds, directly from your dose history.</p>
+                        <span class="eyebrow">Dose Log &amp; Calendar</span>
+                        <h2>Never wonder <strong>if you took it.</strong></h2>
+                        <p class="lead">See today at a glance, and look back at any day to check what was taken, skipped or missed.</p>
                         <ul>
-                            <li>Comprehensive PDF report with adherence summary, history, and insights</li>
-                            <li>Medication-by-medication performance review</li>
-                            <li>Calendar-based adherence patterns</li>
-                            <li>Refill status and healthcare provider information</li>
-                            <li>CSV export for analysis or backup</li>
-                            <li>Share with your doctor, email, or save to Files</li>
+                            <li>Log a dose with one tap, and undo a mistake</li>
+                            <li>A calendar with a ring for every day</li>
+                            <li>History with your adherence for the past 30 days</li>
+                            <li>Mark a dose you took but forgot to log yesterday</li>
+                            <li>Analytics and personal insights with Premium</li>
                         </ul>
                     </div>
                     <div class="screen-feature-img reveal">
-                        <img src="/pillvault/screenshots/PV-Splash-06.png"
-                             alt="PillVault reports screen showing PDF report and CSV export options with full content breakdown">
+                        <img src="/pillvault/screens/calendar.webp" width="640" height="1391" loading="lazy"
+                             alt="Calendar screen with rings for taken and missed doses">
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- Refill Tracking -->
-    <section class="section band" id="refills">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Refill Tracker</span>
-                <h2>Stay ahead of refills - never run out</h2>
-                <p>Running out of an important medication should not be a surprise. PillVault tracks your supply and tells you when to refill before you hit zero.</p>
+            <!-- 4. Refill Tracker -->
+            <div class="screen-feature" id="refills">
+                <div class="screen-feature-inner reverse">
+                    <div class="screen-feature-copy reveal">
+                        <span class="eyebrow">Refill Tracker</span>
+                        <h2>Know <strong>before you run out.</strong></h2>
+                        <p class="lead">Enter how many you have. The count goes down as you take doses, and PillVault tells you when it is time to refill.</p>
+                        <ul>
+                            <li>Pills left and days until a refill, next to each medicine</li>
+                            <li>A refill reminder when your supply runs low</li>
+                            <li>Undo a dose and the count goes back up</li>
+                        </ul>
+                    </div>
+                    <div class="screen-feature-img reveal">
+                        <img src="/pillvault/screens/refills.webp" width="640" height="1391" loading="lazy"
+                             alt="Medications screen with the days until each refill and the pills left">
+                    </div>
+                </div>
             </div>
-            <div class="steps">
-                <div class="step reveal">
-                    <h3>Track your supply</h3>
-                    <p>Enter your current medication quantity and record refill dates as you go. PillVault automatically estimates your remaining days of supply based on your dosing schedule.</p>
+
+            <!-- 5. Critical Alarms &amp; Widgets &middot; Premium -->
+            <div class="screen-feature">
+                <div class="screen-feature-inner">
+                    <div class="screen-feature-copy reveal">
+                        <span class="eyebrow">Critical Alarms &amp; Widgets &middot; Premium</span>
+                        <h2>A real alarm for doses <strong>that can't wait.</strong></h2>
+                        <p class="lead">Choose the medicines that matter most, and PillVault rings an alarm at dose time, even in Silent mode.</p>
+                        <ul>
+                            <li>Critical alarms sound through Silent mode and Focus. They need iOS 26</li>
+                            <li>Take the dose straight from the alarm</li>
+                            <li>Home and Lock Screen widgets show your next dose</li>
+                            <li>Mark it taken with the Take button on the Home Screen widget</li>
+                        </ul>
+                    </div>
+                    <div class="screen-feature-img reveal">
+                        <img src="/pillvault/screens/critical-alarm.webp" width="640" height="1391" loading="lazy"
+                             alt="Alarm screen for a critical medicine with Take and slide to stop">
+                    </div>
                 </div>
-                <div class="step reveal">
-                    <h3>See refill status at a glance</h3>
-                    <p>Clear color-coded refill status indicators show how urgently each prescription needs a refill - so you can plan ahead without guessing.</p>
-                </div>
-                <div class="step reveal">
-                    <h3>Get refill reminders</h3>
-                    <p>PillVault sends reminders before your supply runs low, giving you enough lead time to contact your pharmacy or doctor without rushing.</p>
+            </div>
+
+            <!-- 6. Doctor Report &middot; Premium -->
+            <div class="screen-feature">
+                <div class="screen-feature-inner reverse">
+                    <div class="screen-feature-copy reveal">
+                        <span class="eyebrow">Doctor Report &middot; Premium</span>
+                        <h2>Arrive at the doctor <strong>prepared.</strong></h2>
+                        <p class="lead">Your medicines, adherence and dose history in one clear PDF, built from what you logged.</p>
+                        <ul>
+                            <li>See page one of your report for free</li>
+                            <li>Share the full PDF with your doctor, or save it to Files</li>
+                            <li>Medicine by medicine results, calendar and refill status</li>
+                            <li>Export your history as a CSV file</li>
+                        </ul>
+                    </div>
+                    <div class="screen-feature-img reveal">
+                        <img src="/pillvault/screens/doctor-report.webp" width="640" height="1391" loading="lazy"
+                             alt="PDF medication report ready to share">
+                    </div>
                 </div>
             </div>
         </div>
@@ -478,38 +435,38 @@
             <div class="section-head reveal">
                 <span class="eyebrow">Built for Apple Devices</span>
                 <h2>A native Apple experience for iPhone and iPad</h2>
-                <p>PillVault is designed from the ground up as a native SwiftUI app - fast, accessible, and deeply integrated with the Apple devices you already use.</p>
+                <p>Made for the devices you already use, and easy to read at any text size.</p>
             </div>
             <div class="grid grid-3">
                 <div class="feature reveal">
                     <div class="f-icon">☁️</div>
                     <h3>iCloud sync</h3>
-                    <p>Your medication data syncs seamlessly across all your Apple devices through iCloud. Start on iPhone, check in on iPad - everything stays in sync automatically.</p>
+                    <p>If you use iCloud, your medicines and history sync between your iPhone and iPad through your own private iCloud.</p>
                 </div>
                 <div class="feature reveal">
                     <div class="f-icon">📱</div>
                     <h3>Live Activities</h3>
-                    <p>See your next dose right on the Lock Screen with Live Activities - without unlocking your phone. Your medication schedule stays visible throughout the day.</p>
+                    <p>See your next dose on the Lock Screen without unlocking your phone.</p>
                 </div>
                 <div class="feature reveal">
                     <div class="f-icon">🗣️</div>
                     <h3>Siri &amp; Shortcuts</h3>
-                    <p>Use Siri and Apple Shortcuts to log supported doses and check your adherence hands-free. Medication management that fits into your daily routine.</p>
+                    <p>Ask Siri to log a dose or tell you how many you have taken today.</p>
                 </div>
                 <div class="feature reveal">
                     <div class="f-icon">🌙</div>
-                    <h3>Dark Mode &amp; Dynamic Type</h3>
-                    <p>Full support for Dark Mode, Dynamic Type, and iOS accessibility features - easy to read and use for everyone, any time of day.</p>
+                    <h3>Easy to read</h3>
+                    <p>Dark Mode, large text and VoiceOver are supported throughout the app.</p>
                 </div>
                 <div class="feature reveal">
-                    <div class="f-icon">⚡</div>
-                    <h3>Modern SwiftUI</h3>
-                    <p>Built with SwiftUI for a fast, fluid experience on every supported device. A clean, modern interface that feels right at home on iPhone and iPad.</p>
+                    <div class="f-icon">🌍</div>
+                    <h3>Five languages</h3>
+                    <p>English, Spanish, French, Portuguese and Japanese. You can change the language inside the app.</p>
                 </div>
                 <div class="feature reveal">
                     <div class="f-icon">🛡️</div>
                     <h3>Private by design</h3>
-                    <p>Medication data is stored on-device and synced via iCloud. PillVault does not transmit your health information to any external server.</p>
+                    <p>Your medicines stay on your device and in your private iCloud. Medicine names are never part of our usage statistics.</p>
                 </div>
             </div>
         </div>
@@ -521,64 +478,66 @@
             <div class="section-head reveal">
                 <span class="eyebrow">Pricing</span>
                 <h2>Start free. Upgrade when you're ready.</h2>
-                <p>PillVault is free to download. Upgrade to Premium for unlimited medications, advanced adherence insights, detailed reports, and an ad-free experience.</p>
+                <p>All reminders are free. Premium adds unlimited medicines, critical alarms, widgets and the full doctor report. This is what you get from version 7.0.</p>
             </div>
             <div class="pricing">
                 <div class="price-card reveal">
                     <h3>Free</h3>
                     <div class="amount">$0</div>
-                    <div class="per">Forever</div>
+                    <div class="per">No time limit</div>
                     <ul>
-                        <li>Track medications</li>
-                        <li>Dose reminders</li>
+                        <li>1 active medicine (3 if you used PillVault before version 7.0)</li>
+                        <li>All reminders, with snooze and skip</li>
+                        <li>Label scan</li>
                         <li>Refill tracking</li>
-                        <li>Basic dose history</li>
-                        <li>Ad-supported</li>
+                        <li>Calendar, history and iCloud sync</li>
+                        <li>Page one of the doctor report</li>
                     </ul>
                     <a href="https://apps.apple.com/us/app/pillvault-pill-reminder/id6773266360" class="btn btn-soft">Download Free</a>
                 </div>
                 <div class="price-card featured reveal">
-                    <div class="tag-pop">Most Popular</div>
-                    <h3>Premium Monthly</h3>
-                    <div class="amount">Premium</div>
-                    <div class="per">Billed monthly</div>
-                    <ul>
-                        <li>Unlimited medications</li>
-                        <li>Ad-free experience</li>
-                        <li>Advanced adherence insights</li>
-                        <li>Detailed medication reports</li>
-                        <li>PDF &amp; CSV exports</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/pillvault-pill-reminder/id6773266360" class="btn btn-primary">Download on App Store</a>
-                </div>
-                <div class="price-card reveal">
+                    <div class="tag-pop">Recommended</div>
                     <h3>Premium Yearly</h3>
                     <div class="amount">Premium</div>
-                    <div class="per">Best annual value</div>
+                    <div class="per">Billed yearly</div>
                     <ul>
-                        <li>Unlimited medications</li>
-                        <li>Ad-free experience</li>
-                        <li>Advanced adherence insights</li>
-                        <li>Detailed medication reports</li>
-                        <li>PDF &amp; CSV exports</li>
+                        <li>Unlimited medicines</li>
+                        <li>Critical alarms (iOS 26)</li>
+                        <li>Home and Lock Screen widgets</li>
+                        <li>Full doctor report as a PDF, and CSV export</li>
+                        <li>Analytics and personal insights</li>
                     </ul>
-                    <a href="https://apps.apple.com/us/app/pillvault-pill-reminder/id6773266360" class="btn btn-soft">Download on App Store</a>
+                    <a href="https://apps.apple.com/us/app/pillvault-pill-reminder/id6773266360" class="btn btn-primary">Download on App Store</a>
                 </div>
                 <div class="price-card reveal">
                     <h3>Lifetime</h3>
                     <div class="amount">Premium</div>
                     <div class="per">One-time purchase</div>
                     <ul>
-                        <li>Unlimited medications</li>
-                        <li>Ad-free, forever</li>
-                        <li>Advanced adherence insights</li>
-                        <li>Detailed medication reports</li>
+                        <li>Unlimited medicines</li>
+                        <li>Critical alarms (iOS 26)</li>
+                        <li>Home and Lock Screen widgets</li>
+                        <li>Full doctor report as a PDF, and CSV export</li>
+                        <li>Analytics and personal insights</li>
                         <li>No recurring charges</li>
                     </ul>
                     <a href="https://apps.apple.com/us/app/pillvault-pill-reminder/id6773266360" class="btn btn-soft">Download on App Store</a>
                 </div>
+                <div class="price-card reveal">
+                    <h3>Premium Monthly</h3>
+                    <div class="amount">Premium</div>
+                    <div class="per">Billed monthly</div>
+                    <ul>
+                        <li>Unlimited medicines</li>
+                        <li>Critical alarms (iOS 26)</li>
+                        <li>Home and Lock Screen widgets</li>
+                        <li>Full doctor report as a PDF, and CSV export</li>
+                        <li>Analytics and personal insights</li>
+                    </ul>
+                    <a href="https://apps.apple.com/us/app/pillvault-pill-reminder/id6773266360" class="btn btn-soft">Download on App Store</a>
+                </div>
             </div>
-            <p class="fine-print">Subscription pricing is shown in the app. PillVault is a personal organizational tool and is <strong>not a medical device</strong>. Always follow the instructions provided by your healthcare professional.</p>
+            <p class="fine-print">Prices are shown in the app. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. PillVault is a reminder and record-keeping tool and is <strong>not a medical device</strong>. Always follow the instructions provided by your healthcare professional.</p>
         </div>
     </section>
 
@@ -587,7 +546,7 @@
         <div class="container">
             <div class="cta reveal">
                 <h2>Take control of your medication routine</h2>
-                <p>Download PillVault: Medication Tracker free on the App Store. Available for iPhone and iPad.</p>
+                <p>Download PillVault free on the App Store, for iPhone and iPad.</p>
                 <div class="qr-wrap">
                     <div class="qr">
                         <img src="/pillvault/appstore-qr.svg" alt="Scan to download PillVault: Medication Tracker on the App Store">
