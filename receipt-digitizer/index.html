@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Receipt Digitizer: OCR Receipt Scanner and Tracker for iPhone</title>
-    <meta name="description" content="Scan receipts on iPhone and iPad with on-device OCR. Track expenses, prepare your Tax Report, and export PDF or CSV. No account, and no ads from version 15.0. Free to download.">
+    <title>Receipt Digitizer: Receipt Scanner and Tax Tracker for iPhone</title>
+    <meta name="description" content="Scan receipts on iPhone and iPad with on-device OCR. Track expenses, prepare your Tax Report, and export PDF or CSV. No account and no ads. Free to download.">
     <link rel="canonical" href="https://khsalman.github.io/receipt-digitizer/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://khsalman.github.io/receipt-digitizer/">
     <meta property="og:title" content="Receipt Digitizer: Scan receipts. Be ready for tax time.">
-    <meta property="og:description" content="Turn paper receipts into organized digital expenses. On-device OCR, budget tracking, PDF/CSV export, iCloud sync. Free on the App Store.">
+    <meta property="og:description" content="Turn paper receipts into organized digital expenses. Tax Report, mileage log, budgets and bank statement matching. No account, no ads. Free on the App Store.">
     <meta property="og:image" content="https://khsalman.github.io/receipt-digitizer/og.jpg">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Receipt Digitizer: Scan receipts. Be ready for tax time.">
-    <meta name="twitter:description" content="Turn paper receipts into organized digital expenses. On-device OCR, budget tracking, PDF/CSV export, iCloud sync.">
+    <meta name="twitter:description" content="Turn paper receipts into organized digital expenses. Tax Report, mileage log, budgets and bank statement matching. No account, no ads.">
     <meta name="twitter:image" content="https://khsalman.github.io/receipt-digitizer/og.jpg">
 
     <!-- JSON-LD -->
@@ -25,12 +25,12 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Receipt Digitizer: Scanner",
+      "name": "Receipt Digitizer: Tax Tracker",
       "operatingSystem": "iOS",
       "applicationCategory": "FinanceApplication",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "url": "https://apps.apple.com/us/app/receipt-digitizer-scanner/id6771928139",
-      "description": "Turn paper receipts into organized digital expenses. Scan receipts, track expenses, prepare a Tax Report, and export records as PDF or CSV. No ads from version 15.0.",
+      "description": "Turn paper receipts into organized digital expenses. Scan receipts, track expenses, prepare a Tax Report, and export records as PDF or CSV. No account and no ads.",
       "publisher": { "@type": "Organization", "name": "LynxApps" }
     }
     </script>
@@ -46,6 +46,7 @@
         .rd-app { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.0625rem; margin-bottom: 32px; }
         .rd-app img { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(255,255,255,.22); }
         .rd-hero h1 { font-size: clamp(2.75rem, 1.6rem + 4.4vw, 4.75rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-bottom: 24px; color: #fff; }
+        .rd-hero h1 span { color: #5CF2C9; }
         .rd-hero .lead { color: #D5DEFF; max-width: 46ch; margin-bottom: 32px; }
         .rd-copy .hero-cta { justify-content: flex-start; }
         .rd-facts { margin-top: 28px; color: #B9C7FF; font-size: .9375rem; }
@@ -57,6 +58,15 @@
         /* Phone frame around a real capture */
         .ph { background: #06070c; padding: 8px; border-radius: 46px; box-shadow: 0 0 0 1px #4b5268, 0 34px 60px -24px rgba(6, 12, 60, .6); }
         .ph img { display: block; width: 100%; height: auto; border-radius: 38px; }
+
+        /* New in 15.0: the mint of the app icon */
+        .rd-new { background: linear-gradient(160deg, #6BF7D0, #35DDAE); color: #0F1C61; padding: 80px 0; }
+        .rd-new .rd-head { margin-bottom: 36px; }
+        .rd-new .rd-head h2 { color: #0F1C61; }
+        .rd-new .rd-head p { color: #1B2C7A; }
+        .rd-new ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+        .rd-new li { line-height: 1.55; border-top: 2px solid rgba(15, 28, 97, .22); padding-top: 14px; }
+        .rd-new strong { display: block; font-size: 1.125rem; letter-spacing: -.01em; }
 
         .rd-head { max-width: 640px; margin-bottom: 48px; }
         .rd-head h2, .rd-split h2 { font-size: var(--text-3xl); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
@@ -108,7 +118,7 @@
             .rd-match { grid-template-columns: minmax(0, 1fr); height: auto; padding: 48px 32px 0; gap: 8px; }
             .rd-match .ph { width: 300px; max-width: 100%; height: 440px; overflow: hidden; margin: 32px auto 0; border-radius: 46px 46px 0 0; }
             .rd-private { grid-template-columns: 1fr; gap: 24px; }
-            .rd-list.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .rd-list.three, .rd-new ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 600px) {
             .rd-phones { height: 420px; }
@@ -116,7 +126,9 @@
             .rd-phones .ph img { border-radius: 30px; }
             .rd-phones .ph:last-child { left: -28px; }
             .rd-phones .ph:first-child { right: -28px; }
-            .rd-list, .rd-list.three { grid-template-columns: 1fr; gap: 28px; }
+            .rd-list, .rd-list.three, .rd-new ul { grid-template-columns: 1fr; gap: 28px; }
+            .rd-new { padding: 56px 0; }
+            .rd-new ul { gap: 20px; }
         }
     </style>
 </head>
@@ -128,6 +140,7 @@
             <button class="nav-toggle" aria-label="Menu">☰</button>
             <nav class="nav">
                 <a href="/" class="muted">← All apps</a>
+                <a href="#new">What's new</a>
                 <a href="#features">Features</a>
                 <a href="#taxes">Taxes</a>
                 <a href="#pricing">Pricing</a>
@@ -140,19 +153,40 @@
     <section id="main" class="rd-hero">
         <div class="container">
             <div class="rd-copy">
-                <div class="rd-app"><img src="/receipt-digitizer/icon.webp" width="56" height="56" alt="">Receipt Digitizer: Scanner</div>
-                <h1>Scan receipts. Be ready for tax time.</h1>
+                <div class="rd-app"><img src="/receipt-digitizer/icon.webp" width="56" height="56" alt="">Receipt Digitizer: Tax Tracker</div>
+                <h1>Scan receipts. <span>Be ready for tax time.</span></h1>
                 <p class="lead">Take a photo and Receipt Digitizer reads the merchant, date and total on your iPhone. Your spending, budgets and Tax Report stay up to date from there.</p>
                 <div class="hero-cta">
                     <a href="https://apps.apple.com/us/app/receipt-digitizer-scanner/id6771928139" class="btn btn-white">Download on the App Store</a>
                     <a href="#features" class="btn btn-on-dark">See how it works</a>
                 </div>
-                <p class="rd-facts">Free to start, with no account. No ads from version 15.0. iPhone and iPad, iOS 17 or later.</p>
+                <p class="rd-facts">Free to start. No account. No ads. iPhone and iPad, iOS 17 or later.</p>
             </div>
             <div class="rd-phones">
                 <div class="ph"><img src="/receipt-digitizer/screens/insights.webp" width="640" height="1391" alt="Spending Insights screen: December total with a chart by category"></div>
                 <div class="ph"><img src="/receipt-digitizer/screens/expenses.webp" width="640" height="1391" alt="Expenses screen: spent this month, tax year total, and receipts to review"></div>
             </div>
+        </div>
+    </section>
+
+    <!-- New in 15.0 -->
+    <section class="rd-new" id="new">
+        <div class="container">
+            <div class="rd-head">
+                <h2>New in version 15.0</h2>
+                <p>Our biggest update yet, and the ads are gone for everyone.</p>
+            </div>
+            <ul>
+                <li><strong>No more ads.</strong> Free or Pro, the app shows none.</li>
+                <li><strong>Find missing receipts.</strong> Match a bank statement file with what you've saved.</li>
+                <li><strong>Scan a whole stack.</strong> Each page becomes its own receipt.</li>
+                <li><strong>See the proof.</strong> Tap a merchant, date or total to see where it was read.</li>
+                <li><strong>Tax saved estimate.</strong> Set your tax rate and watch it add up.</li>
+                <li><strong>A new look.</strong> Redesigned Expenses, Folders, Insights and Budgets, and a new icon.</li>
+                <li><strong>Year in review.</strong> Your year of spending as a story you can share.</li>
+                <li><strong>Icons and themes.</strong> Five more app icons and four more color themes, with Pro.</li>
+                <li><strong>Mileage drafts.</strong> Save a trip now and add the rate later.</li>
+            </ul>
         </div>
     </section>
 
@@ -164,11 +198,11 @@
                 <p class="intro">Reading happens on your device with Apple's Vision technology, so it works without a connection.</p>
                 <ol class="rd-steps">
                     <li><h3>Scan or import</h3><p>Photograph one receipt, scan a stack in one go, import from your photo library, or share an image or PDF from another app.</p></li>
-                    <li><h3>Check what was read</h3><p>If nothing else on the receipt confirms the total, the app asks you to check it and offers the other amounts it found.</p></li>
+                    <li><h3>Check what was read</h3><p>Tap the merchant, date or total to see where it was read on the receipt. If nothing else on the receipt confirms the total, the app asks you to check it.</p></li>
                     <li><h3>It's filed for you</h3><p>Each expense gets a category and joins your history. Change anything in a tap, or add an expense by hand when there's no receipt.</p></li>
                 </ol>
             </div>
-            <div class="ph"><img src="/receipt-digitizer/screens/total-check.webp" width="640" height="1391" loading="lazy" alt="Total check: the app asks "Is this the total?" and shows other amounts from the receipt"></div>
+            <div class="ph"><img src="/receipt-digitizer/screens/proof.webp" width="640" height="1391" loading="lazy" alt="Receipt detail: the photo zoomed to the total, outlined where the app read it"></div>
         </div>
     </section>
 
@@ -181,8 +215,8 @@
             </div>
             <div class="rd-panels">
                 <div class="rd-panel"><h3>Budgets with a daily number</h3><p>Set a limit for each category and see how much is left per day this month.</p><div class="ph"><img src="/receipt-digitizer/screens/budgets.webp" width="640" height="1391" loading="lazy" alt="Budget Goals screen: spent, left and days left for December"></div></div>
-                <div class="rd-panel"><h3>Folders that sort themselves</h3><p>Receipts, bank transfers and favorites each have a place. Add your own folders too.</p><div class="ph"><img src="/receipt-digitizer/screens/folders.webp" width="640" height="1391" loading="lazy" alt="Folders screen with smart folders for receipts, bank receipts, favorites and manual entries"></div></div>
-                <div class="rd-panel"><h3>Your year in review</h3><p>Top categories and your busiest month, on a card you can share with the amounts hidden.</p><div class="ph"><img src="/receipt-digitizer/screens/year-review.webp" width="640" height="1391" loading="lazy" alt="Year in review card for 2026 with top categories and a chart by month"></div></div>
+                <div class="rd-panel"><h3>Get paid back for work costs</h3><p>Mark what you're owed and follow it from To claim to Submitted to Paid back.</p><div class="ph"><img src="/receipt-digitizer/screens/reimbursements.webp" width="640" height="1391" loading="lazy" alt="Reimbursements screen: total to claim, with a list of expenses"></div></div>
+                <div class="rd-panel"><h3>Return it before it's too late</h3><p>Save return and warranty dates on a receipt and get a reminder before they end.</p><div class="ph"><img src="/receipt-digitizer/screens/returns.webp" width="640" height="1391" loading="lazy" alt="Warranties and Returns screen in dark mode with upcoming dates"></div></div>
             </div>
         </div>
     </section>
@@ -191,14 +225,14 @@
     <section class="section" id="taxes" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
         <div class="container">
             <div class="rd-split flip">
-                <div class="ph"><img src="/receipt-digitizer/screens/tax-report.webp" width="640" height="1391" loading="lazy" alt="Tax Report screen with deductible expenses and export options for PDF, CSV and ZIP"></div>
+                <div class="ph"><img src="/receipt-digitizer/screens/tax-report.webp" width="640" height="1391" loading="lazy" alt="Tax Report screen: total deductible expenses for 2026 and an estimate of tax saved"></div>
                 <div>
                     <h2>Hand your accountant one file</h2>
                     <p class="intro">Mark what's deductible as you go. The Tax Report adds it up by category for your tax year.</p>
                     <div class="rd-list">
                     <div><h3>Tax Report</h3><p>Deductible expenses and mileage for your tax year, with an estimate of tax saved at the rate you set.</p></div>
                     <div><h3>PDF, CSV and ZIP<span class="rd-pro">PRO</span></h3><p>Send the Tax Report as PDF or CSV, or a ZIP with receipt images, a spreadsheet and a summary.</p></div>
-                    <div><h3>Mileage log</h3><p>Record business trips with GPS or type the distance. Only the distance is saved, never your route.</p></div>
+                    <div><h3>Mileage log</h3><p>Record business trips with GPS or type the distance. Save a draft and add the rate later. Only the distance is saved, never your route.</p></div>
                     <div><h3>Reimbursements</h3><p>Follow what you are owed from To claim to Paid back. Pro adds an expense report to send.</p></div>
                     </div>
                     <p class="rd-note">Tax figures are estimates to help you keep records, not tax advice.</p>
@@ -219,9 +253,9 @@
         <div class="container">
             <div class="rd-head"><h2>Also in the app</h2></div>
             <div class="rd-list three">
+                    <div><h3>Year in review</h3><p>Your top categories and busiest month as a short story, with a card you can share. Amounts stay hidden unless you turn them on.</p></div>
                     <div><h3>Ask your receipts</h3><p>Type "How much did I spend on groceries last month?" and get the answer from your own receipts. Three questions are free.</p></div>
-                    <div><h3>Search</h3><p>Find a receipt by merchant, text, category or amount.</p></div>
-                    <div><h3>Returns and warranties</h3><p>Save the dates on a receipt and get a reminder before they run out.</p></div>
+                    <div><h3>Search and folders</h3><p>Find a receipt by merchant, text, category or amount, and make folders for clients, projects or trips.</p></div>
                     <div><h3>PDF and CSV export</h3><p>Export your receipts as a PDF with images or as a CSV for spreadsheets, free.</p></div>
                     <div><h3>iCloud sync</h3><p>Keep iPhone and iPad up to date through your own iCloud account. Turn it off anytime.</p></div>
                     <div><h3>App Lock, icons and themes<span class="rd-pro">PRO</span></h3><p>Lock the app with Face ID, and change its icon and color.</p></div>
@@ -252,13 +286,13 @@
         <div class="container">
             <div class="section-head reveal">
                 <h2>Start free, go Pro when you need more</h2>
-                <p>New installs can save 25 receipts free, with no ads from version 15.0. Pro removes the limit and adds the reports and exports you need for taxes and work. The app shows the price for your country.</p>
+                <p>New installs can save 25 receipts free, with no ads. Pro removes the limit and adds the reports and exports you need for taxes and work. The app shows the price for your country.</p>
             </div>
             <div class="pricing reveal" style="max-width:760px;margin:0 auto;">
                 <div class="pricing-card">
                     <h3>Free</h3>
                     <div class="price">$0</div>
-                    <p class="price-desc">No account. No ads from version 15.0.</p>
+                    <p class="price-desc">No account. No ads.</p>
                     <ul class="feat">
                         <li>25 receipts for new installs</li>
                         <li>On-device OCR (merchant, amount, date)</li>
@@ -299,7 +333,7 @@
                 <p>Free on the App Store for iPhone and iPad.</p>
                 <div style="display:flex;justify-content:center;margin:8px 0 28px;">
                     <div class="qr">
-                        <img src="/receipt-digitizer/appstore-qr.svg" alt="Scan to download Receipt Digitizer: Scanner on the App Store">
+                        <img src="/receipt-digitizer/appstore-qr.svg" alt="Scan to download Receipt Digitizer: Tax Tracker on the App Store">
                         <span>Scan with your iPhone camera</span>
                     </div>
                 </div>
@@ -320,7 +354,7 @@
                     <p>Thoughtfully crafted, privacy-first iOS apps. Made with care for the everyday.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Receipt Digitizer: Scanner</h4>
+                    <h4>Receipt Digitizer: Tax Tracker</h4>
                     <a href="/receipt-digitizer/">Overview</a>
                     <a href="/receipt-digitizer/#features">Features</a>
                     <a href="/receipt-digitizer/#pricing">Pricing</a>
