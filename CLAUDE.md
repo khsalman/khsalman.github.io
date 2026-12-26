@@ -6,7 +6,9 @@ Static GitHub Pages site (no build step) for LynxApps — privacy-first iOS apps
 
 ## Structure
 
-- `index.html` — homepage, lists all apps as cards in `#apps` (grid `.apps-grid`)
+- `index.html` — homepage: live apps in themed groups inside `#apps`, unreleased apps in `#coming`, all apps in the footer directory
+- `assets/css/home.css` — homepage-only styles, loaded after `lynx.css`
+- `assets/home/` — homepage images: `lynx.webp` (cut out of the logo), `lynx-mark.webp`, one `icon-<slug>.webp` (192px) per app, and screen crops
 - `<app-slug>/index.html` — each app's landing page
 - `<app-slug>/privacy/index.html`, `<app-slug>/terms/index.html`, `<app-slug>/support/index.html` — required sub-pages per app
 - `<app-slug>/appstore-qr.svg` — self-hosted QR code SVG once an app is live (see QR codes below)
@@ -55,9 +57,9 @@ The skip link targets `#main`: use `<main id="main">` when the page has one. Lan
 | `propertynest-android` | PropertyNest for Android | 🔧 Under Development | — |
 | `renewaldesk-android` | RenewalDesk for Android | 🔧 Under Development | — |
 
-**Homepage card order:** Live apps first, then In App Review, then Under Development. Update DOM order (not just CSS) when status changes.
+**Homepage order:** live apps sit in four groups by use (`#home-apps`, `#health`, `#work`, `#everyday`). Unreleased apps go only in `#coming`: In App Review first, then Under Development, then Android versions.
 
-**Homepage app count headline:** Keep `index.html`'s "N tools, one philosophy" h2 in sync when adding apps (currently: **Twenty-eight**). Live app count is now 15. Note: `zakatbook-android`, `inspectkit-android`, `reefdose-android` and `pillvault-android` are Android apps (separate directories, no iOS App Store URL, uses Google Play Billing + UMP consent). `pillvault-android` reuses the `pill` theme colours under its own `pillvault-android` key. `receipt-digitizer-android` uses its own `receipt-android` key (brand green `#0F5B4C`).
+**Homepage counts:** when an app goes live or is added, update the hero h1 ("Fifteen apps, one job each"), the icon strip (`.dock`, ordered from blue to orange to match the logo; its CSS has 15 columns), and the `#coming` intro ("Four new apps, and nine of ours on their way to Android"). Live app count is now 15. Note: `zakatbook-android`, `inspectkit-android`, `reefdose-android` and `pillvault-android` are Android apps (separate directories, no iOS App Store URL, uses Google Play Billing + UMP consent). `pillvault-android` reuses the `pill` theme colours under its own `pillvault-android` key. `receipt-digitizer-android` uses its own `receipt-android` key (brand green `#0F5B4C`).
 
 **InspectKit icons:** `inspectkit/icon.webp` is the current iOS icon (11.0). `inspectkit/IK-Icon.png` is the old icon, still used by the Android app and its pages, so don't replace or delete it.
 
@@ -96,7 +98,9 @@ Each app gets a `data-theme="<key>"` attribute on `<html>`, which maps to CSS va
 [data-theme="zakatbook-android"] { --g1:#1B6B3A; --g2:#2E8B57; --accent:#1B6B3A; --accent-soft:#f0fdf4; --accent-border:#bbf7d0; }
 ```
 
-Homepage app cards use parallel `.theme-row-<key>` / `.grad-<key>` classes defined inline in `index.html`'s `<style>` block — keep these in sync with the per-app theme above when adding a new app.
+Homepage tiles set `data-theme="<key>"` on the tile itself, so they read the same variables and there is nothing to keep in sync. The six large tiles take a ground colour from the app's icon instead (`.t-*` classes in `home.css`).
+
+Homepage privacy copy must match the apps' privacy pages: some apps sync to iCloud, use anonymous analytics or show ads on free versions, so do not claim "100% on-device" or "no tracking" for all apps.
 
 ## PropertyNest landing page
 
@@ -106,24 +110,24 @@ Homepage app cards use parallel `.theme-row-<key>` / `.grad-<key>` classes defin
 
 1. Pick a theme key, add its `[data-theme="..."]` block to `lynx.css`. Android apps get their own key, never an iOS app's key, so a change to one app's colours cannot restyle the other.
 2. Create `<slug>/index.html`, `<slug>/privacy/index.html`, `<slug>/terms/index.html`, `<slug>/support/index.html` following an existing app as the template (copy structure, not content).
-3. Add a card to `index.html`'s `.apps-grid` with matching `.theme-row-<key>` / `.grad-<key>` CSS, plus footer links (`Apps` and `Support` columns) and increment the "N tools, one philosophy" headline.
+3. Add the app to `index.html`: a `.small-app` tile with `data-theme="<key>"` in the right group if live, or a row in `#coming` if not. Add `assets/home/icon-<slug>.webp`, an entry in the footer `.directory` (app, support, privacy, terms), and update the counts above.
 4. Add the app to the inventory table above.
 5. Add a `<url>` entry to `sitemap.xml` for each new page, with a trailing slash: `https://khsalman.github.io/<slug>/`, `.../<slug>/privacy/`, `.../<slug>/terms/`, `.../<slug>/support/`, plus any guides. Give each page a matching canonical tag (see the trailing-slash rule above).
-6. Status badge on the card and hero CTA on the app page must reflect real state — see Launch status below.
+6. Status on the homepage and hero CTA on the app page must reflect real state — see Launch status below.
 
 ## Launch status — keep in sync everywhere
 
-Each app is in one of three states, and it must read consistently across **every** page that mentions it (homepage card + badge, app landing page hero/CTA/pricing buttons, and any "Coming soon" / "Notify me" copy in sub-pages):
+Each app is in one of three states, and it must read consistently across **every** page that mentions it (homepage tile or row, app landing page hero/CTA/pricing buttons, and any "Coming soon" / "Notify me" copy in sub-pages):
 
-| State | Homepage badge | Typical copy |
+| State | Homepage | Typical copy |
 |---|---|---|
-| Live | `<span class="badge badge-live">Live on App Store</span>` | "Download on App Store", links to the real App Store URL, App Store QR code in the CTA |
-| In App Review | `<span class="badge badge-review">In App Review</span>` | "⏳ Status: In App Review — launching soon", "Notify me at launch" mailto CTA |
-| In preparation | `<span class="badge badge-review">Coming Soon</span>` or similar | "Under development" / no firm date |
+| Live | Tile in a group, with an App Store link | "Download on App Store", links to the real App Store URL, App Store QR code in the CTA |
+| In App Review | `#coming` row, `<em class="review">In App Review</em>` | "⏳ Status: In App Review — launching soon", "Notify me at launch" mailto CTA |
+| In preparation | `#coming` row, `<em>Under Development</em>` | "Under development" / no firm date |
 
 When an app goes live, sweep **all** of its pages (index, privacy, terms, support) for stale references — nav CTA buttons, "Coming soon"/"Notify me"/"in App Review" copy, support-page install instructions — not just the homepage and hero section. Grep for `coming soon`, `in app review`, `notify me`, `under development` (case-insensitive) across the app's directory before considering the update done.
 
-Also update the app inventory table above and move the homepage card to the live section.
+Also update the app inventory table above and move the app from `#coming` to a live group on the homepage.
 
 ## QR codes
 

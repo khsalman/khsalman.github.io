@@ -12,7 +12,8 @@
      7. Features, stats, steps, pricing, comparison tables
      8. CTA, QR, review note, footer
      9. Document pages (privacy / terms / support)
-    10. Homepage pieces, reveal, responsive, reduced motion
+    10. Reveal, responsive, reduced motion
+   The homepage's own styles are in home.css.
    ========================================================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
@@ -1019,45 +1020,6 @@ ul.steps-list li::before { content: ""; width: 10px; height: 10px; border-radius
 .faq-a p:last-child { margin-bottom: 0; }
 .faq-a ul, .faq-a ol { margin: var(--space-2) 0 var(--space-3); padding-left: 1.3em; }
 .faq-a li { margin-bottom: var(--space-2); font-size: inherit; }
-
-/* ---------- 10. App icons showcase (homepage hero) ---------- */
-.icons-showcase {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    transform: perspective(1000px) rotateY(-14deg) rotateX(5deg);
-    transform-origin: right center;
-    filter: drop-shadow(0 40px 80px rgba(15,23,42,.18));
-}
-.icons-col {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-.icons-col:nth-child(2) { margin-top: 44px; }
-.icons-col:nth-child(3) { margin-top: 22px; }
-.icons-showcase img {
-    width: 96px;
-    height: 96px;
-    border-radius: 23px;
-    box-shadow: 0 8px 24px rgba(15,23,42,.18), 0 2px 6px rgba(15,23,42,.08), inset 0 0 0 1px rgba(255,255,255,.2);
-    flex-shrink: 0;
-    animation: floatIcon 5s ease-in-out infinite;
-    transition: transform .3s var(--ease);
-}
-.icons-showcase img:hover { transform: scale(1.08) translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,.28); }
-.icons-showcase img:nth-child(2) { animation-delay: .7s; }
-.icons-showcase img:nth-child(3) { animation-delay: 1.4s; }
-.icons-col:nth-child(2) img:nth-child(1) { animation-delay: .35s; }
-.icons-col:nth-child(2) img:nth-child(2) { animation-delay: 1.05s; }
-.icons-col:nth-child(2) img:nth-child(3) { animation-delay: 1.75s; }
-.icons-col:nth-child(3) img:nth-child(1) { animation-delay: .15s; }
-.icons-col:nth-child(3) img:nth-child(2) { animation-delay: .85s; }
-.icons-col:nth-child(3) img:nth-child(3) { animation-delay: 1.55s; }
-@keyframes floatIcon {
-    0%,100% { transform: translateY(0px); }
-    50% { transform: translateY(-9px); }
-}
 
 /* ---------- Reveal-on-scroll ----------
    Content is hidden only once lynx.js has added .js to <html>, so pages stay

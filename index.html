@@ -4,938 +4,354 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LynxApps - Thoughtfully crafted iOS apps</title>
-    <meta name="description" content="LynxApps builds privacy-first iOS apps that do one thing exceptionally well. Explore PillVault: Medication Tracker, Duplicate Photo &amp; Video Finder, Receipt Digitizer, Vow, and more.">
+    <meta name="description" content="LynxApps is an independent studio making focused iPhone apps for receipts, medication, home records, inspections, Zakat, fasting and more. No sign-up needed.">
+    <meta name="theme-color" content="#0c1424">
     <link rel="canonical" href="https://khsalman.github.io/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/assets/css/home.css">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
-    <style>
-        /* ==========================================================
-           Homepage-only components
-           App cards: gradient header (icon, badge top-right, name,
-           tagline) + white body (feature checklist, two actions).
-           ========================================================== */
-        .apps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-        .app-card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-            transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
-            display: flex;
-            flex-direction: column;
-        }
-        .app-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--accent-border); }
-        .app-top { padding: 24px 24px 22px; color: #fff; position: relative; overflow: hidden; min-height: 188px; display: flex; flex-direction: column; }
-        .app-top::after { content:""; position:absolute; inset:0; background: radial-gradient(360px 160px at 90% -20%, rgba(255,255,255,.24), transparent 60%), linear-gradient(180deg, transparent 40%, rgba(0,0,0,.12)); pointer-events:none; }
-        .app-top > * { position: relative; z-index: 1; }
-        .app-top .app-icon { width: 60px; height: 60px; border-radius: 15px; background: rgba(255,255,255,.18); display:grid; place-items:center; font-size:28px; line-height:1; margin-bottom:auto; border:1px solid rgba(255,255,255,.28); overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.2); flex-shrink:0; }
-        .app-top .app-icon img { width: 100%; height: 100%; object-fit: cover; display:block; border-radius: 0; }
-        .app-top .app-badge { position: absolute; top: 24px; right: 24px; }
-        .app-top h3 { font-size: 1.25rem; font-weight: 800; letter-spacing:-.02em; line-height:1.2; color:#fff; margin-top: 20px; }
-        .app-top .app-tag { font-size: .875rem; line-height: 1.45; color: rgba(255,255,255,.9); margin-top: 4px; font-weight: 500; }
-        .app-body { padding: 20px 24px 24px; display:flex; flex-direction:column; flex-grow:1; }
-        .app-body .feat { margin: 0 0 20px; }
-        .app-actions { display:flex; gap:10px; margin-top:auto; }
-        .app-actions .btn { flex:1; min-height: 44px; padding: 10px 14px; font-size: .875rem; }
-
-        /* Hero tweaks for the studio homepage */
-        .home-hero h1 { max-width: 14ch; }
-        .hero-pill { display:inline-flex; align-items:center; gap:10px; padding:6px 14px 6px 6px; margin-bottom:24px; background:var(--card); border:1px solid var(--line); border-radius:999px; box-shadow:var(--shadow-sm); font-size:.8125rem; font-weight:600; color:var(--ink-2); }
-        .hero-pill b { display:inline-flex; align-items:center; padding:3px 10px; border-radius:999px; font-size:.6875rem; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:linear-gradient(120deg,var(--g1),var(--g2)); }
-
-        /* Values */
-        .values { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
-        .value { text-align:left; padding: 32px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); transition:transform .3s var(--ease), box-shadow .3s var(--ease); }
-        .value:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
-        .value .v-icon { width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin:0 0 20px;background:linear-gradient(140deg,var(--accent-soft),color-mix(in srgb,var(--g2) 12%,#fff)); border:1px solid var(--accent-border); }
-        .value h3 { font-size:1.1875rem;font-weight:700;margin-bottom:8px;letter-spacing:-.01em; }
-        .value p { color:var(--muted);font-size:15px;line-height:1.65; }
-
-        /* Footer: long app lists flow into two columns on wide screens */
-        .home-footer .footer-top { grid-template-columns: 1.1fr 1.6fr 1.6fr .8fr; }
-        .home-footer .footer-col.cols-2 .links { column-count: 2; column-gap: 24px; }
-        .home-footer .footer-col.cols-2 .links a { break-inside: avoid; }
-
-        @media (max-width:1080px){ .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
-        @media (max-width:920px){
-            .values{grid-template-columns:1fr;}
-            .home-hero h1 { margin-left:auto; margin-right:auto; }
-            .home-footer .footer-top { grid-template-columns: 1fr 1fr; }
-            .home-footer .footer-col.cols-2 { grid-column: 1 / -1; }
-        }
-        @media (max-width:760px){
-            .apps-grid{grid-template-columns:1fr; gap:16px;}
-            .app-top { min-height: 0; }
-            .app-top .app-badge { top: 20px; right: 20px; }
-            .app-top, .app-body { padding-left: 20px; padding-right: 20px; }
-            .value { padding: 24px; }
-            .hero-visual { display:none; }
-            .home-footer .footer-col.cols-2 .links { column-count: 2; column-gap: 16px; }
-        }
-
-        .theme-row-photo   { --accent:#6d5dfb; --accent-soft:#eef0ff; --accent-border:#e0e3ff; }
-        .theme-row-pill    { --accent:#0d9488; --accent-soft:#ecfeff; --accent-border:#cffafe; }
-        .theme-row-receipt { --accent:#2447D9; --accent-soft:#EEF2FF; --accent-border:#C9D4FF; }
-        .theme-row-receipt-android { --accent:#0F5B4C; --accent-soft:#ecf6f3; --accent-border:#b9ddd3; }
-        .theme-row-honestfast-android { --accent:#ea7317; --accent-soft:#fff7ed; --accent-border:#fed7aa; }
-        .theme-row-vow     { --accent:#7c3aed; --accent-soft:#faf5ff; --accent-border:#e9d5ff; }
-        .theme-row-mhp     { --accent:#0284c7; --accent-soft:#cffafe; --accent-border:#a5f3fc; }
-        .theme-row-inspectkit { --accent:#1B4FBF; --accent-soft:#E3F2FD; --accent-border:#90CAF9; }
-        .theme-row-orvia   { --accent:#5856D6; --accent-soft:#F1F0FE; --accent-border:#D9D6FB; }
-        .theme-row-subguard { --accent:#059669; --accent-soft:#ecfdf5; --accent-border:#a7f3d0; }
-        .theme-row-reefdose { --accent:#0284c7; --accent-soft:#cffafe; --accent-border:#a5f3fc; }
-        .theme-row-honestfast  { --accent:#ea7317; --accent-soft:#fff7ed; --accent-border:#fed7aa; }
-        .theme-row-homelogbook { --accent:#2E75B6; --accent-soft:#eff6ff; --accent-border:#bfdbfe; }
-        .theme-row-closingdesk  { --accent:#f2b841; --accent-soft:#fffbeb; --accent-border:#fde68a; }
-        .theme-row-renewaldesk  { --accent:#5956F2; --accent-soft:#EEF2FF; --accent-border:#C7D2FE; }
-        .theme-row-zakatbook    { --accent:#1B6B3A; --accent-soft:#f0fdf4; --accent-border:#bbf7d0; }
-        .theme-row-propertynest { --accent:#1C6B50; --accent-soft:#EDF5F1; --accent-border:#C3DDD1; }
-        .theme-row-halalcheck   { --accent:#15803d; --accent-soft:#f0fdf4; --accent-border:#bbf7d0; }
-        .theme-row-uprep        { --accent:#0f766e; --accent-soft:#f0fdfa; --accent-border:#99f6e4; }
-        .theme-row-chattale     { --accent:#9333ea; --accent-soft:#faf5ff; --accent-border:#f0d0fe; }
-        .theme-row-furivio      { --accent:#e11d48; --accent-soft:#fff1f2; --accent-border:#fecdd3; }
-        .theme-row-zakatbook-android { --accent:#1B6B3A; --accent-soft:#f0fdf4; --accent-border:#bbf7d0; }
-        .theme-row-pillvault-android { --accent:#0d9488; --accent-soft:#ecfeff; --accent-border:#cffafe; }
-        .theme-row-closingdesk-android { --accent:#f2b841; --accent-soft:#fffbeb; --accent-border:#fde68a; }
-        .theme-row-propertynest-android { --accent:#3D8016; --accent-soft:#F1F7EA; --accent-border:#CFE3BD; }
-        .theme-row-renewaldesk-android { --accent:#5956F2; --accent-soft:#EEF2FF; --accent-border:#C7D2FE; }
-
-        .grad-photo   { background: linear-gradient(135deg,#6366f1,#8b5cf6); }
-        .grad-pill    { background: linear-gradient(135deg,#0ea5e9,#14b8a6); }
-        .grad-receipt { background: linear-gradient(135deg,#0F1C61,#2447D9); }
-        .grad-receipt-android { background: linear-gradient(135deg,#0F5B4C,#1f8a74); }
-        .grad-honestfast-android { background: linear-gradient(135deg,#f97316,#d4a017); }
-        .grad-vow     { background: linear-gradient(135deg,#7c3aed,#db2777); }
-        .grad-mhp     { background: linear-gradient(135deg,#0ea5e9,#06b6d4); }
-        .grad-inspectkit { background: linear-gradient(135deg,#1B4FBF,#00C4FF); }
-        .grad-orvia   { background: linear-gradient(135deg,#5856D6,#A855F7); }
-        .grad-subguard { background: linear-gradient(135deg,#10b981,#0d9488); }
-        .grad-reefdose { background: linear-gradient(135deg,#0891b2,#06b6d4); }
-        .theme-row-inspectkit-android { --accent:#1B4FBF; --accent-soft:#E3F2FD; --accent-border:#90CAF9; }
-        .grad-inspectkit-android { background: linear-gradient(135deg,#1B4FBF,#0891b2); }
-        .theme-row-reefdose-android { --accent:#0e7490; --accent-soft:#ecfeff; --accent-border:#a5f3fc; }
-        .grad-reefdose-android { background: linear-gradient(135deg,#0e7490,#1e3a5f); }
-        .grad-honestfast  { background: linear-gradient(135deg,#f97316,#d4a017); }
-        .grad-homelogbook  { background: linear-gradient(135deg,#2E75B6,#1e9de0); }
-        .grad-closingdesk  { background: linear-gradient(135deg,#1B2345,#2d4a7a); }
-        .grad-renewaldesk  { background: linear-gradient(135deg,#4F46E5,#5956F2); }
-        .grad-zakatbook    { background: linear-gradient(135deg,#1B6B3A,#2E8B57); }
-        .grad-propertynest { background: linear-gradient(135deg,#15233F,#1C6B50); }
-        .grad-halalcheck   { background: linear-gradient(135deg,#14532d,#16a34a); }
-        .grad-uprep        { background: linear-gradient(135deg,#0c2a44,#2dd4bf); }
-        .grad-chattale     { background: linear-gradient(135deg,#7c3aed,#ec4899); }
-        .grad-furivio      { background: linear-gradient(135deg,#e11d48,#f59e0b); }
-        .grad-zakatbook-android { background: linear-gradient(135deg,#1B6B3A,#2E8B57); }
-        .grad-pillvault-android { background: linear-gradient(135deg,#0ea5e9,#14b8a6); }
-        .grad-closingdesk-android { background: linear-gradient(135deg,#1B2345,#2d4a7a); }
-        .grad-propertynest-android { background: linear-gradient(135deg,#182B44,#3D8016); }
-        .grad-renewaldesk-android { background: linear-gradient(135deg,#4F46E5,#5956F2); }
-    </style>
 </head>
-<body>
+<body class="home">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
-            <a href="/" class="brand"><img src="/svg/lynxapp-logo.png" alt="LynxApps"></a>
+            <a href="/" class="brand"><img src="/assets/home/lynx-mark.webp" alt="" width="87" height="96"><span>LynxApps</span></a>
             <button class="nav-toggle" aria-label="Menu">☰</button>
             <nav class="nav">
-                <a href="#apps">Apps</a>
-                <a href="#values">Why LynxApps</a>
-                <a href="mailto:lynxapps.contact@gmail.com" class="muted">Contact</a>
-                <a href="#apps" class="nav-cta">Explore Apps</a>
+                <a href="#home-apps">House</a>
+                <a href="#health">Health</a>
+                <a href="#work">Work</a>
+                <a href="#everyday">Everyday</a>
+                <a href="#coming">Coming next</a>
+                <a href="#values">Your data</a>
+                <a href="mailto:lynxapps.contact@gmail.com" class="nav-cta">Contact</a>
             </nav>
         </div>
     </header>
 
-    <!-- Hero -->
-    <section id="main" class="hero home-hero">
-        <div class="container hero-grid">
-            <div>
-                <span class="hero-pill"><b>Studio</b> Independent, privacy-first app studio</span>
-                <h1>Focused apps.<br><span class="gradient-text">Crafted with care.</span></h1>
-                <p class="lead">LynxApps builds privacy-first iOS tools that do one thing exceptionally well. Your data stays on your device. Always.</p>
-                <div class="hero-cta">
-                    <a href="#apps" class="btn btn-primary">Browse our apps</a>
-                    <a href="mailto:lynxapps.contact@gmail.com" class="btn btn-ghost">Get in touch</a>
-                </div>
-                <div class="hero-meta">
-                    <div><div class="m-val gradient-text">15</div><div class="m-lbl">Apps published</div></div>
-                    <div><div class="m-val gradient-text">100%</div><div class="m-lbl">On-device privacy</div></div>
-                    <div><div class="m-val gradient-text">iOS&nbsp;16+</div><div class="m-lbl">Modern iPhone first</div></div>
-                </div>
-            </div>
-            <div class="hero-visual" style="overflow:visible;">
-                <div class="icons-showcase">
-                    <div class="icons-col">
-                        <img src="/duplicate-photo-finder/Icon-DPF-New.png" alt="Duplicate Photo &amp; Video Finder">
-                        <img src="/homelogbook/app-icon.jpg" alt="Home Logbook">
-                        <img src="/closingdesk/app-icon.jpg" alt="ClosingDesk">
-                    </div>
-                    <div class="icons-col">
-                        <img src="/vow/app-icon.jpg" alt="Vow">
-                        <img src="/pillvault/icon.png" alt="PillVault">
-                        <img src="/zakatbook/ZakatBook-icon.png" alt="Zakat Book">
-                    </div>
-                    <div class="icons-col">
-                        <img src="/inspectkit/icon.webp" alt="InspectKit">
-                        <img src="/receipt-digitizer/icon.webp" alt="Receipt Digitizer">
-                        <img src="/honestfast/HF-Icon.png" alt="HonestFast">
-                    </div>
+    <main id="main">
+    <!-- Hero: facets and lighting come from the logo (blue from the left, orange from the right) -->
+    <section class="studio">
+        <svg class="facets" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+                <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7bff" stop-opacity=".5"/><stop offset="1" stop-color="#1f7bff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="warm" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a1e" stop-opacity=".55"/><stop offset=".45" stop-color="#e0246e" stop-opacity=".28"/><stop offset="1" stop-color="#e0246e" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path fill="#111c33" d="M560 0h520L830 760H330z"/>
+            <path fill="#16233f" d="M1080 0h360v300L960 760H830z"/>
+            <path fill="url(#cool)" d="M700 0h380L880 610 620 330z"/>
+            <path fill="url(#warm)" d="M1440 0v560L1130 760 1020 420 1200 0z"/>
+        </svg>
+        <div class="container studio-grid">
+            <div class="studio-text">
+                <h1>Fifteen apps, one&nbsp;job&nbsp;each.</h1>
+                <p>LynxApps is an independent studio. We make iPhone apps for receipts, medicine, home repairs, inspections, fasting and more. There’s nothing to sign up for.</p>
+                <div class="studio-cta">
+                    <a href="#apps" class="pill-link">See the apps</a>
+                    <a href="#values" class="text-link">What happens to your data</a>
                 </div>
             </div>
+            <img class="lynx" src="/assets/home/lynx.webp" alt="" width="686" height="756" fetchpriority="high">
+        </div>
+        <div class="container">
+            <ul class="dock" aria-label="All live apps">
+                <li style="--i:0"><a href="/vow/"><img src="/assets/home/icon-vow.webp" alt="Vow" width="64" height="64"></a></li>
+                <li style="--i:1"><a href="/homelogbook/"><img src="/assets/home/icon-homelogbook.webp" alt="Home Logbook" width="64" height="64"></a></li>
+                <li style="--i:2"><a href="/inspectkit/"><img src="/assets/home/icon-inspectkit.webp" alt="InspectKit" width="64" height="64"></a></li>
+                <li style="--i:3"><a href="/duplicate-photo-finder/"><img src="/assets/home/icon-duplicate-photo-finder.webp" alt="Duplicate Photo &amp; Video Finder" width="64" height="64"></a></li>
+                <li style="--i:4"><a href="/pillvault/"><img src="/assets/home/icon-pillvault.webp" alt="PillVault" width="64" height="64"></a></li>
+                <li style="--i:5"><a href="/microhabit-physics/"><img src="/assets/home/icon-microhabit-physics.webp" alt="MicroHabit Physics" width="64" height="64"></a></li>
+                <li style="--i:6"><a href="/uprep/"><img src="/assets/home/icon-uprep.webp" alt="UpRep" width="64" height="64"></a></li>
+                <li style="--i:7"><a href="/receipt-digitizer/"><img src="/assets/home/icon-receipt-digitizer.webp" alt="Receipt Digitizer" width="64" height="64"></a></li>
+                <li style="--i:8"><a href="/zakatbook/"><img src="/assets/home/icon-zakatbook.webp" alt="Zakat Book" width="64" height="64"></a></li>
+                <li style="--i:9"><a href="/propertynest/"><img src="/assets/home/icon-propertynest.webp" alt="PropertyNest" width="64" height="64"></a></li>
+                <li style="--i:10"><a href="/closingdesk/"><img src="/assets/home/icon-closingdesk.webp" alt="ClosingDesk" width="64" height="64"></a></li>
+                <li style="--i:11"><a href="/renewaldesk/"><img src="/assets/home/icon-renewaldesk.webp" alt="RenewalDesk" width="64" height="64"></a></li>
+                <li style="--i:12"><a href="/chattale/"><img src="/assets/home/icon-chattale.webp" alt="ChatTale" width="64" height="64"></a></li>
+                <li style="--i:13"><a href="/reefdose/"><img src="/assets/home/icon-reefdose.webp" alt="ReefDose" width="64" height="64"></a></li>
+                <li style="--i:14"><a href="/honestfast/"><img src="/assets/home/icon-honestfast.webp" alt="HonestFast" width="64" height="64"></a></li>
+            </ul>
         </div>
     </section>
 
-    <!-- Apps -->
-    <section class="section" id="apps">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Our apps</span>
-                <h2>Twenty-eight tools, one philosophy</h2>
-                <p>Each app is designed to be the simplest, most private way to solve a real everyday problem.</p>
+    <!-- Live apps, grouped by what they are for -->
+    <div class="container" id="apps">
+        <section class="group" id="home-apps">
+            <div class="group-head reveal">
+                <h2>Around the house</h2>
+                <p>What you own, what needs doing, and when it was last done.</p>
             </div>
-
-            <div class="grid grid-2 apps-grid">
-                <!-- Duplicate Photo Finder -->
-                <div class="app-card theme-row-photo reveal">
-                    <div class="app-top grad-photo">
-                        <div class="app-icon"><img src="/duplicate-photo-finder/Icon-DPF-New.png" alt="Duplicate Photo &amp; Video Finder icon"></div>
-                        <h3>Duplicate Photo &amp; Video Finder</h3>
-                        <div class="app-tag">Reclaim your storage</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Exact Duplicate &amp; Similar Photo detection</li>
-                            <li>Photos &amp; videos, 100% on-device</li>
-                            <li>Live Activity on Lock Screen &amp; Dynamic Island</li>
-                            <li>Free: 100 photo + 10 video groups</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/duplicate-photo-finder/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn btn-soft">App Store</a>
+            <div class="shelf">
+                <article class="feature-app wide t-cream reveal" data-theme="propertynest">
+                    <div class="fa-text">
+                        <p class="fa-name"><img class="icon" src="/assets/home/icon-propertynest.webp" alt="" width="48" height="48" loading="lazy">PropertyNest</p>
+                        <h3>Your whole home, on record</h3>
+                        <p>Rooms, appliances, warranties, receipts and service history, with a Property Passport PDF when you need to hand it over.</p>
+                        <div class="fa-links">
+                            <a class="pill-link" href="https://apps.apple.com/us/app/propertynest-home-organizer/id6794704452" aria-label="PropertyNest on the App Store">App Store</a>
+                            <a class="text-link" href="/propertynest/" aria-label="More about PropertyNest">Learn more</a>
                         </div>
                     </div>
-                </div>
-
-                <!-- Receipt Digitizer -->
-                <div class="app-card theme-row-receipt reveal">
-                    <div class="app-top grad-receipt">
-                        <div class="app-icon"><img src="/receipt-digitizer/icon.webp" alt="Receipt Digitizer: Tax Tracker icon"></div>
-                        <h3>Receipt Digitizer: Tax Tracker</h3>
-                        <div class="app-tag">Scan receipts, be ready for tax time</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>On-device OCR - merchant, date &amp; amount</li>
-                            <li>Tax Report, mileage &amp; bank statement matching</li>
-                            <li>Budgets, insights, PDF &amp; CSV export</li>
-                            <li>No ads, iCloud sync, 25 languages</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/receipt-digitizer/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/receipt-digitizer/id6771928139" class="btn btn-soft">App Store</a>
+                    <div class="fa-art"><div class="phone"><img src="/propertynest/screens/home.webp" alt="PropertyNest home screen with a home health score of 94" width="720" height="1565" loading="lazy"></div></div>
+                </article>
+                <article class="feature-app tall t-coral reveal" data-theme="reefdose">
+                    <div class="fa-text">
+                        <p class="fa-name"><img class="icon" src="/assets/home/icon-reefdose.webp" alt="" width="48" height="48" loading="lazy">ReefDose</p>
+                        <h3>Steady water, healthy coral</h3>
+                        <p>Log a water test and get the exact dose for your tank volume.</p>
+                        <div class="fa-links">
+                            <a class="pill-link" href="https://apps.apple.com/us/app/reefdose-dosing-calculator/id6782320223" aria-label="ReefDose on the App Store">App Store</a>
+                            <a class="text-link" href="/reefdose/" aria-label="More about ReefDose">Learn more</a>
                         </div>
                     </div>
-                </div>
-
-                <!-- Vow -->
-                <div class="app-card theme-row-vow reveal">
-                    <div class="app-top grad-vow">
-                        <div class="app-icon"><img src="/vow/app-icon.jpg" alt="Vow - Habit &amp; Streak Tracker icon"></div>
-                        <h3>Vow - Habit &amp; Streak Tracker</h3>
-                        <div class="app-tag">Goals, Routines &amp; Consistency</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
+                    <div class="fa-art"><div class="phone"><img src="/reefdose/screens/dashboard.webp" alt="ReefDose tank dashboard with water parameters" width="640" height="1391" loading="lazy"></div></div>
+                </article>
+                <article class="small-app full reveal" data-theme="homelogbook">
+                    <img class="icon" src="/assets/home/icon-homelogbook.webp" alt="" width="64" height="64" loading="lazy">
+                    <div class="sa-text">
+                        <h3><a href="/homelogbook/">Home Logbook</a></h3>
+                        <p>Room-by-room maintenance tasks, a home health score and your contractors in one place.</p>
                     </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Daily habit &amp; streak tracking</li>
-                            <li>Vacation Mode &amp; Streak Insurance</li>
-                            <li>Apple Watch app &amp; Live Activity</li>
-                            <li>Annual Progress Report PDF export</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/vow/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/vow-commitment-tracker/id6777075479" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- InspectKit -->
-                <div class="app-card theme-row-inspectkit reveal">
-                    <div class="app-top grad-inspectkit">
-                        <div class="app-icon"><img src="/inspectkit/icon.webp" alt="InspectKit icon"></div>
-                        <h3>InspectKit</h3>
-                        <div class="app-tag">Home &amp; rental inspection reports</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Branded PDF reports with stamped photos</li>
-                            <li>Compare move-in and move-out</li>
-                            <li>Business tab for invoices and repairs</li>
-                            <li>22 templates, 5 languages</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/inspectkit/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ReefDose -->
-                <div class="app-card theme-row-reefdose reveal">
-                    <div class="app-top grad-reefdose">
-                        <div class="app-icon"><img src="/reefdose/icon.webp" alt="ReefDose icon"></div>
-                        <h3>ReefDose</h3>
-                        <div class="app-tag">Aquarium tracker and coral dosing</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Log water tests by hand, photo or Siri</li>
-                            <li>Exact doses for your tank volume</li>
-                            <li>Reminders for tests and water changes</li>
-                            <li>Widgets and iCloud sync, free</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/reefdose/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/reefdose-dosing-calculator/id6782320223" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- HonestFast -->
-                <div class="app-card theme-row-honestfast reveal">
-                    <div class="app-top grad-honestfast">
-                        <div class="app-icon"><img src="/honestfast/HF-Icon.png" alt="HonestFast: Fasting Tracker icon"></div>
-                        <h3>HonestFast: Fasting Tracker</h3>
-                        <div class="app-tag">Intermittent, Ramadan &amp; Sunnah fasting</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>16:8, 18:6, 20:4, OMAD fasting plans</li>
-                            <li>Ramadan mode with Sehri &amp; Iftar times</li>
-                            <li>Ketosis &amp; autophagy stage tracking</li>
-                            <li>Live Activity, water tracking &amp; streaks</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/honestfast/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/honest-fast-track-your-fasts/id6786001645" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Home Logbook -->
-                <div class="app-card theme-row-homelogbook reveal">
-                    <div class="app-top grad-homelogbook">
-                        <div class="app-icon"><img src="/homelogbook/app-icon.jpg" alt="Home Logbook icon"></div>
-                        <h3>Home Logbook</h3>
-                        <div class="app-tag">Your home's maintenance memory</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Room-by-room task tracking</li>
-                            <li>Home health score</li>
-                            <li>Contractor directory</li>
-                            <li>Maintenance reports &amp; reminders</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/homelogbook/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/home-logbook/id6786788852" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- RenewalDesk -->
-                <div class="app-card theme-row-renewaldesk reveal">
-                    <div class="app-top grad-renewaldesk">
-                        <div class="app-icon"><img src="/renewaldesk/app-icon.jpg" alt="RenewalDesk icon"></div>
-                        <h3>RenewalDesk</h3>
-                        <div class="app-tag">Insurance agent policy tracker</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>30/60/90-day renewal pipeline</li>
-                            <li>Commission forecasting &amp; tracking</li>
-                            <li>Client &amp; carrier management</li>
-                            <li>Branded PDF &amp; CSV reports</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/renewaldesk/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ClosingDesk -->
-                <div class="app-card theme-row-closingdesk reveal">
-                    <div class="app-top grad-closingdesk">
-                        <div class="app-icon"><img src="/closingdesk/app-icon.jpg" alt="ClosingDesk icon"></div>
-                        <h3>ClosingDesk</h3>
-                        <div class="app-tag">Commission &amp; deal tracker</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Kanban deal pipeline &amp; commission calc</li>
-                            <li>Expense tracking &amp; mileage deduction</li>
-                            <li>Branded PDF &amp; CSV tax reports</li>
-                            <li>iCloud sync &amp; Home Screen widgets</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/closingdesk/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/closingdesk-real-estate-crm/id6787710712" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Zakat Book -->
-                <div class="app-card theme-row-zakatbook reveal">
-                    <div class="app-top grad-zakatbook">
-                        <div class="app-icon"><img src="/zakatbook/ZakatBook-icon.png" alt="Zakat Book: Zakat Calculator icon"></div>
-                        <h3>Zakat Book: Zakat Calculator</h3>
-                        <div class="app-tag">Calculate, track &amp; record your Zakat</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Zakat calculator with live gold &amp; silver prices</li>
-                            <li>Complete Zakat history &amp; payment ledger</li>
-                            <li>Family Zakat management</li>
-                            <li>10 languages, private, no account required</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/zakatbook/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/zakat-book/id6789597763" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PillVault -->
-                <div class="app-card theme-row-pill reveal">
-                    <div class="app-top grad-pill">
-                        <div class="app-icon"><img src="/pillvault/icon.png" alt="PillVault: Medication Tracker icon"></div>
-                        <h3>PillVault: Medication Tracker</h3>
-                        <div class="app-tag">Doses, refills &amp; adherence</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Reminders you can take, snooze or skip</li>
-                            <li>Refill alerts before you run out</li>
-                            <li>Calendar, history &amp; doctor report</li>
-                            <li>No account, and no ads from version 7.0</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/pillvault/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/pillvault-pill-reminder/id6773266360" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- MicroHabit Physics -->
-                <div class="app-card theme-row-mhp reveal">
-                    <div class="app-top grad-mhp">
-                        <div class="app-icon">📈</div>
-                        <h3>MicroHabit Physics</h3>
-                        <div class="app-tag">See your trajectory</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Track habits as forces & friction</li>
-                            <li>Real-time momentum score</li>
-                            <li>7-30 day trajectory projections</li>
-                            <li>Advanced analytics with Premium</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/microhabit-physics/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/microhabit-physics/id6779247649" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PropertyNest -->
-                <div class="app-card theme-row-propertynest reveal">
-                    <div class="app-top grad-propertynest">
-                        <div class="app-icon"><img src="/propertynest/icon.webp" alt="PropertyNest: Home Inventory icon"></div>
-                        <h3>PropertyNest: Home Inventory</h3>
-                        <div class="app-tag">Home management, maintenance &amp; property records</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Home maintenance &amp; service history</li>
-                            <li>Warranties, receipts &amp; document scanning</li>
-                            <li>Appliances, rooms &amp; asset inventory</li>
-                            <li>Property Passport &amp; inventory PDFs</li>
-                            <li>iCloud sync for iPhone &amp; iPad</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/propertynest/" class="btn btn-primary">Learn more</a>
-                            <a href="https://apps.apple.com/us/app/propertynest-home-organizer/id6794704452" class="btn btn-soft">App Store</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- UpRep -->
-                <div class="app-card theme-row-uprep reveal">
-                    <div class="app-top grad-uprep">
-                        <div class="app-icon"><img src="/uprep/Icon.png" alt="UpRep exercise alarm icon"></div>
-                        <h3>UpRep</h3>
-                        <div class="app-tag">The exercise alarm</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Alarm won't stop until you do the reps</li>
-                            <li>Camera-verified rep counting on-device</li>
-                            <li>Push-ups, squats, sumo squats & more</li>
-                            <li>Progress, streaks & fully on-device</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/uprep/" class="btn btn-primary">Learn more</a>
-                            <a href="/uprep/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ChatTale -->
-                <div class="app-card theme-row-chattale reveal">
-                    <div class="app-top grad-chattale">
-                        <div class="app-icon">💬</div>
-                        <h3>ChatTale</h3>
-                        <div class="app-tag">Chat Wrapped for your DMs</div>
-                        <div class="app-badge"><span class="badge badge-live">Live on App Store</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>WhatsApp exports &amp; screenshots</li>
-                            <li>Spotify-Wrapped-style story deck</li>
-                            <li>Who talks more, fastest reply &amp; more</li>
-                            <li>Group rankings, 100% on-device</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/chattale/" class="btn btn-primary">Learn more</a>
-                            <a href="/chattale/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SubGuard -->
-                <div class="app-card theme-row-subguard reveal">
-                    <div class="app-top grad-subguard">
-                        <div class="app-icon">💳</div>
-                        <h3>SubGuard</h3>
-                        <div class="app-tag">Track subscriptions, cut costs</div>
-                        <div class="app-badge"><span class="badge badge-review">In App Review</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Centralized subscription tracking</li>
-                            <li>Spending analytics by category</li>
-                            <li>Year-in-review insights</li>
-                            <li>100% on-device, fully private</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/subguard/" class="btn btn-primary">Learn more</a>
-                            <a href="/subguard/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Orvia -->
-                <div class="app-card theme-row-orvia reveal">
-                    <div class="app-top grad-orvia">
-                        <div class="app-icon">✨</div>
-                        <h3>Orvia</h3>
-                        <div class="app-tag">AI Executive Assistant</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Agentic AI that plans & acts for you</li>
-                            <li>Tasks, Focus, Goals & Calendar</li>
-                            <li>Lock-screen Focus Live Activity</li>
-                            <li>Weekly analytics & insights</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/orvia/" class="btn btn-primary">Learn more</a>
-                            <a href="/orvia/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- HalalCheck -->
-                <div class="app-card theme-row-halalcheck reveal">
-                    <div class="app-top grad-halalcheck">
-                        <div class="app-icon">🔍</div>
-                        <h3>HalalCheck</h3>
-                        <div class="app-tag">Instant halal ingredient scanner</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Barcode and label OCR scanning</li>
-                            <li>178+ ingredients, 446+ E-codes</li>
-                            <li>Halal, Doubtful, or Haram verdict</li>
-                            <li>Fully offline, 7 languages</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/halalcheck/" class="btn btn-primary">Learn more</a>
-                            <a href="/halalcheck/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- InspectKit Android -->
-                <!-- Furivio -->
-                <div class="app-card theme-row-furivio reveal">
-                    <div class="app-top grad-furivio">
-                        <div class="app-icon">&#128062;</div>
-                        <h3>Furivio</h3>
-                        <div class="app-tag">Pet stories, comics &amp; care</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>A fictional character for each pet</li>
-                            <li>Stories, comics &amp; chats</li>
-                            <li>Care reminders &amp; health log</li>
-                            <li>Private, with iCloud sync</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/furivio/" class="btn btn-primary">Learn more</a>
-                            <a href="/furivio/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="app-card theme-row-inspectkit-android reveal">
-                    <div class="app-top grad-inspectkit-android">
-                        <div class="app-icon"><img src="/inspectkit/IK-Icon.png" alt="InspectKit Android icon"></div>
-                        <h3>InspectKit for Android</h3>
-                        <div class="app-tag">Inspection Reports for Android</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>19 built-in inspection templates</li>
-                            <li>Photo findings with severity ratings</li>
-                            <li>Branded PDF reports</li>
-                            <li>Works offline, no account</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/inspectkit-android/" class="btn btn-primary">Learn more</a>
-                            <a href="/inspectkit-android/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ReefDose Android -->
-                <div class="app-card theme-row-reefdose-android reveal">
-                    <div class="app-top grad-reefdose-android">
-                        <div class="app-icon"><img src="/reefdose/RD-icon.png" alt="ReefDose Android icon"></div>
-                        <h3>ReefDose for Android</h3>
-                        <div class="app-tag">Reef Aquarium Manager for Android</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Water parameter tracking with status flags</li>
-                            <li>Dosing calculator and dose history</li>
-                            <li>Task reminders and livestock records</li>
-                            <li>Works offline, no ads, no account</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/reefdose-android/" class="btn btn-primary">Learn more</a>
-                            <a href="/reefdose-android/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Zakat Book Android -->
-                <div class="app-card theme-row-zakatbook-android reveal">
-                    <div class="app-top grad-zakatbook-android">
-                        <div class="app-icon"><img src="/zakatbook-android/icon.webp" alt="Zakat Book Android icon"></div>
-                        <h3>Zakat Book for Android</h3>
-                        <div class="app-tag">Zakat Tracker for Android</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Multi-person family Zakat tracking</li>
-                            <li>Live gold &amp; silver Nisab calculation</li>
-                            <li>Hawl tracking with reminders</li>
-                            <li>5 languages with full RTL support</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/zakatbook-android/" class="btn btn-primary">Learn more</a>
-                            <a href="/zakatbook-android/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PillVault Android -->
-                <div class="app-card theme-row-pillvault-android reveal">
-                    <div class="app-top grad-pillvault-android">
-                        <div class="app-icon"><img src="/pillvault/PillVault-icon.png" alt="PillVault for Android icon"></div>
-                        <h3>PillVault for Android</h3>
-                        <div class="app-tag">Medication Tracker for Android</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Dose logging &amp; prescription schedules</li>
-                            <li>Refill tracking with supply estimates</li>
-                            <li>Adherence stats, streaks &amp; PDF/CSV reports</li>
-                            <li>Data stored on your device, no account</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/pillvault-android/" class="btn btn-primary">Learn more</a>
-                            <a href="/pillvault-android/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Receipt Digitizer Android -->
-                <div class="app-card theme-row-receipt-android reveal">
-                    <div class="app-top grad-receipt-android">
-                        <div class="app-icon"><img src="/receipt-digitizer/RD-Icon.png" alt="Receipt Digitizer for Android icon"></div>
-                        <h3>Receipt Digitizer for Android</h3>
-                        <div class="app-tag">Scan receipts for Android</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Scan receipts with your camera</li>
-                            <li>On-device text recognition</li>
-                            <li>Budgets, categories &amp; folders</li>
-                            <li>Tax reports, exports &amp; backups</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/receipt-digitizer-android/" class="btn btn-primary">Learn more</a>
-                            <a href="/receipt-digitizer-android/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- HonestFast Android -->
-                <div class="app-card theme-row-honestfast-android reveal">
-                    <div class="app-top grad-honestfast-android">
-                        <div class="app-icon"><img src="/honestfast/HF-Icon.png" alt="HonestFast for Android icon"></div>
-                        <h3>HonestFast for Android</h3>
-                        <div class="app-tag">Fasting tracker for Android</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Intermittent &amp; Islamic fasting plans</li>
-                            <li>Ramadan mode with Sehri &amp; Iftar times</li>
-                            <li>Metabolic stages &amp; fasting history</li>
-                            <li>Water tracking, streaks &amp; widget</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/honestfast-android/" class="btn btn-primary">Learn more</a>
-                            <a href="/honestfast-android/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ClosingDesk Android -->
-                <div class="app-card theme-row-closingdesk-android reveal">
-                    <div class="app-top grad-closingdesk-android">
-                        <div class="app-icon"><img src="/closingdesk/app-icon.jpg" alt="ClosingDesk for Android icon"></div>
-                        <h3>ClosingDesk for Android</h3>
-                        <div class="app-tag">Commission &amp; deal tracker for Android</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Deal pipeline &amp; commission calc</li>
-                            <li>Expense tracking &amp; mileage deduction</li>
-                            <li>Branded PDF &amp; CSV tax reports</li>
-                            <li>Home Screen widgets &amp; app lock</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/closingdesk-android/" class="btn btn-primary">Learn more</a>
-                            <a href="/closingdesk-android/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PropertyNest Android -->
-                <div class="app-card theme-row-propertynest-android reveal">
-                    <div class="app-top grad-propertynest-android">
-                        <div class="app-icon"><img src="/propertynest/PN-NewIcon.png" alt="PropertyNest for Android icon"></div>
-                        <h3>PropertyNest for Android</h3>
-                        <div class="app-tag">Home organizer for Android</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>Maintenance tasks &amp; service history</li>
-                            <li>Warranties, receipts &amp; documents</li>
-                            <li>On-device OCR document scanning</li>
-                            <li>Property Passport PDF export</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/propertynest-android/" class="btn btn-primary">Learn more</a>
-                            <a href="/propertynest-android/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- RenewalDesk Android -->
-                <div class="app-card theme-row-renewaldesk-android reveal">
-                    <div class="app-top grad-renewaldesk-android">
-                        <div class="app-icon"><img src="/renewaldesk/app-icon.jpg" alt="RenewalDesk for Android icon"></div>
-                        <h3>RenewalDesk for Android</h3>
-                        <div class="app-tag">Insurance renewal tracker for Android</div>
-                        <div class="app-badge"><span class="badge badge-review">Under Development</span></div>
-                    </div>
-                    <div class="app-body">
-                        <ul class="feat">
-                            <li>30/60/90-day renewal pipeline</li>
-                            <li>Commission forecast &amp; reports</li>
-                            <li>Contacts import &amp; renewal reminders</li>
-                            <li>PDF &amp; CSV export</li>
-                        </ul>
-                        <div class="app-actions">
-                            <a href="/renewaldesk-android/" class="btn btn-primary">Learn more</a>
-                            <a href="/renewaldesk-android/support/" class="btn btn-soft">Support</a>
-                        </div>
-                    </div>
-                </div>
-
+                    <a class="store-link" href="https://apps.apple.com/us/app/home-logbook/id6786788852" aria-label="Home Logbook on the App Store">App Store</a>
+                </article>
             </div>
+        </section>
+
+        <section class="group" id="health">
+            <div class="group-head reveal">
+                <h2>Health and habits</h2>
+                <p>For the things you mean to do every day.</p>
+            </div>
+            <div class="shelf">
+                <article class="feature-app tall composite-row t-blue reveal" data-theme="pill">
+                    <div class="fa-text">
+                        <p class="fa-name"><img class="icon" src="/assets/home/icon-pillvault.webp" alt="" width="48" height="48" loading="lazy">PillVault</p>
+                        <h3>Never wonder if you took it</h3>
+                        <p>Reminders you can take, snooze or skip, and a refill alert before you run out.</p>
+                        <div class="fa-links">
+                            <a class="pill-link" href="https://apps.apple.com/us/app/pillvault-pill-reminder/id6773266360" aria-label="PillVault on the App Store">App Store</a>
+                            <a class="text-link" href="/pillvault/" aria-label="More about PillVault">Learn more</a>
+                        </div>
+                    </div>
+                    <div class="fa-art"><img class="composite" src="/assets/home/pillvault.webp" alt="PillVault showing the next dose with Skip and Take buttons" width="640" height="996" loading="lazy"></div>
+                </article>
+                <div class="quad">
+                <article class="small-app reveal" data-theme="honestfast">
+                    <img class="icon" src="/assets/home/icon-honestfast.webp" alt="" width="64" height="64" loading="lazy">
+                    <div class="sa-text">
+                        <h3><a href="/honestfast/">HonestFast</a></h3>
+                        <p>Fasting timer for 16:8, OMAD and more, with a Ramadan mode for Sehri and Iftar.</p>
+                    </div>
+                    <a class="store-link" href="https://apps.apple.com/us/app/honest-fast-track-your-fasts/id6786001645" aria-label="HonestFast on the App Store">App Store</a>
+                </article>
+                <article class="small-app reveal" data-theme="vow">
+                    <img class="icon" src="/assets/home/icon-vow.webp" alt="" width="64" height="64" loading="lazy">
+                    <div class="sa-text">
+                        <h3><a href="/vow/">Vow</a></h3>
+                        <p>Daily habits and streaks, on iPhone and Apple Watch. Vacation Mode keeps a break from costing you.</p>
+                    </div>
+                    <a class="store-link" href="https://apps.apple.com/us/app/vow-commitment-tracker/id6777075479" aria-label="Vow on the App Store">App Store</a>
+                </article>
+                <article class="small-app reveal" data-theme="uprep">
+                    <img class="icon" src="/assets/home/icon-uprep.webp" alt="" width="64" height="64" loading="lazy">
+                    <div class="sa-text">
+                        <h3><a href="/uprep/">UpRep</a></h3>
+                        <p>An alarm that won’t stop until your camera has counted the push-ups.</p>
+                    </div>
+                    <a class="store-link" href="https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313" aria-label="UpRep on the App Store">App Store</a>
+                </article>
+                <article class="small-app reveal" data-theme="mhp">
+                    <img class="icon" src="/assets/home/icon-microhabit-physics.webp" alt="" width="64" height="64" loading="lazy">
+                    <div class="sa-text">
+                        <h3><a href="/microhabit-physics/">MicroHabit Physics</a></h3>
+                        <p>Treats habits as forces and friction, then projects where the next 7 to 30 days are heading.</p>
+                    </div>
+                    <a class="store-link" href="https://apps.apple.com/us/app/microhabit-physics/id6779247649" aria-label="MicroHabit Physics on the App Store">App Store</a>
+                </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="group" id="work">
+            <div class="group-head reveal">
+                <h2>Work and paperwork</h2>
+                <p>Less typing up at the end of the day.</p>
+            </div>
+            <div class="shelf">
+                <article class="feature-app tall composite-row t-lilac reveal" data-theme="inspectkit">
+                    <div class="fa-text">
+                        <p class="fa-name"><img class="icon" src="/assets/home/icon-inspectkit.webp" alt="" width="48" height="48" loading="lazy">InspectKit</p>
+                        <h3>Inspection reports, done on site</h3>
+                        <p>Tap pass or fail, add stamped photos and send a branded PDF before you leave.</p>
+                        <div class="fa-links">
+                            <a class="pill-link" href="https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914" aria-label="InspectKit on the App Store">App Store</a>
+                            <a class="text-link" href="/inspectkit/" aria-label="More about InspectKit">Learn more</a>
+                        </div>
+                    </div>
+                    <div class="fa-art"><img class="composite" src="/assets/home/inspectkit.webp" alt="InspectKit checklist with Pass, Fail and N/A buttons for siding and trim" width="621" height="1025" loading="lazy"></div>
+                </article>
+                <article class="feature-app wide t-mint reveal" data-theme="receipt">
+                    <div class="fa-text">
+                        <p class="fa-name"><img class="icon" src="/assets/home/icon-receipt-digitizer.webp" alt="" width="48" height="48" loading="lazy">Receipt Digitizer</p>
+                        <h3>Scan it now, sort tax out later</h3>
+                        <p>Reads the merchant, date and amount on your iPhone, then builds the tax report, mileage log and exports.</p>
+                        <div class="fa-links">
+                            <a class="pill-link" href="https://apps.apple.com/us/app/receipt-digitizer/id6771928139" aria-label="Receipt Digitizer on the App Store">App Store</a>
+                            <a class="text-link" href="/receipt-digitizer/" aria-label="More about Receipt Digitizer">Learn more</a>
+                        </div>
+                    </div>
+                    <div class="fa-art"><div class="phone"><img src="/receipt-digitizer/screens/expenses.webp" alt="Receipt Digitizer list of scanned receipts and monthly spending" width="640" height="1391" loading="lazy"></div></div>
+                </article>
+                <article class="small-app half reveal" data-theme="renewaldesk">
+                    <img class="icon" src="/assets/home/icon-renewaldesk.webp" alt="" width="64" height="64" loading="lazy">
+                    <div class="sa-text">
+                        <h3><a href="/renewaldesk/">RenewalDesk</a></h3>
+                        <p>For insurance agents: a 30/60/90-day renewal pipeline with commission forecasts.</p>
+                    </div>
+                    <a class="store-link" href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" aria-label="RenewalDesk on the App Store">App Store</a>
+                </article>
+                <article class="small-app half reveal" data-theme="closingdesk">
+                    <img class="icon" src="/assets/home/icon-closingdesk.webp" alt="" width="64" height="64" loading="lazy">
+                    <div class="sa-text">
+                        <h3><a href="/closingdesk/">ClosingDesk</a></h3>
+                        <p>For real estate agents: deals, commission, expenses and mileage on one board.</p>
+                    </div>
+                    <a class="store-link" href="https://apps.apple.com/us/app/closingdesk-real-estate-crm/id6787710712" aria-label="ClosingDesk on the App Store">App Store</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="group" id="everyday">
+            <div class="group-head reveal">
+                <h2>Everyday life</h2>
+                <p>Zakat, storage space and group chats.</p>
+            </div>
+            <div class="shelf">
+                <article class="feature-app wide t-forest reveal" data-theme="zakatbook">
+                    <div class="fa-text">
+                        <p class="fa-name"><img class="icon" src="/assets/home/icon-zakatbook.webp" alt="" width="48" height="48" loading="lazy">Zakat Book</p>
+                        <h3>Zakat worked out, and written down</h3>
+                        <p>Calculates what you owe from live gold and silver prices, then keeps every payment, year and family member on record.</p>
+                        <div class="fa-links">
+                            <a class="pill-link" href="https://apps.apple.com/us/app/zakat-book/id6789597763" aria-label="Zakat Book on the App Store">App Store</a>
+                            <a class="text-link" href="/zakatbook/" aria-label="More about Zakat Book">Learn more</a>
+                        </div>
+                    </div>
+                    <div class="fa-art"><div class="phone"><img src="/zakatbook/screens/year.webp" alt="Zakat Book year showing the amount due and 88 percent paid" width="640" height="1391" loading="lazy"></div></div>
+                </article>
+                <div class="stack">
+                <article class="small-app reveal" data-theme="photo">
+                    <img class="icon" src="/assets/home/icon-duplicate-photo-finder.webp" alt="" width="64" height="64" loading="lazy">
+                    <div class="sa-text">
+                        <h3><a href="/duplicate-photo-finder/">Duplicate Photo &amp; Video Finder</a></h3>
+                        <p>Finds exact copies and lookalike photos and videos, so you can clear them and get your storage back.</p>
+                    </div>
+                    <a class="store-link" href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" aria-label="Duplicate Photo &amp; Video Finder on the App Store">App Store</a>
+                </article>
+                <article class="small-app reveal" data-theme="chattale">
+                    <img class="icon" src="/assets/home/icon-chattale.webp" alt="" width="64" height="64" loading="lazy">
+                    <div class="sa-text">
+                        <h3><a href="/chattale/">ChatTale</a></h3>
+                        <p>Turns a WhatsApp export or screenshots into a story deck: who talks most, who replies fastest.</p>
+                    </div>
+                    <a class="store-link" href="https://apps.apple.com/us/app/chattale-chat-wrapped/id6813243920" aria-label="ChatTale on the App Store">App Store</a>
+                </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Not released yet -->
+        <section class="group" id="coming">
+            <div class="group-head reveal">
+                <h2>Coming next</h2>
+                <p>Four new apps, and nine of ours on their way to Android.</p>
+            </div>
+            <div class="coming reveal">
+                <div>
+                    <h3>New for iPhone</h3>
+                    <ul class="next-ios">
+                        <li><a href="/subguard/"><img class="icon" src="/assets/home/icon-subguard.webp" alt="" width="52" height="52" loading="lazy"><span><b>SubGuard</b><small>Subscriptions and what they cost you</small></span><em class="review">In App Review</em></a></li>
+                        <li><a href="/orvia/"><span class="icon letter" data-theme="orvia" aria-hidden="true">O</span><span><b>Orvia</b><small>AI executive assistant</small></span><em>Under Development</em></a></li>
+                        <li><a href="/halalcheck/"><img class="icon" src="/assets/home/icon-halalcheck.webp" alt="" width="52" height="52" loading="lazy"><span><b>HalalCheck</b><small>Halal ingredient scanner</small></span><em>Under Development</em></a></li>
+                        <li><a href="/furivio/"><img class="icon" src="/assets/home/icon-furivio.webp" alt="" width="52" height="52" loading="lazy"><span><b>Furivio</b><small>Pet stories, comics and care</small></span><em>Under Development</em></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Android versions, under development</h3>
+                    <ul class="next-android">
+                        <li><a href="/inspectkit-android/"><img class="icon" src="/assets/home/icon-inspectkit-android.webp" alt="" width="40" height="40" loading="lazy"><b>InspectKit</b></a></li>
+                        <li><a href="/reefdose-android/"><img class="icon" src="/assets/home/icon-reefdose-android.webp" alt="" width="40" height="40" loading="lazy"><b>ReefDose</b></a></li>
+                        <li><a href="/zakatbook-android/"><img class="icon" src="/assets/home/icon-zakatbook-android.webp" alt="" width="40" height="40" loading="lazy"><b>Zakat Book</b></a></li>
+                        <li><a href="/pillvault-android/"><img class="icon" src="/assets/home/icon-pillvault-android.webp" alt="" width="40" height="40" loading="lazy"><b>PillVault</b></a></li>
+                        <li><a href="/receipt-digitizer-android/"><img class="icon" src="/assets/home/icon-receipt-digitizer-android.webp" alt="" width="40" height="40" loading="lazy"><b>Receipt Digitizer</b></a></li>
+                        <li><a href="/honestfast-android/"><img class="icon" src="/assets/home/icon-honestfast.webp" alt="" width="40" height="40" loading="lazy"><b>HonestFast</b></a></li>
+                        <li><a href="/closingdesk-android/"><img class="icon" src="/assets/home/icon-closingdesk.webp" alt="" width="40" height="40" loading="lazy"><b>ClosingDesk</b></a></li>
+                        <li><a href="/propertynest-android/"><img class="icon" src="/assets/home/icon-propertynest-android.webp" alt="" width="40" height="40" loading="lazy"><b>PropertyNest</b></a></li>
+                        <li><a href="/renewaldesk-android/"><img class="icon" src="/assets/home/icon-renewaldesk.webp" alt="" width="40" height="40" loading="lazy"><b>RenewalDesk</b></a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Data and privacy -->
+    <section class="data" id="values">
+        <div class="container data-grid">
+            <h2 class="reveal">Your records belong to you.</h2>
+            <dl>
+                <div class="reveal"><dt>No sign-up</dt><dd>Download an app and start using it. You never create a LynxApps account.</dd></div>
+                <div class="reveal"><dt>Kept on your device</dt><dd>What you enter is stored on your iPhone and, in the apps that sync, in your own private iCloud account.</dd></div>
+                <div class="reveal"><dt>The small print, in plain words</dt><dd>Most apps collect anonymous usage and crash data, and some free versions show ads. Each app’s privacy page, linked below, says exactly what applies.</dd></div>
+            </dl>
         </div>
     </section>
+    </main>
 
-    <!-- Values -->
-    <section class="section" id="values" style="background:linear-gradient(180deg,#fff,var(--bg));border-top:1px solid var(--line);">
+    <footer class="home-foot">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Why LynxApps</span>
-                <h2>Built on a few simple beliefs</h2>
-            </div>
-            <div class="values">
-                <div class="value reveal">
-                    <div class="v-icon">🔒</div>
-                    <h3>Privacy by default</h3>
-                    <p>Your data lives on your device, not our servers. No accounts, no tracking of the things that matter to you.</p>
-                </div>
-                <div class="value reveal">
-                    <div class="v-icon">✨</div>
-                    <h3>Focused &amp; simple</h3>
-                    <p>Every app does one job and does it beautifully. No clutter, no confusion - just the result you came for.</p>
-                </div>
-                <div class="value reveal">
-                    <div class="v-icon">⚡</div>
-                    <h3>Fast &amp; native</h3>
-                    <p>Lightweight, responsive, and built for modern iPhone. They feel instant because they are.</p>
+            <div class="contact">
+                <h2>Found a bug, or want something added?</h2>
+                <div>
+                    <p>We’re a small team and we read every message.</p>
+                    <a class="pill-link" href="mailto:lynxapps.contact@gmail.com">Email us</a>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="cta reveal">
-                <h2>Have an idea or feedback?</h2>
-                <p>We're a small team that reads every message. Tell us what you'd love to see next.</p>
-                <div class="hero-cta">
-                    <a href="mailto:lynxapps.contact@gmail.com" class="btn btn-white">Contact us</a>
-                    <a href="#apps" class="btn btn-on-dark">Browse apps</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="site-footer home-footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <img src="/svg/lynxapp-logo.png" alt="LynxApps">
-                    <p>Thoughtfully crafted, privacy-first iOS apps. Made with care for the everyday.</p>
-                </div>
-                <div class="footer-col cols-2">
-                    <h4>Apps</h4>
-                    <div class="links">
-                        <a href="/duplicate-photo-finder/">Duplicate Photo &amp; Video Finder</a>
-                        <a href="/pillvault/">PillVault</a>
-                        <a href="/pillvault-android/">PillVault Android</a>
-                        <a href="/receipt-digitizer/">Receipt Digitizer</a>
-                        <a href="/receipt-digitizer-android/">Receipt Digitizer Android</a>
-                        <a href="/honestfast-android/">HonestFast Android</a>
-                        <a href="/closingdesk-android/">ClosingDesk Android</a>
-                        <a href="/propertynest-android/">PropertyNest Android</a>
-                        <a href="/renewaldesk-android/">RenewalDesk Android</a>
-                        <a href="/vow/">Vow</a>
-                        <a href="/microhabit-physics/">MicroHabit Physics</a>
-                        <a href="/inspectkit/">InspectKit</a>
-                        <a href="/orvia/">Orvia</a>
-                        <a href="/subguard/">SubGuard</a>
-                        <a href="/reefdose/">ReefDose</a>
-                        <a href="/honestfast/">Honest Fast</a>
-                        <a href="/homelogbook/">Home Logbook</a>
-                        <a href="/closingdesk/">ClosingDesk</a>
-                        <a href="/renewaldesk/">RenewalDesk</a>
-                        <a href="/zakatbook/">Zakat Book</a>
-                        <a href="/propertynest/">PropertyNest</a>
-                        <a href="/halalcheck/">HalalCheck</a>
-                        <a href="/furivio/">Furivio</a>
-                        <a href="/uprep/">UpRep</a>
-                        <a href="/chattale/">ChatTale</a>
-                    </div>
-                </div>
-                <div class="footer-col cols-2">
-                    <h4>Support</h4>
-                    <div class="links">
-                        <a href="/duplicate-photo-finder/support/">Photo Finder Help</a>
-                        <a href="/pillvault/support/">PillVault Help</a>
-                        <a href="/pillvault-android/support/">PillVault Android Help</a>
-                        <a href="/receipt-digitizer/support/">Receipt Help</a>
-                        <a href="/receipt-digitizer-android/support/">Receipt Android Help</a>
-                        <a href="/honestfast-android/support/">HonestFast Android Help</a>
-                        <a href="/closingdesk-android/support/">ClosingDesk Android Help</a>
-                        <a href="/propertynest-android/support/">PropertyNest Android Help</a>
-                        <a href="/renewaldesk-android/support/">RenewalDesk Android Help</a>
-                        <a href="/vow/support/">Vow Help</a>
-                        <a href="/microhabit-physics/support/">MicroHabit Help</a>
-                        <a href="/inspectkit/support/">InspectKit Help</a>
-                        <a href="/orvia/support/">Orvia Help</a>
-                        <a href="/subguard/support/">SubGuard Help</a>
-                        <a href="/reefdose/support/">ReefDose Help</a>
-                        <a href="/honestfast/support/">Honest Fast Help</a>
-                        <a href="/homelogbook/support/">Home Logbook Help</a>
-                        <a href="/closingdesk/support/">ClosingDesk Help</a>
-                        <a href="/renewaldesk/support/">RenewalDesk Help</a>
-                        <a href="/zakatbook/support/">Zakat Book Help</a>
-                        <a href="/propertynest/support/">PropertyNest Help</a>
-                        <a href="/halalcheck/support/">HalalCheck Help</a>
-                        <a href="/furivio/support/">Furivio Help</a>
-                        <a href="/uprep/support/">UpRep Help</a>
-                        <a href="/chattale/support/">ChatTale Help</a>
-                        <a href="mailto:lynxapps.contact@gmail.com">Email Us</a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <h4>Legal</h4>
-                    <a href="/duplicate-photo-finder/privacy/">Privacy Policies</a>
-                    <a href="/duplicate-photo-finder/terms/">Terms of Service</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
+            <h3 class="dir-title">Every app</h3>
+            <ul class="directory">
+                <li><a href="/propertynest/">PropertyNest</a><span><a href="/propertynest/support/" aria-label="PropertyNest support">Support</a><a href="/propertynest/privacy/" aria-label="PropertyNest privacy policy">Privacy</a><a href="/propertynest/terms/" aria-label="PropertyNest terms">Terms</a></span></li>
+                <li><a href="/reefdose/">ReefDose</a><span><a href="/reefdose/support/" aria-label="ReefDose support">Support</a><a href="/reefdose/privacy/" aria-label="ReefDose privacy policy">Privacy</a><a href="/reefdose/terms/" aria-label="ReefDose terms">Terms</a></span></li>
+                <li><a href="/homelogbook/">Home Logbook</a><span><a href="/homelogbook/support/" aria-label="Home Logbook support">Support</a><a href="/homelogbook/privacy/" aria-label="Home Logbook privacy policy">Privacy</a><a href="/homelogbook/terms/" aria-label="Home Logbook terms">Terms</a></span></li>
+                <li><a href="/pillvault/">PillVault</a><span><a href="/pillvault/support/" aria-label="PillVault support">Support</a><a href="/pillvault/privacy/" aria-label="PillVault privacy policy">Privacy</a><a href="/pillvault/terms/" aria-label="PillVault terms">Terms</a></span></li>
+                <li><a href="/honestfast/">HonestFast</a><span><a href="/honestfast/support/" aria-label="HonestFast support">Support</a><a href="/honestfast/privacy/" aria-label="HonestFast privacy policy">Privacy</a><a href="/honestfast/terms/" aria-label="HonestFast terms">Terms</a></span></li>
+                <li><a href="/vow/">Vow</a><span><a href="/vow/support/" aria-label="Vow support">Support</a><a href="/vow/privacy/" aria-label="Vow privacy policy">Privacy</a><a href="/vow/terms/" aria-label="Vow terms">Terms</a></span></li>
+                <li><a href="/uprep/">UpRep</a><span><a href="/uprep/support/" aria-label="UpRep support">Support</a><a href="/uprep/privacy/" aria-label="UpRep privacy policy">Privacy</a><a href="/uprep/terms/" aria-label="UpRep terms">Terms</a></span></li>
+                <li><a href="/microhabit-physics/">MicroHabit Physics</a><span><a href="/microhabit-physics/support/" aria-label="MicroHabit Physics support">Support</a><a href="/microhabit-physics/privacy/" aria-label="MicroHabit Physics privacy policy">Privacy</a><a href="/microhabit-physics/terms/" aria-label="MicroHabit Physics terms">Terms</a></span></li>
+                <li><a href="/inspectkit/">InspectKit</a><span><a href="/inspectkit/support/" aria-label="InspectKit support">Support</a><a href="/inspectkit/privacy/" aria-label="InspectKit privacy policy">Privacy</a><a href="/inspectkit/terms/" aria-label="InspectKit terms">Terms</a></span></li>
+                <li><a href="/receipt-digitizer/">Receipt Digitizer</a><span><a href="/receipt-digitizer/support/" aria-label="Receipt Digitizer support">Support</a><a href="/receipt-digitizer/privacy/" aria-label="Receipt Digitizer privacy policy">Privacy</a><a href="/receipt-digitizer/terms/" aria-label="Receipt Digitizer terms">Terms</a></span></li>
+                <li><a href="/renewaldesk/">RenewalDesk</a><span><a href="/renewaldesk/support/" aria-label="RenewalDesk support">Support</a><a href="/renewaldesk/privacy/" aria-label="RenewalDesk privacy policy">Privacy</a><a href="/renewaldesk/terms/" aria-label="RenewalDesk terms">Terms</a></span></li>
+                <li><a href="/closingdesk/">ClosingDesk</a><span><a href="/closingdesk/support/" aria-label="ClosingDesk support">Support</a><a href="/closingdesk/privacy/" aria-label="ClosingDesk privacy policy">Privacy</a><a href="/closingdesk/terms/" aria-label="ClosingDesk terms">Terms</a></span></li>
+                <li><a href="/zakatbook/">Zakat Book</a><span><a href="/zakatbook/support/" aria-label="Zakat Book support">Support</a><a href="/zakatbook/privacy/" aria-label="Zakat Book privacy policy">Privacy</a><a href="/zakatbook/terms/" aria-label="Zakat Book terms">Terms</a></span></li>
+                <li><a href="/duplicate-photo-finder/">Duplicate Photo &amp; Video Finder</a><span><a href="/duplicate-photo-finder/support/" aria-label="Duplicate Photo &amp; Video Finder support">Support</a><a href="/duplicate-photo-finder/privacy/" aria-label="Duplicate Photo &amp; Video Finder privacy policy">Privacy</a><a href="/duplicate-photo-finder/terms/" aria-label="Duplicate Photo &amp; Video Finder terms">Terms</a></span></li>
+                <li><a href="/chattale/">ChatTale</a><span><a href="/chattale/support/" aria-label="ChatTale support">Support</a><a href="/chattale/privacy/" aria-label="ChatTale privacy policy">Privacy</a><a href="/chattale/terms/" aria-label="ChatTale terms">Terms</a></span></li>
+                <li><a href="/subguard/">SubGuard</a><span><a href="/subguard/support/" aria-label="SubGuard support">Support</a><a href="/subguard/privacy/" aria-label="SubGuard privacy policy">Privacy</a><a href="/subguard/terms/" aria-label="SubGuard terms">Terms</a></span></li>
+                <li><a href="/orvia/">Orvia</a><span><a href="/orvia/support/" aria-label="Orvia support">Support</a><a href="/orvia/privacy/" aria-label="Orvia privacy policy">Privacy</a><a href="/orvia/terms/" aria-label="Orvia terms">Terms</a></span></li>
+                <li><a href="/halalcheck/">HalalCheck</a><span><a href="/halalcheck/support/" aria-label="HalalCheck support">Support</a><a href="/halalcheck/privacy/" aria-label="HalalCheck privacy policy">Privacy</a><a href="/halalcheck/terms/" aria-label="HalalCheck terms">Terms</a></span></li>
+                <li><a href="/furivio/">Furivio</a><span><a href="/furivio/support/" aria-label="Furivio support">Support</a><a href="/furivio/privacy/" aria-label="Furivio privacy policy">Privacy</a><a href="/furivio/terms/" aria-label="Furivio terms">Terms</a></span></li>
+                <li><a href="/inspectkit-android/">InspectKit for Android</a><span><a href="/inspectkit-android/support/" aria-label="InspectKit for Android support">Support</a><a href="/inspectkit-android/privacy/" aria-label="InspectKit for Android privacy policy">Privacy</a><a href="/inspectkit-android/terms/" aria-label="InspectKit for Android terms">Terms</a></span></li>
+                <li><a href="/reefdose-android/">ReefDose for Android</a><span><a href="/reefdose-android/support/" aria-label="ReefDose for Android support">Support</a><a href="/reefdose-android/privacy/" aria-label="ReefDose for Android privacy policy">Privacy</a><a href="/reefdose-android/terms/" aria-label="ReefDose for Android terms">Terms</a></span></li>
+                <li><a href="/zakatbook-android/">Zakat Book for Android</a><span><a href="/zakatbook-android/support/" aria-label="Zakat Book for Android support">Support</a><a href="/zakatbook-android/privacy/" aria-label="Zakat Book for Android privacy policy">Privacy</a><a href="/zakatbook-android/terms/" aria-label="Zakat Book for Android terms">Terms</a></span></li>
+                <li><a href="/pillvault-android/">PillVault for Android</a><span><a href="/pillvault-android/support/" aria-label="PillVault for Android support">Support</a><a href="/pillvault-android/privacy/" aria-label="PillVault for Android privacy policy">Privacy</a><a href="/pillvault-android/terms/" aria-label="PillVault for Android terms">Terms</a></span></li>
+                <li><a href="/receipt-digitizer-android/">Receipt Digitizer for Android</a><span><a href="/receipt-digitizer-android/support/" aria-label="Receipt Digitizer for Android support">Support</a><a href="/receipt-digitizer-android/privacy/" aria-label="Receipt Digitizer for Android privacy policy">Privacy</a><a href="/receipt-digitizer-android/terms/" aria-label="Receipt Digitizer for Android terms">Terms</a></span></li>
+                <li><a href="/honestfast-android/">HonestFast for Android</a><span><a href="/honestfast-android/support/" aria-label="HonestFast for Android support">Support</a><a href="/honestfast-android/privacy/" aria-label="HonestFast for Android privacy policy">Privacy</a><a href="/honestfast-android/terms/" aria-label="HonestFast for Android terms">Terms</a></span></li>
+                <li><a href="/closingdesk-android/">ClosingDesk for Android</a><span><a href="/closingdesk-android/support/" aria-label="ClosingDesk for Android support">Support</a><a href="/closingdesk-android/privacy/" aria-label="ClosingDesk for Android privacy policy">Privacy</a><a href="/closingdesk-android/terms/" aria-label="ClosingDesk for Android terms">Terms</a></span></li>
+                <li><a href="/propertynest-android/">PropertyNest for Android</a><span><a href="/propertynest-android/support/" aria-label="PropertyNest for Android support">Support</a><a href="/propertynest-android/privacy/" aria-label="PropertyNest for Android privacy policy">Privacy</a><a href="/propertynest-android/terms/" aria-label="PropertyNest for Android terms">Terms</a></span></li>
+                <li><a href="/renewaldesk-android/">RenewalDesk for Android</a><span><a href="/renewaldesk-android/support/" aria-label="RenewalDesk for Android support">Support</a><a href="/renewaldesk-android/privacy/" aria-label="RenewalDesk for Android privacy policy">Privacy</a><a href="/renewaldesk-android/terms/" aria-label="RenewalDesk for Android terms">Terms</a></span></li>
+            </ul>
+            <div class="foot-end">
                 <span>&copy; 2026 LynxApps. All rights reserved.</span>
                 <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a>
             </div>
