@@ -59,6 +59,8 @@ The skip link targets `#main`: use `<main id="main">` when the page has one. Lan
 
 **Homepage app count headline:** Keep `index.html`'s "N tools, one philosophy" h2 in sync when adding apps (currently: **Twenty-eight**). Live app count is now 15. Note: `zakatbook-android`, `inspectkit-android`, `reefdose-android` and `pillvault-android` are Android apps (separate directories, no iOS App Store URL, uses Google Play Billing + UMP consent). `pillvault-android` reuses the `pill` theme colours under its own `pillvault-android` key. `receipt-digitizer-android` uses its own `receipt-android` key (brand green `#0F5B4C`).
 
+**InspectKit icons:** `inspectkit/icon.webp` is the current iOS icon (11.0). `inspectkit/IK-Icon.png` is the old icon, still used by the Android app and its pages, so don't replace or delete it.
+
 ## Per-app theming
 
 Each app gets a `data-theme="<key>"` attribute on `<html>`, which maps to CSS vars in `lynx.css`:
