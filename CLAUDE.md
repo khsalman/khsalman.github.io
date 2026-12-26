@@ -80,7 +80,7 @@ Each app gets a `data-theme="<key>"` attribute on `<html>`, which maps to CSS va
 [data-theme="closingdesk"] { --g1:#1B2345; --g2:#2d4a7a; --accent:#f2b841; --accent-soft:#fffbeb; --accent-border:#fde68a; }
 [data-theme="renewaldesk"] { --g1:#4F46E5; --g2:#5956F2; --accent:#5956F2; --accent-soft:#EEF2FF; --accent-border:#C7D2FE; }
 [data-theme="zakatbook"]   { --g1:#1B6B3A; --g2:#2E8B57; --accent:#1B6B3A; --accent-soft:#f0fdf4; --accent-border:#bbf7d0; }
-[data-theme="propertynest"] { --g1:#7B4F2E; --g2:#C4824A; --accent:#9A5F38; --accent-soft:#FDF5EF; --accent-border:#F0D5BE; }
+[data-theme="propertynest"] { --g1:#15233F; --g2:#1C6B50; --accent:#1C6B50; --accent-soft:#EDF5F1; --accent-border:#C3DDD1; }
 [data-theme="halalcheck"]   { --g1:#14532d; --g2:#16a34a; --accent:#15803d; --accent-soft:#f0fdf4; --accent-border:#bbf7d0; }
 [data-theme="uprep"]        { --g1:#0c2a44; --g2:#2dd4bf; --accent:#0f766e; --accent-soft:#f0fdfa; --accent-border:#99f6e4; }
 [data-theme="chattale"]     { --g1:#7c3aed; --g2:#ec4899; --accent:#9333ea; --accent-soft:#faf5ff; --accent-border:#f0d0fe; }
@@ -97,6 +97,10 @@ Each app gets a `data-theme="<key>"` attribute on `<html>`, which maps to CSS va
 ```
 
 Homepage app cards use parallel `.theme-row-<key>` / `.grad-<key>` classes defined inline in `index.html`'s `<style>` block — keep these in sync with the per-app theme above when adding a new app.
+
+## PropertyNest landing page
+
+`propertynest/index.html` uses the look of the app's App Store screenshots: tracing-paper yellow, navy ink drawings (inline SVG) and Besley headlines, self-hosted in `propertynest/fonts/`. The screens in `propertynest/screens/` are cut from `AppStoreScreenshots/raw/` in the PropertyNest repo, so replace them from there when the app changes. `propertynest/icon.webp` is the current iOS icon. `PN-NewIcon.png` and `screenshot/` are the older artwork that the Android page still uses: do not delete them.
 
 ## Adding a new app
 
