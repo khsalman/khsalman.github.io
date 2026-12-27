@@ -85,7 +85,7 @@ h1, h2, .zb-display { font-family: var(--display); font-weight: 700; letter-spac
 
 /* Prices */
 .zb-price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
-.zb-pricecard { border: 2px solid #DDB34A; border-radius: 34px; padding: 6px 6px 14px; background: #FFFEFC; box-shadow: 0 40px 60px -44px rgba(110, 78, 0, .7); }
+.zb-pricecard { border: 2px solid #DDB34A; border-radius: 34px; padding: 10px; background: #0B2A1C; box-shadow: 0 40px 60px -44px rgba(110, 78, 0, .7); }
 .zb-pricecard img { display: block; width: 100%; height: auto; border-radius: 28px; }
 
 /* Report */
@@ -111,7 +111,7 @@ h1, h2, .zb-display { font-family: var(--display); font-weight: 700; letter-spac
 .zb-langs { margin-top: 64px; padding-top: 44px; border-top: 1px solid #D8E7DD; display: flex; flex-wrap: wrap; gap: 10px 34px; font-size: 1.1875rem; font-weight: 600; color: #0A4A30; }
 .zb-langs + p { color: var(--muted); margin-top: 18px; }
 
-/* Next update */
+/* New in this version */
 .zb-next { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 80px; }
 .zb-next ul { list-style: none; margin: 0; padding: 0; }
 .zb-next li { padding: 20px 0; border-top: 1px solid #D8E7DD; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; color: var(--ink-2); line-height: 1.6; }
@@ -138,7 +138,7 @@ h1, h2, .zb-display { font-family: var(--display); font-weight: 700; letter-spac
 
 /* Closing */
 .zb-end { background: #03150F; color: #fff; position: relative; overflow: hidden; }
-.zb-end::before { content: ""; position: absolute; top: 0; bottom: 0; right: max(0px, calc(50% - 860px)); aspect-ratio: 4 / 3; background: url('/zakatbook/screens/arch.webp') center / cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%); mask-image: linear-gradient(90deg, transparent, #000 32%); }
+.zb-end::before { content: ""; position: absolute; top: 0; bottom: 0; right: max(0px, calc(50% - 860px)); aspect-ratio: 4 / 3; background: url('/zakatbook/screens/arch.webp?v=10') center / cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%); mask-image: linear-gradient(90deg, transparent, #000 32%); }
 .zb-end .container { position: relative; padding-top: 112px; padding-bottom: 112px; }
 .zb-end h2 { color: #fff; font-size: clamp(2.5rem, 1.7rem + 3vw, 4rem); line-height: 1.05; max-width: 11em; }
 .zb-end p { color: #D3E7DB; margin: 16px 0 30px; font-size: 1.125rem; }
