@@ -3,28 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Remove Duplicate Photos on iPhone: Duplicate Photo &amp; Video Finder</title>
-    <meta name="description" content="Find and remove duplicate photos and videos on iPhone with on-device AI. Exact duplicate and similar photo detection, private scans, and deletes you can recover from Photos Trash. Free on the App Store.">
+    <title>Duplicate Video Photo Cleaner for iPhone and iPad | Photo Cleaner</title>
+    <meta name="description" content="Find duplicate photos and videos on your iPhone, keep the best one and get your space back. Scans run on your device. Free to start, for iPhone and iPad.">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Photo Cleaner: iPhone full? Get your space back">
+    <meta property="og:description" content="Finds duplicate photos and videos, marks the one to keep, and watches for new copies. Scans run on your iPhone.">
+    <meta property="og:image" content="https://khsalman.github.io/duplicate-photo-finder/og.jpg">
+    <meta property="og:url" content="https://khsalman.github.io/duplicate-photo-finder/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://khsalman.github.io/duplicate-photo-finder/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Duplicate Video Photo Cleaner",
+      "alternateName": ["Photo Cleaner", "Duplicate Photo & Video Finder"],
+      "operatingSystem": "iOS 16.0 or later, iPadOS 16.0 or later",
+      "applicationCategory": "UtilitiesApplication",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://khsalman.github.io/duplicate-photo-finder/",
+      "image": "https://khsalman.github.io/duplicate-photo-finder/icon.webp",
+      "description": "Finds duplicate and similar photos and videos on iPhone and iPad, marks the one to keep, and shows how much space the copies take."
+    }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
+    <link rel="preload" href="/duplicate-photo-finder/fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/lynx.css">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
     <style>
-        .screenshots-row {
-            display: flex;
-            gap: 16px;
-            overflow-x: auto;
-            padding: 12px 0 24px;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
+        /* The look of the app's App Store pictures: night blue, amber, and real screens with their copies stacked behind. */
+        @font-face { font-family:Gabarito; font-weight:400 900; font-display:swap; src:url(/duplicate-photo-finder/fonts/gabarito-latin-wght-normal.woff2) format("woff2"); }
+        .pc { --amber:#ffbd45; --night:#081237; --blue:#1f55e0; --ink:#0b1638; --soft:#4a5474; --rule:#d5dcef; --pale:#edf1fb; background:#fff; color:var(--ink); font-size:18px; line-height:1.55; }
+        .pc h1,.pc h2,.pc h3 { font-family:Gabarito,var(--font-sans); color:inherit; text-wrap:balance; }
+        .pc h1,.pc h2 { font-weight:900; letter-spacing:-.028em; line-height:.98; }
+        .pc h1 { font-size:clamp(3.1rem,1.5rem + 5.4vw,6rem); }
+        .pc h2 { font-size:clamp(2.4rem,1.5rem + 3.2vw,4.1rem); }
+        .pc h3 { font-size:24px; font-weight:800; letter-spacing:-.015em; line-height:1.2; }
+        .pc h1 b { display:block; font-weight:inherit; color:var(--amber); }
+        .pc .sub { font-size:clamp(1.1rem,1rem + .4vw,1.3rem); line-height:1.5; max-width:32em; margin-top:22px; text-wrap:pretty; }
+        .band { padding:clamp(76px,9vw,136px) 0; }
+        .night { color:#fff; background:radial-gradient(900px 760px at 86% 30%,rgba(36,89,236,.62),transparent),radial-gradient(800px 640px at 0% 100%,rgba(90,63,224,.45),transparent),linear-gradient(#0b1c56,#081237); }
+        .night :focus-visible,.bright :focus-visible { outline-color:var(--amber); }
+        .bright { color:#fff; background:var(--blue); }
+        .pale { background:var(--pale); }
+        .split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(44px,7vw,112px); align-items:center; }
+        .pc .btn { border-radius:14px; min-height:54px; font-weight:700; }
+        .amber { background:var(--amber); color:var(--ink); } .amber:hover { background:#ffcf74; color:var(--ink); }
+        .solid { background:var(--blue); color:#fff; } .solid:hover { background:#1746c2; color:#fff; }
+        .clear { border:2px solid rgba(255,255,255,.45); color:#fff; } .clear:hover { background:rgba(255,255,255,.12); color:#fff; }
+        .facts { list-style:none; margin-top:32px; padding:0; } .facts li { padding:15px 0; border-top:1px solid var(--rule); } .facts li:last-child { border-bottom:1px solid var(--rule); }
+        .night .facts li,.bright .facts li { border-color:rgba(255,255,255,.26); }
+        .pro { display:inline-block; font:800 14px/1 Gabarito,var(--font-sans); background:var(--amber); color:var(--ink); padding:5px 10px 4px; border-radius:99px; vertical-align:middle; white-space:nowrap; letter-spacing:0; }
+
+        .ph { position:relative; width:100%; padding:2.6%; border-radius:16.5%/7.7%; background:#0a0c12; box-shadow:0 0 0 1.5px #56659a,14px 26px 60px rgba(3,8,30,.42); }
+        .ph img { display:block; width:100%; height:auto; border-radius:14.6%/6.7%; }
+        .ph::after { content:""; position:absolute; left:50%; top:2.7%; width:29%; height:3.9%; transform:translateX(-50%); background:#000; border-radius:99px; }
+
+        /* The stack: one print to keep on top, its copies fanned out behind */
+        .stack { position:relative; }
+        .stack img { display:block; width:100%; height:auto; border:clamp(5px,.6vw,9px) solid #fff; border-radius:18px; box-shadow:8px 16px 34px rgba(3,8,30,.4); }
+        .stack .copy { position:absolute; inset:0; transform-origin:20% 100%; }
+        .stack .keep { position:relative; }
+        .stack .c1 { transform:translate(5%,-1%) rotate(5deg); filter:brightness(.86) saturate(.8); } .stack .c2 { transform:translate(10%,-1%) rotate(10deg); filter:brightness(.72) saturate(.65); } .stack .c3 { transform:translate(15%,0) rotate(15deg); filter:brightness(.58) saturate(.5); }
+        .tick { position:absolute; left:-9%; bottom:-6%; width:25%; min-width:50px; aspect-ratio:1; border-radius:50%; background:#17a058; border:clamp(4px,.45vw,6px) solid #fff; display:grid; place-items:center; box-shadow:4px 8px 18px rgba(3,8,30,.4); z-index:2; }
+        .tick svg { width:52%; fill:none; stroke:#fff; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+        @media (prefers-reduced-motion:no-preference) {
+            .hero-pc .copy { animation:fan .8s cubic-bezier(.2,.9,.25,1) .35s backwards; }
+            .hero-pc .tick { animation:tick .45s cubic-bezier(.2,1.5,.4,1) 1.05s backwards; }
+            @keyframes fan { from { transform:none; } } @keyframes tick { from { transform:scale(0); } }
         }
-        .screenshots-row img {
-            height: 420px;
-            width: auto;
-            border-radius: 18px;
-            scroll-snap-align: start;
-            flex-shrink: 0;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+
+        .hero-pc { overflow:hidden; }
+        .hero-pc .container { display:grid; grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr); gap:48px; }
+        .hero-pc .copy-text { align-self:center; padding:84px 0 104px; }
+        .hero-pc .who { display:flex; align-items:center; gap:16px; margin-bottom:34px; font-weight:600; line-height:1.3; } .hero-pc .who img { width:64px; height:64px; border-radius:15px; box-shadow:0 0 0 1px rgba(255,255,255,.25); }
+        .hero-pc .who span { display:block; font-weight:400; font-size:16px; color:#c4d0f5; }
+        .hero-pc .sub { color:#dbe3fb; }
+        .go { display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+        .hero-pc .note { margin-top:20px; font-size:16px; color:#c4d0f5; }
+        .scene { position:relative; height:min(760px,calc(100vh - 72px)); min-height:620px; }
+        .scene .ph { position:absolute; top:64px; left:4%; width:min(390px,86%); }
+        .scene .stack { position:absolute; width:min(218px,46%); right:3%; bottom:62px; transform:rotate(-5deg); z-index:2; }
+
+        .crop { clip-path:inset(-80px -120px 0); } .crop .ph { max-width:390px; margin:0 auto; }
+        .pick { padding-bottom:0; } .pick .text { padding-bottom:clamp(76px,9vw,136px); } .pick .split { align-items:end; } .pick .text { align-self:center; } .pick .crop { height:720px; padding-top:4px; }
+
+        .videos .tiles { background:#f2f3fa; border:9px solid #fff; border-radius:30px; padding:clamp(14px,2vw,28px); transform:rotate(-1.6deg); box-shadow:16px 30px 60px rgba(3,8,30,.38); } .videos .tiles img { display:block; width:100%; height:auto; }
+        .videos .split { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); }
+        .bright .sub { color:#e6edff; }
+
+        .watch { overflow:hidden; padding-bottom:0; } .watch .crop { height:700px; padding-top:4px; } .watch .split { align-items:end; } .watch .text { align-self:center; padding-bottom:clamp(76px,9vw,136px); } .watch .sub { color:#dbe3fb; }
+
+        .tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin-top:60px; }
+        .tool { background:var(--pale); border-radius:32px; overflow:hidden; padding:clamp(28px,4vw,52px) clamp(24px,4vw,52px) 0; display:flex; flex-direction:column; }
+        .tool p { color:var(--soft); margin:10px 0 36px; max-width:28em; } .tool .crop { height:clamp(360px,38vw,500px); margin-top:auto; padding:4px 20px 0; } .tool .ph { max-width:320px; }
+        .small { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px 48px; margin-top:52px; } .small p { color:var(--soft); margin-top:8px; }
+
+        .calm { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(44px,7vw,112px); } .calm .sub { color:var(--soft); }
+        .plans { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin-top:52px; }
+        .plan { border-radius:32px; padding:clamp(28px,4vw,52px); background:#fff; display:flex; flex-direction:column; align-items:flex-start; } .plan h3 { font-size:36px; } .plan > p { margin-top:8px; } .plan .facts { width:100%; margin:26px 0 34px; } .plan .facts li { padding:12px 0; border-color:var(--rule); } .plan .btn { margin-top:auto; }
+        .qa { border-top:3px solid var(--ink); } .qa details { border-bottom:1px solid var(--rule); }
+        .qa summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; font-weight:700; font-size:19px; padding:22px 0; } .qa summary::-webkit-details-marker { display:none; }
+        .qa summary::after { content:"+"; font-size:26px; line-height:1; font-weight:400; } .qa details[open] summary::after { content:"\2212"; } .qa p { color:var(--soft); padding-bottom:24px; max-width:44em; }
+        .ask { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:32px 72px; }
+
+        .end { overflow:hidden; } .end .container { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:56px; align-items:center; } .end .sub { color:#dbe3fb; }
+        .end .scan { display:flex; align-items:center; gap:18px; margin-top:36px; font-size:16px; color:#dbe3fb; } .end .scan img { width:112px; height:112px; padding:9px; background:#fff; border-radius:14px; }
+        .end .stack { width:min(320px,78%); margin:0 auto; transform:rotate(-4deg); }
+
+        @media (max-width:920px) {
+            .hero-pc .container,.split,.videos .split,.calm,.plans,.ask,.end .container { grid-template-columns:minmax(0,1fr); }
+            .hero-pc .container { gap:0; } .hero-pc .copy-text { padding:56px 0 12px; }
+            .scene { height:560px; min-height:0; width:100%; max-width:440px; margin:0 auto; } .scene .ph { top:36px; } .scene .stack { bottom:44px; }
+            .watch .text { padding-bottom:0; } .pick .crop,.watch .crop { height:660px; } .small { grid-template-columns:minmax(0,1fr); }
+            .end .stack { width:min(240px,58%); margin-top:12px; }
+        }
+        @media (max-width:640px) {
+            .pc { font-size:17px; } .tools { grid-template-columns:minmax(0,1fr); } .tool .crop { height:420px; } .go .btn,.plan .btn { width:100%; justify-content:center; }
+            .pick .crop { height:620px; } .watch .crop { height:520px; } .scene .stack { right:11%; } .videos .tiles { border-width:6px; border-radius:22px; }
         }
     </style>
 </head>
@@ -37,195 +134,150 @@
             <nav class="nav">
                 <a href="/" class="muted">&#8592; All apps</a>
                 <a href="#features">Features</a>
-                <a href="#pricing">Pricing</a>
+                <a href="#pricing">Free and Pro</a>
                 <a href="/duplicate-photo-finder/support/">Support</a>
                 <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="nav-cta">Download</a>
             </nav>
         </div>
     </header>
 
+    <main class="pc">
+
     <!-- Hero -->
-    <section id="main" class="hero">
-        <div class="container hero-grid">
+    <section id="main" class="night hero-pc">
+        <div class="container">
+            <div class="copy-text">
+                <div class="who"><img src="/duplicate-photo-finder/icon.webp" width="384" height="384" alt=""><div>Duplicate Video Photo Cleaner<span>Photo Cleaner on your Home Screen</span></div></div>
+                <h1>iPhone full? <b>Get your space back</b></h1>
+                <p class="sub">Photo Cleaner finds duplicate photos and videos, marks the one to keep, and shows how much space the copies take.</p>
+                <div class="go">
+                    <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn amber">Download on the App Store</a>
+                    <a href="#features" class="btn clear">See how it works</a>
+                </div>
+                <p class="note">Free to start. For iPhone and iPad with iOS 16 or later.</p>
+            </div>
+            <div class="scene">
+                <div class="ph"><img src="/duplicate-photo-finder/screens/duplicates.webp" width="720" height="1565" alt="Duplicates screen: 3.45 GB recoverable from 25 groups with 46 duplicates" fetchpriority="high"></div>
+                <div class="stack">
+                    <img class="copy c3" src="/duplicate-photo-finder/prints/corgi.webp" width="600" height="800" alt=""><img class="copy c2" src="/duplicate-photo-finder/prints/corgi.webp" width="600" height="800" alt=""><img class="copy c1" src="/duplicate-photo-finder/prints/corgi.webp" width="600" height="800" alt="">
+                    <img class="keep" src="/duplicate-photo-finder/prints/corgi.webp" width="600" height="800" alt="Photo of a corgi marked to keep, with three copies of it behind">
+                    <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13l5.5 5.5L20 7"/></svg></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review -->
+    <section class="band pick" id="features">
+        <div class="container split">
+            <div class="crop"><div class="ph"><img src="/duplicate-photo-finder/screens/review.webp" width="720" height="1565" loading="lazy" alt="Reviewing a group of five photos of a corgi, with photo 3 marked as the one to keep"></div></div>
+            <div class="text">
+                <h2>It marks the one to keep</h2>
+                <p class="sub">Five shots of the same moment, and one of them is the best. Photo Cleaner suggests it by resolution, sharpness and faces. Pick another whenever you disagree.</p>
+                <ul class="facts"><li>Exact copies, re-saved pictures and near-identical shots</li><li>Colors are compared too, so fewer different photos land in one group <strong>(new in 14.0)</strong></li><li>Side-by-side comparison before you decide</li><li>Nothing is deleted without your OK</li></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos -->
+    <section class="band bright videos">
+        <div class="container split">
             <div>
-                <span class="eyebrow"><span aria-hidden="true">&#128247;&#127916;</span>Photo &amp; Video Cleanup</span>
-                <h1>Clear the clutter. <span class="gradient-text">Keep the memories.</span></h1>
-                <p class="lead">Duplicate Photo &amp; Video Finder uses on-device AI to find duplicate and similar photos and videos in seconds -- so you can reclaim storage without risking your privacy. Videos reclaim far more space than photos; this app finds both.</p>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn btn-primary">Download on App Store</a>
-                    <a href="#download" class="btn btn-ghost">View QR code</a>
-                </div>
-                <div class="hero-meta">
-                    <div><div class="m-val gradient-text">&lt;30s</div><div class="m-lbl">Scan 1,000+ photos</div></div>
-                    <div><div class="m-val gradient-text">100%</div><div class="m-lbl">On-device privacy</div></div>
-                    <div><div class="m-val gradient-text">iOS 16+</div><div class="m-lbl">Compatibility</div></div>
-                </div>
+                <h2>Find duplicate videos too</h2>
+                <p class="sub">One video saved twice can take more room than hundreds of photos. Play them, see what each group gives back, then delete the copy.</p>
             </div>
-            <div class="hero-visual">
-                <div class="device">
-                    <div class="device-screen">
-                        <div class="d-icon"><img src="/duplicate-photo-finder/Icon-DPF-New.png" alt="Duplicate Photo &amp; Video Finder app icon"></div>
-                        <div class="d-title">Duplicate Photo &amp; Video Finder</div>
-                        <div class="d-sub">Smart, fast, private cleanup</div>
-                    </div>
-                    <div class="device-float f1"><span class="dot">&#10024;</span> 248 duplicates found</div>
-                    <div class="device-float f2"><span class="dot">&#128190;</span> 1.2 GB freed</div>
-                </div>
-            </div>
+            <div class="tiles"><img src="/duplicate-photo-finder/screens/videos.webp" width="1134" height="470" loading="lazy" alt="Three duplicate videos with the space each group takes: 1.15 GB, 890.73 MB and 822.07 MB"></div>
         </div>
     </section>
 
-    <!-- Screenshots -->
-    <section class="section-sm">
+    <!-- Library Watch -->
+    <section class="band night watch" id="library-watch">
+        <div class="container split">
+            <div class="text">
+                <h2>Scan once. <span style="display:block">It watches for new copies</span></h2>
+                <p class="sub">Library Watch is new in 14.0. After your first scan, the app checks only what you added since, and shows the copies that came with it.</p>
+                <ul class="facts"><li>Checks when you open the app</li><li>Also checks while your iPhone charges <span class="pro">PRO</span></li><li>Sends a monthly report, only when there is something to clean <span class="pro">PRO</span></li></ul>
+            </div>
+            <div class="crop"><div class="ph"><img src="/duplicate-photo-finder/screens/library-watch.webp" width="720" height="1565" loading="lazy" alt="Library Watch: 1.7 GB new since the last scan, in 6 new duplicates and 2 new large videos"></div></div>
+        </div>
+    </section>
+
+    <!-- Cleanup tools -->
+    <section class="band" id="tools">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">App screenshots</span>
-                <h2>See it in action</h2>
+            <h2>Then clear the rest of the clutter</h2>
+            <p class="sub">Everyone can open these tools and see what takes up space. Deleting, converting and compressing in them needs Pro.</p>
+            <div class="tools">
+                <div class="tool"><h3>Shrink your large videos</h3><p>Biggest first. Delete them, or make a smaller copy in 1080p. If the copy would not save at least 20%, your video stays as it is.</p><div class="crop"><div class="ph"><img src="/duplicate-photo-finder/screens/large-videos.webp" width="720" height="1565" loading="lazy" alt="Large Videos with three videos selected and buttons to compress or delete them"></div></div></div>
+                <div class="tool"><h3>Swipe through a whole month</h3><p>Go through your camera roll one month at a time. Swipe left to delete, right to keep, and check the list before anything goes.</p><div class="crop"><div class="ph"><img src="/duplicate-photo-finder/screens/swipe.webp" width="720" height="1565" loading="lazy" alt="Swipe to Clean on December 2026, with a photo of a cat being swiped to delete"></div></div></div>
             </div>
-            <div class="screenshots-row reveal">
-                <img src="/duplicate-photo-finder/01.png" alt="Duplicate Photo Finder home screen">
-                <img src="/duplicate-photo-finder/02.png" alt="Scanning for duplicates">
-                <img src="/duplicate-photo-finder/03.png" alt="Duplicate groups results">
-                <img src="/duplicate-photo-finder/04.png" alt="Group detail and comparison">
-                <img src="/duplicate-photo-finder/05.png" alt="Analytics and stats">
-                <img src="/duplicate-photo-finder/06.png" alt="Settings and scan options">
+            <div class="small">
+                <div><h3>Screenshots</h3><p>Old tickets, recipes and chats, gathered in one place.</p></div>
+                <div><h3>Blurry photos</h3><p>Shots that are out of focus or shaky, ready to look through.</p></div>
+                <div><h3>Live Photos</h3><p>Keep the picture and drop the video part.</p></div>
             </div>
         </div>
     </section>
 
-    <!-- Features -->
-    <section class="section" id="features">
+    <!-- Trust -->
+    <section class="band pale">
+        <div class="container calm">
+            <div><h2>30 days to change your mind</h2><p class="sub">Deleted items go to Recently Deleted in the Photos app. You can restore them there for up to 30 days. To get the space back sooner, empty that album yourself.</p></div>
+            <div><h2>Every scan stays on your iPhone</h2><p class="sub">Your photos and videos are compared on your device and never uploaded to us. The free version shows ads, and our <a href="/duplicate-photo-finder/privacy/">privacy policy</a> says what those services collect.</p></div>
+        </div>
+    </section>
+
+    <!-- Plans -->
+    <section class="band night" id="pricing">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Features</span>
-                <h2>Powerful detection, total control</h2>
-                <p>Advanced on-device intelligence finds what you can't, while you stay in charge of every decision.</p>
-            </div>
-            <div class="grid grid-3">
-                <div class="feature reveal"><div class="f-icon">&#9889;</div><h3>Lightning fast</h3><p>Scan 1,000+ photos in under 30 seconds with efficient on-device processing and background scan support.</p></div>
-                <div class="feature reveal"><div class="f-icon">&#129302;</div><h3>Exact &amp; similar matches</h3><p>Finds Exact Duplicates and Similar Photos on your device, grouping shots taken at the same moment or of the same scene.</p></div>
-                <div class="feature reveal"><div class="f-icon">&#128274;</div><h3>100% private</h3><p>Everything happens on your device. Your photos and videos never leave your iPhone or iPad.</p></div>
-                <div class="feature reveal"><div class="f-icon">&#10024;</div><h3>AI-powered ranking</h3><p>Automatically selects the best photo per group by resolution, sharpness, file format, and face detection.</p></div>
-                <div class="feature reveal"><div class="f-icon">&#127916;</div><h3>Video support</h3><p>Detect and remove duplicate videos alongside photos. Videos reclaim gigabytes at a time.</p></div>
-                <div class="feature reveal"><div class="f-icon">&#8617;&#65039;</div><h3>Safe deletion</h3><p>One-tap undo and deleted items go to Photos Trash -- recoverable for 30 days.</p></div>
-                <div class="feature reveal"><div class="f-icon">&#128247;</div><h3>Live Activity</h3><p>Track scan progress on your Lock Screen and Dynamic Island while the app runs in the background.</p></div>
-                <div class="feature reveal"><div class="f-icon">&#127760;</div><h3>5 languages</h3><p>Full UI localization in English, Spanish, Chinese (Simplified), Japanese, and Portuguese.</p></div>
-                <div class="feature reveal"><div class="f-icon">&#128200;</div><h3>Analytics screen</h3><p>Hero metrics dashboard showing storage freed, duplicates found, deletion history, and scan statistics.</p></div>
+            <h2>Free to scan. Pro to clear it all</h2>
+            <p class="sub" style="color:#dbe3fb">Choose weekly, monthly or yearly, or pay once for lifetime. The app shows the price in your currency before you buy.</p>
+            <div class="plans" style="color:var(--ink)">
+                <div class="plan">
+                    <h3>Free</h3><p>See every duplicate in your library.</p>
+                    <ul class="facts"><li>Unlimited scans</li><li>Delete up to 50 photo groups, one group at a time</li><li>Delete up to 10 video groups, with an ad before each</li><li>See what Library Watch finds when you open the app</li><li>Browse every cleanup tool</li><li>Shows ads</li></ul>
+                    <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn solid">Download free</a>
+                </div>
+                <div class="plan">
+                    <h3>Pro <span class="pro" style="font-size:16px">NO ADS</span></h3><p>Everything in Free, without the limits.</p>
+                    <ul class="facts"><li>Delete all duplicates at once</li><li>Unlimited deletes</li><li>Use every cleanup tool, and compress videos</li><li>Library Watch while you charge, with a monthly report</li><li>Extra matching by color, scene, time and place</li><li>No ads</li></ul>
+                    <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn amber">Get Photo Cleaner</a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section" id="how">
+    <!-- Questions -->
+    <section class="band">
+        <div class="container ask">
+            <div><h2>Questions</h2><p class="sub"><a href="/duplicate-photo-finder/support/">More answers in Support</a></p></div>
+            <div class="qa">
+                <details><summary>Is this the app that was called Duplicate Photo &amp; Video Finder?</summary><p>Yes. From version 14.0 it is called Duplicate Video Photo Cleaner on the App Store, and Photo Cleaner on your Home Screen. It is the same app. Your last scan, settings and purchases stay as they are.</p></details>
+                <details><summary>Will it delete anything by itself?</summary><p>No. The app suggests which photo to keep, and you confirm every delete. Library Watch only looks, too.</p></details>
+                <details><summary>Can I get a deleted photo back?</summary><p>Yes, for up to 30 days. Open the Photos app, go to Recently Deleted, select the photo and tap Recover.</p></details>
+                <details><summary>Why is my storage still full after deleting?</summary><p>Photos keeps deleted items for 30 days, and they still take up space until then. Empty Recently Deleted in the Photos app to get the space back now.</p></details>
+                <details><summary>Which languages does it speak?</summary><p>English, Spanish, French, German, Italian, Portuguese (Brazil), Russian, Turkish, Arabic, Japanese, Korean, Simplified Chinese, Traditional Chinese, Indonesian and Vietnamese.</p></details>
+            </div>
+        </div>
+    </section>
+
+    <!-- End -->
+    <section class="band night end" id="download">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">How it works</span>
-                <h2>Three taps to a cleaner library</h2>
+            <div>
+                <h2>Find out how much your copies take</h2>
+                <p class="sub">The first scan is free, and it shows you every group it finds.</p>
+                <div class="go"><a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn amber">Download on the App Store</a></div>
+                <div class="scan"><img src="/duplicate-photo-finder/appstore-qr.svg" width="112" height="112" loading="lazy" alt="QR code for Photo Cleaner on the App Store">Or scan with your iPhone camera</div>
             </div>
-            <div class="steps">
-                <div class="step reveal"><h3>Scan</h3><p>Grant photo access and let the AI sweep your entire library in seconds -- even from the background with Live Activity.</p></div>
-                <div class="step reveal"><h3>Review</h3><p>Browse duplicate groups in a 3-column grid with the best shot pre-selected. Compare side-by-side in full screen.</p></div>
-                <div class="step reveal"><h3>Clean up</h3><p>Delete one group at a time for free, or bulk delete everything at once with Pro -- and recover anytime within 30 days.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Specs -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="stats reveal">
-                <div class="stat"><div class="s-val gradient-text">&lt;30s</div><div class="s-lbl">Scan time</div></div>
-                <div class="stat"><div class="s-val gradient-text">iOS 16+</div><div class="s-lbl">Compatibility</div></div>
-                <div class="stat"><div class="s-val gradient-text">2</div><div class="s-lbl">Match types</div></div>
-                <div class="stat"><div class="s-val gradient-text">5</div><div class="s-lbl">Languages</div></div>
+            <div class="stack" aria-hidden="true">
+                <img class="copy c3" src="/duplicate-photo-finder/prints/palm.webp" width="600" height="450" loading="lazy" alt=""><img class="copy c2" src="/duplicate-photo-finder/prints/palm.webp" width="600" height="450" loading="lazy" alt=""><img class="copy c1" src="/duplicate-photo-finder/prints/palm.webp" width="600" height="450" loading="lazy" alt="">
+                <img class="keep" src="/duplicate-photo-finder/prints/palm.webp" width="600" height="450" loading="lazy" alt="">
+                <span class="tick"><svg viewBox="0 0 24 24"><path d="M4 13l5.5 5.5L20 7"/></svg></span>
             </div>
         </div>
     </section>
-
-    <!-- Pricing -->
-    <section class="section" id="pricing">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Pricing</span>
-                <h2>Free to start. Pro to go unlimited.</h2>
-                <p>Start free with up to 100 photo groups and 10 video groups, then upgrade to remove ads, unlock bulk delete, and get unlimited deletions.</p>
-            </div>
-            <div class="pricing">
-                <div class="pricing-card reveal">
-                    <h3>Free</h3>
-                    <div class="price">$0</div>
-                    <p class="price-desc">Forever</p>
-                    <ul class="feat">
-                        <li>Exact &amp; similar matching</li>
-                        <li>Up to 100 photo groups</li>
-                        <li>Up to 10 video groups</li>
-                        <li>One-by-one deletion</li>
-                        <li>Ad-supported</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn btn-soft">Download free</a>
-                </div>
-
-                <div class="pricing-card featured reveal">
-                    <span class="tag-pop">Popular</span>
-                    <h3>Pro Monthly</h3>
-                    <div class="price">$0.99</div>
-                    <p class="price-desc">/month, auto-renews</p>
-                    <ul class="feat">
-                        <li>Unlimited deletions</li>
-                        <li>Bulk delete all at once</li>
-                        <li>No ads</li>
-                        <li>Photos &amp; videos</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn btn-primary">Get Pro</a>
-                </div>
-
-                <div class="pricing-card reveal">
-                    <h3>Pro Yearly</h3>
-                    <div class="price">$9.99</div>
-                    <p class="price-desc">/year, auto-renews</p>
-                    <ul class="feat">
-                        <li>All Pro features</li>
-                        <li>~$0.83/month</li>
-                        <li>Save 30%</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn btn-soft">Get Pro</a>
-                </div>
-
-                <div class="pricing-card reveal">
-                    <h3>Pro Lifetime</h3>
-                    <div class="price">$14.99</div>
-                    <p class="price-desc">One-time purchase</p>
-                    <ul class="feat">
-                        <li>All Pro features forever</li>
-                        <li>No subscription</li>
-                        <li>Permanent access</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn btn-soft">Get Lifetime</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Download CTA -->
-    <section class="cta" id="download">
-        <div class="container">
-            <div class="cta-content reveal">
-                <h2>Reclaim your storage today</h2>
-                <p>Download Duplicate Photo &amp; Video Finder free and start clearing duplicates in seconds.</p>
-                <div style="display:flex;justify-content:center;margin:8px 0 28px;">
-                    <div class="qr">
-                        <img src="/duplicate-photo-finder/appstore-qr.svg" alt="Scan to download Duplicate Photo &amp; Video Finder on the App Store">
-                        <span>Scan with your iPhone camera</span>
-                    </div>
-                </div>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761" class="btn btn-white">Download on App Store</a>
-                    <a href="/duplicate-photo-finder/support/" class="btn btn-on-dark">Visit support</a>
-                </div>
-                <div style="margin-top:28px;"><span class="review-note">&#10003; Status: Live on the App Store</span></div>
-            </div>
-        </div>
-    </section>
+    </main>
 
     <!-- Footer -->
     <footer class="site-footer">
@@ -236,8 +288,8 @@
                     <p>Thoughtfully crafted, privacy-first iOS apps. Made with care for the everyday.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Photo &amp; Video Finder</h4>
-                    <a href="/duplicate-photo-finder/">App</a>
+                    <h4>Photo Cleaner</h4>
+                    <a href="/duplicate-photo-finder/">Overview</a>
                     <a href="/duplicate-photo-finder/guides/delete-duplicate-photos-iphone/">How to delete duplicates</a>
                     <a href="/duplicate-photo-finder/support/">Support</a>
                     <a href="/duplicate-photo-finder/privacy/">Privacy</a>
@@ -246,9 +298,9 @@
                 <div class="footer-col">
                     <h4>Apps</h4>
                     <a href="/">All apps</a>
-                    <a href="/reefdose/">ReefDose</a>
                     <a href="/receipt-digitizer/">Receipt Digitizer</a>
-                    <a href="/inspectkit/">InspectKit</a>
+                    <a href="/uprep/">UpRep</a>
+                    <a href="/chattale/">ChatTale</a>
                 </div>
                 <div class="footer-col">
                     <h4>Company</h4>
@@ -258,11 +310,7 @@
             </div>
             <div class="footer-bottom">
                 <span>&copy; 2026 LynxApps. All rights reserved.</span>
-                <span>
-                    <a href="/duplicate-photo-finder/">Photo Finder</a> &nbsp;&middot;&nbsp;
-                    <a href="/duplicate-photo-finder/privacy/">Privacy</a> &nbsp;&middot;&nbsp;
-                    <a href="/duplicate-photo-finder/support/">Support</a>
-                </span>
+                <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a>
             </div>
         </div>
     </footer>

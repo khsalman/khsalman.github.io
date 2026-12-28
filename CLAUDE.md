@@ -28,7 +28,7 @@ The skip link targets `#main`: use `<main id="main">` when the page has one. Lan
 
 | Slug | Name | Status | App Store URL |
 |---|---|---|---|
-| `duplicate-photo-finder` | Duplicate Photo &amp; Video Finder | ✅ Live | https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761 |
+| `duplicate-photo-finder` | Duplicate Video Photo Cleaner (Photo Cleaner on the Home Screen; Duplicate Photo &amp; Video Finder up to 13.0) | ✅ Live | https://apps.apple.com/us/app/duplicate-photo-finder/id6774906761 |
 | `receipt-digitizer` | Receipt Digitizer | ✅ Live | https://apps.apple.com/us/app/receipt-digitizer/id6771928139 |
 | `vow` | Vow | ✅ Live | https://apps.apple.com/us/app/vow-commitment-tracker/id6777075479 |
 | `inspectkit` | InspectKit: Inspection Reports | ✅ Live | https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914 |
@@ -68,7 +68,7 @@ The skip link targets `#main`: use `<main id="main">` when the page has one. Lan
 Each app gets a `data-theme="<key>"` attribute on `<html>`, which maps to CSS vars in `lynx.css`:
 
 ```css
-[data-theme="photo"]       { --g1:#6366f1; --g2:#8b5cf6; --accent:#6d5dfb; --accent-soft:#eef0ff; --accent-border:#e0e3ff; }
+[data-theme="photo"]       { --g1:#16338f; --g2:#2f6bff; --accent:#1f55e0; --accent-soft:#edf1fb; --accent-border:#c5d3f8; }
 [data-theme="pill"]        { --g1:#0ea5e9; --g2:#14b8a6; --accent:#0d9488; --accent-soft:#ecfeff; --accent-border:#cffafe; }
 [data-theme="receipt"]     { --g1:#1B36B4; --g2:#0A66F0; --accent:#2447D9; --accent-soft:#EEF2FF; --accent-border:#C9D4FF; }
 [data-theme="vow"]         { --g1:#7c3aed; --g2:#db2777; --accent:#7c3aed; --accent-soft:#faf5ff; --accent-border:#e9d5ff; }
@@ -105,6 +105,10 @@ Homepage privacy copy must match the apps' privacy pages: some apps sync to iClo
 ## PropertyNest landing page
 
 `propertynest/index.html` uses the look of the app's App Store screenshots: tracing-paper yellow, navy ink drawings (inline SVG) and Besley headlines, self-hosted in `propertynest/fonts/`. The screens in `propertynest/screens/` are cut from `AppStoreScreenshots/raw/` in the PropertyNest repo, so replace them from there when the app changes. `propertynest/icon.webp` is the current iOS icon. `PN-NewIcon.png` and `screenshot/` are the older artwork that the Android page still uses: do not delete them.
+
+## Photo Cleaner (`duplicate-photo-finder/`)
+
+The slug stays `duplicate-photo-finder`: the app and its App Store listing link to it. The landing page uses the look of the App Store screenshots: night blue, amber, Gabarito headlines (self-hosted in `fonts/`) and a kept print with its copies stacked behind. `screens/` and `prints/` are cut from `AppStoreScreenshots/raw/` and `AppStoreScreenshots/source/prints/` in the MediaDuplicate repo. Never write a price for this app: they are set in the App Store. The free limits (50 photo groups, 10 video groups) and the Pro-only cleanup tools come from Remote Config, so update the pages if those values change.
 
 ## Adding a new app
 

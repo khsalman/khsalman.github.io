@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Duplicate Photo &amp; Video Finder</title>
-    <meta name="description" content="Privacy Policy for Duplicate Photo &amp; Video Finder by LynxApps. Your photos stay on your device.">
+    <title>Privacy Policy - Duplicate Video Photo Cleaner</title>
+    <meta name="description" content="Privacy Policy for Duplicate Video Photo Cleaner (Photo Cleaner) by LynxApps. Your photos and videos are analyzed on your device.">
     <link rel="canonical" href="https://khsalman.github.io/duplicate-photo-finder/privacy/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
     <link rel="stylesheet" href="/assets/css/lynx.css">
@@ -17,7 +17,7 @@
             <a href="/" class="brand"><img src="/svg/lynxapp-logo.png" alt="LynxApps"></a>
             <button class="nav-toggle" aria-label="Menu">&#9776;</button>
             <nav class="nav">
-                <a href="/duplicate-photo-finder/" class="muted">&#8592; Photo &amp; Video Finder</a>
+                <a href="/duplicate-photo-finder/" class="muted">&#8592; Photo Cleaner</a>
                 <a href="/duplicate-photo-finder/terms/">Terms</a>
                 <a href="/duplicate-photo-finder/support/">Support</a>
                 <a href="mailto:lynxapps.contact@gmail.com" class="nav-cta">Contact</a>
@@ -28,71 +28,77 @@
     <section class="doc-hero">
         <div class="container-doc">
             <div class="breadcrumb">
-                <a href="/">LynxApps</a><span>/</span><a href="/duplicate-photo-finder/">Duplicate Photo &amp; Video Finder</a><span>/</span><span>Privacy Policy</span>
+                <a href="/">LynxApps</a><span>/</span><a href="/duplicate-photo-finder/">Photo Cleaner</a><span>/</span><span>Privacy Policy</span>
             </div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Last updated: October 2026</p>
+            <p class="updated">Last updated: December 2026</p>
         </div>
     </section>
 
     <main id="main" class="doc-body">
         <div class="container-doc">
             <div class="callout">
-                <p><strong>Your photos never leave your device.</strong> All scanning, comparison, and duplicate detection happens entirely on your device using on-device AI. We do not collect, upload, transmit, or sell your photos or videos. We use Firebase Analytics for anonymous usage data and Google AdMob (with Unity Ads mediation) to deliver ads to free users.</p>
+                <p><strong>Your photos and videos are analyzed on your device.</strong> We never upload, receive or sell them. The App uses Google Firebase for usage statistics and crash reports. The free version shows ads from ad networks, mainly Unity Ads. Pro shows no ads.</p>
             </div>
 
             <h2>1. Who We Are</h2>
-            <p>LynxApps ("we," "us," "our") develops the Duplicate Photo &amp; Video Finder application ("App") for iPhone, iPad, and Mac. This Privacy Policy explains how we handle your information when you use the App.</p>
+            <p>LynxApps ("we," "us," "our") develops Duplicate Video Photo Cleaner, shown as Photo Cleaner on your Home Screen ("App"). Up to version 13.0 the App was called Duplicate Photo &amp; Video Finder. This Privacy Policy explains how we handle your information when you use the App.</p>
 
             <h2>2. Photo &amp; Video Data</h2>
-            <p>The App accesses your photo library solely to detect duplicate and similar photos and videos on your device. All detection and analysis -- including Exact Duplicate and Similar Photo detection -- happens locally on your device. Your photos and videos are <strong>never uploaded, transmitted, or stored on our servers</strong>.</p>
-
-            <h2>3. Analytics and Crash Reporting</h2>
-            <p>ReefDose uses Firebase (by Google) for two purposes in release builds:</p>
+            <p>The App reads your photo library to find duplicate and similar photos and videos, blurry photos, screenshots, Live Photos and large videos. It looks at the pictures themselves and at details stored with them, such as size, date and, if you turn on matching by time and place, location. All of this happens on your device. Your photos and videos, and what the App finds in them, are <strong>never sent to us or to anyone else by the App</strong>.</p>
             <ul>
-                <li><strong>Firebase Analytics:</strong> Anonymous, aggregated event data such as "scan started", "scan completed", "deletion performed", and "paywall displayed". No photo content, video content, or file names are ever included in analytics events. Analytics events fire only in release (App Store / TestFlight) builds, not in debug or simulator builds.</li>
-                <li><strong>Firebase Crashlytics:</strong> If the App crashes, a report containing device model, iOS version, app version, and a stack trace is sent. No personal data or photo content is included in crash reports.</li>
+                <li><strong>Kept on your device:</strong> results of the last scan, fingerprints of your photos and videos that make the next scan faster, blur scores, Library Watch results, counts of what you deleted, your purchase status and your settings.</li>
+                <li><strong>Library Watch:</strong> compares items added since your last scan with the ones already scanned. It runs when you open the App and, with Pro, also in the background while your device charges.</li>
+                <li><strong>iCloud Photos:</strong> if an original is stored only in iCloud, Apple's Photos service may download it to your device, for example when you compress a video or turn on "Download Originals". This is between your device and your own iCloud account.</li>
+                <li><strong>Changes to your library:</strong> the App deletes, converts or compresses items only after you confirm. Removed originals go to Recently Deleted in the Photos app.</li>
             </ul>
-            <p>Firebase data is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+
+            <h2>3. Analytics, Crash Reports and App Settings</h2>
+            <p>The App uses Firebase, a Google service, for three things:</p>
+            <ul>
+                <li><strong>Firebase Analytics:</strong> how the App is used, such as "scan started", "scan completed" with the number of groups and the space they take, "deletion performed" with the number of items, screens and offers viewed, ads shown, and purchases with the plan and price. Firebase also records an app instance identifier, device model, system version, language and approximate region.</li>
+                <li><strong>Firebase Crashlytics:</strong> if the App crashes or meets a technical error, a report with the device model, system version, app version and technical details of the error.</li>
+                <li><strong>Firebase Remote Config:</strong> downloads settings for the App, such as the free limits and which of our own apps to show in a banner.</li>
+            </ul>
+            <p>We never add photo or video content, file names or locations of photos to these events. There are no accounts in the App, so we do not know your name or email address. Firebase data is handled under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
 
             <h2>4. Advertising</h2>
-            <p>Free users see banner and interstitial ads served by Google AdMob with Unity Ads mediation. Pro subscribers see no ads.</p>
+            <p>The free version shows full-screen ads, including rewarded ads. Pro shows no ads.</p>
             <ul>
-                <li><strong>Google AdMob:</strong> Delivers ads using advertising identifiers (IDFA/GAID) and device information. Governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
-                <li><strong>Unity Ads (mediation):</strong> An ad mediation network that may serve ads to free users. Governed by <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">Unity's Privacy Policy</a>.</li>
+                <li><strong>Unity Ads:</strong> delivers the full-screen ads. It may use device information, your IP address, how you interact with ads and, if you allow tracking, your device's advertising identifier. See <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">Unity's Privacy Policy</a>.</li>
+                <li><strong>Google AdMob:</strong> is included in the App as a second provider that we can switch to. When it is used, it handles the same kinds of data under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
+                <li><strong>Banners for our own apps:</strong> small banners in the free version show other LynxApps apps. They do not come from an ad network. We count views and taps with Firebase Analytics.</li>
             </ul>
-            <p>You can limit ad tracking in iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking.</p>
+            <p>The App asks for your permission before your advertising identifier can be used for tracking. You can change your answer in iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking.</p>
 
             <h2>5. In-App Purchases</h2>
-            <p>All subscriptions and the Lifetime purchase are processed entirely by Apple via StoreKit 2. LynxApps never sees or stores your payment details. Purchase receipt validation happens on-device.</p>
+            <p>Apple processes all subscriptions and the lifetime purchase. We never see your payment details. The App checks your purchase status with Apple on your device, and records the plan and price in Firebase Analytics as described above.</p>
 
             <h2>6. App Permissions</h2>
             <ul>
-                <li><strong>Photo Library:</strong> Required to scan your library for duplicates. You can grant Full Access or Limited Access. The App cannot detect duplicates in photos you exclude.</li>
-                <li><strong>Notifications:</strong> Optional, used to notify you when a background scan completes. You control this in iOS Settings.</li>
-                <li><strong>App Tracking Transparency (ATT):</strong> Required on iOS 14.5+ for personalized ads. If you decline, ads are served without personalization.</li>
+                <li><strong>Photos:</strong> needed to scan your library. You can give access to all photos or only to those you select. The App cannot find duplicates in items it has no access to.</li>
+                <li><strong>Notifications:</strong> optional. Used to tell you that a scan finished or stopped, for an occasional reminder, and for the monthly Library Watch report. They are created on your device.</li>
+                <li><strong>Tracking:</strong> optional. If you decline, you still see ads in the free version, but your advertising identifier is not shared.</li>
             </ul>
 
             <h2>7. Data Retention and Deletion</h2>
-            <p>Your photo and video data is never stored on our servers. To remove locally cached data (scan results, settings):</p>
+            <p>We have no server that stores your photo or video data. To remove what the App keeps on your device:</p>
             <ul>
-                <li>Use the "Clear Cache" option in Settings within the App.</li>
-                <li>Delete the App from your device to permanently remove all local App data.</li>
+                <li>Open Settings in the App and tap "Clear" next to Cache. This removes the saved fingerprints and temporary files.</li>
+                <li>Delete the App to remove all of its data from your device. Your photo library is not affected.</li>
             </ul>
+            <p>Google and Unity keep the data described in sections 3 and 4 for the periods set in their own policies.</p>
 
             <h2>8. Security</h2>
-            <p>The App relies on iOS's built-in security model. App data is stored in the app sandbox, encrypted at rest by iOS data protection. No photo or video content is transmitted over the network.</p>
+            <p>The App relies on the security built into iOS. Its data is kept in the App's own private storage on your device and protected by iOS data protection.</p>
 
             <h2>9. Children's Privacy</h2>
-            <p>The App is rated 4+ and is appropriate for all ages. We do not knowingly collect personal information from children under 13.</p>
+            <p>The App is rated 4+, but it is not directed at children. We do not knowingly collect personal information from children under 13.</p>
 
             <h2>10. Your Rights (GDPR / CCPA / LGPD)</h2>
             <ul>
-                <li><strong>Access:</strong> All your data is on your device and visible within the App at any time.</li>
-                <li><strong>Deletion:</strong> Delete app data via Settings &rarr; Clear Cache, or delete the App entirely.</li>
-                <li><strong>No data sale:</strong> We do not sell personal data.</li>
-                <li><strong>Ad opt-out:</strong> Limit ad tracking in iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking.</li>
-                <li><strong>Analytics opt-out:</strong> Anonymous analytics are governed by Firebase; refer to Google's privacy controls.</li>
+                <li><strong>Access and deletion:</strong> your scan results are on your device, where you can see them in the App and delete them as described in section 7. For data held by the services above, email us and we will help with your request.</li>
+                <li><strong>Selling data:</strong> we do not sell your data for money. If you allow tracking, ad networks may use your advertising identifier for personalized ads, which some laws call "sharing". You can stop this in iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking.</li>
             </ul>
 
             <h2>11. Changes to This Policy</h2>
@@ -104,10 +110,6 @@
                 <li><strong>Email:</strong> <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a></li>
                 <li><strong>Response time:</strong> within 2-3 business days</li>
             </ul>
-
-            <div class="callout callout-warn">
-                <p><strong>Privacy by design.</strong> Your photos and videos are yours. Duplicate Photo &amp; Video Finder processes everything on your device -- what you scan is your business, not ours.</p>
-            </div>
 
             <div class="doc-contact">
                 <h2>Questions about your privacy?</h2>
@@ -122,7 +124,7 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 LynxApps. All rights reserved.</span>
                 <span>
-                    <a href="/duplicate-photo-finder/">Photo Finder</a> &nbsp;&middot;&nbsp;
+                    <a href="/duplicate-photo-finder/">Photo Cleaner</a> &nbsp;&middot;&nbsp;
                     <a href="/duplicate-photo-finder/terms/">Terms</a> &nbsp;&middot;&nbsp;
                     <a href="/duplicate-photo-finder/support/">Support</a>
                 </span>
