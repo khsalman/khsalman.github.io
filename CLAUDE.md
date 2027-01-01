@@ -126,7 +126,7 @@ Prices appear only in the landing page's `#pricing` section. They are the live U
 
 ## UpRep (`uprep/`)
 
-All UpRep pages load `uprep/up.css` after `lynx.css` (`<body class="up">`). The look follows the 4.0 App Store screenshots: teal morning sky, night hills, orange for the alarm. `art/` holds the 3D characters and clock, and `screens/` holds captures, both from `docs/app-store-screenshots/` in the UpRep repo. `icon.webp` is the 4.0 icon. `Icon.png`, `01.png`-`07.png` and `screenshots/` are the 3.0 artwork and are no longer used by any page.
+All UpRep pages load `uprep/up.css` after `lynx.css` (`<body class="up">`). The look follows the 4.0 App Store screenshots: teal morning sky, night hills, orange for the alarm. `art/` holds the 3D characters and clock, and `screens/` holds captures, both from `docs/app-store-screenshots/` in the UpRep repo. `icon.webp` is the 4.0 icon.
 
 Use the region-free App Store link (`apps.apple.com/app/id6812702313`), which opens each visitor's own store. Don't write prices. The pages describe 4.0: 3 free completed wake-ups for new users, push-ups and squats still free for people who used an earlier version, no ads. The privacy policy and terms keep a note about ads in 3.0 and earlier: leave it while people may still use that version. The app sends Firebase Analytics events and crash reports, so never claim "no data collection".
 
