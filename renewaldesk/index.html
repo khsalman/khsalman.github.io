@@ -3,14 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Insurance Agent App and Policy Renewal Tracker | RenewalDesk</title>
-    <meta name="description" content="Insurance agent app and policy tracker for iPhone. Track policy renewals, manage your book of business, forecast commissions and never miss an expiration date. Private on your device. Free to start.">
+    <title>Insurance Agent App: Policy Renewals and Commissions | RenewalDesk</title>
+    <meta name="description" content="RenewalDesk shows insurance agents which client to call today, tracks every policy renewal, lead and quote, and checks carrier statements for unpaid commission. Free to start.">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://khsalman.github.io/renewaldesk/">
+    <meta property="og:title" content="RenewalDesk: Know who to call today">
+    <meta property="og:description" content="RenewalDesk shows insurance agents which client to call today, tracks every policy renewal, lead and quote, and checks carrier statements for unpaid commission. Free to start.">
+    <meta property="og:image" content="https://khsalman.github.io/renewaldesk/og.jpg?v=7">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RenewalDesk: Know who to call today">
+    <meta name="twitter:description" content="RenewalDesk shows insurance agents which client to call today, tracks every policy renewal, lead and quote, and checks carrier statements for unpaid commission. Free to start.">
+    <meta name="twitter:image" content="https://khsalman.github.io/renewaldesk/og.jpg?v=7">
     <link rel="canonical" href="https://khsalman.github.io/renewaldesk/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "RenewalDesk",
+      "operatingSystem": "iOS 18.0 or later",
+      "applicationCategory": "BusinessApplication",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262",
+      "description": "Policy renewal tracker and simple CRM for independent insurance agents on iPhone and iPad. Renewals, leads, quotes, follow-ups and commission checks, with no account."
+    }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/renewaldesk/rd.css?v=1">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="rd">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
@@ -18,177 +44,237 @@
             <button class="nav-toggle" aria-label="Menu">☰</button>
             <nav class="nav">
                 <a href="/" class="muted">← All apps</a>
-                <a href="#features">Features</a>
+                <a href="#commissions">Commissions</a>
+                <a href="#renewals">Renewals</a>
                 <a href="#pricing">Pricing</a>
                 <a href="/renewaldesk/support/">Support</a>
-                <a href="/renewaldesk/support/" class="nav-cta">Support</a>
+                <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="nav-cta" target="_blank" rel="noopener">Download</a>
             </nav>
         </div>
     </header>
 
     <!-- Hero -->
-    <section id="main" class="hero">
-        <div class="container hero-grid">
+    <section id="main" class="rd-hero">
+        <div class="container">
+            <div class="rd-copy">
+                <div class="rd-app"><img src="/renewaldesk/icon.webp" width="60" height="60" alt=""><span>RenewalDesk for iPhone and iPad</span></div>
+                <h1>Know who to call today.</h1>
+                <p class="lead">RenewalDesk is for independent insurance agents. It puts your most urgent renewal first, tells you why, and has the text or email ready to send.</p>
+                <div class="rd-actions">
+                    <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="btn btn-gold btn-lg" target="_blank" rel="noopener">Download on the App Store</a>
+                    <a href="#commissions" class="btn btn-on-dark btn-lg">Find missing commission</a>
+                </div>
+                <p class="rd-facts">Free to start. No account. iOS 18 or later. Screens show sample data.</p>
+            </div>
+            <div class="rd-stage">
+                <div class="ph"><img src="/renewaldesk/screens/today.webp" width="660" height="1435" alt="The Today screen, with the most urgent renewal at the top, then follow-ups and the next clients to contact"></div>
+                <div class="rd-lift"><img src="/renewaldesk/screens/today-card.webp" width="1000" height="502" alt="Sarah Mitchell, home policy with Bluepeak, expires in 4 days. Not contacted yet. Buttons to message or call."></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commission check -->
+    <section class="rd-sec rd-gold" id="commissions">
+        <div class="container rd-owed">
             <div>
-                <span class="eyebrow">📋 Insurance policy tracker</span>
-                <h1>Never miss a renewal. <span class="gradient-text">Grow your book.</span></h1>
-                <p class="lead">RenewalDesk gives independent insurance agents a complete view of their book of business. Track policy expirations, forecast commissions, manage clients and carriers, and export branded reports - all private on your device.</p>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="btn btn-primary">Download on App Store</a>
-                    <a href="/renewaldesk/support/" class="btn btn-ghost">Support</a>
-                </div>
-                <div class="hero-meta">
-                    <div><div class="m-val gradient-text">30/60/90</div><div class="m-lbl">Day pipeline</div></div>
-                    <div><div class="m-val gradient-text">iCloud</div><div class="m-lbl">Optional sync</div></div>
-                    <div><div class="m-val gradient-text">Free</div><div class="m-lbl">to get started</div></div>
-                </div>
+                <h2>Were you paid for every policy?</h2>
+                <p class="rd-intro">Open a carrier statement as Excel, CSV, PDF or a photo. RenewalDesk compares it with your policies and lists what looks unpaid or short.</p>
+                <p class="rd-intro">Lines link on their own only when the policy number matches exactly. You confirm the rest. Then email the carrier from the app, with the details attached as a PDF.</p>
+                <p class="rd-intro"><strong>Your first statement is free.</strong></p>
             </div>
-            <div class="hero-visual">
-                <div class="device">
-                    <div class="device-screen">
-                        <div class="d-icon">📋</div>
-                        <div class="d-title">RenewalDesk</div>
-                        <div class="d-sub">Insurance agent policy tracker</div>
-                    </div>
-                    <div class="device-float f1"><span class="dot">🔔</span> 8 renewals this month</div>
-                    <div class="device-float f2"><span class="dot">💰</span> $14,200 forecast</div>
+            <div class="rd-ledger">
+                <div class="rd-total"><div><span>Still owed to you</span><b>$1,146.00</b></div><span>3 policies with 2 carriers</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th scope="col">Client</th><th scope="col">Expected</th><th scope="col">Received</th><th scope="col">Result</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Ruth Delgado<small>Home, Harborline</small></th><td>$486.00</td><td>None</td><td class="bad">Not paid</td></tr>
+                            <tr><th scope="row">Leo Marsh<small>Home, Harborline</small></th><td>$318.00</td><td>$198.00</td><td class="short">$120.00 short</td></tr>
+                            <tr><th scope="row">Megan Doyle<small>Commercial, Bluepeak</small></th><td>$540.00</td><td>None</td><td class="bad">Not paid</td></tr>
+                            <tr><th scope="row">Amara Cole<small>Home, Bluepeak</small></th><td>$405.00</td><td>$405.00</td><td class="ok">Paid</td></tr>
+                            <tr><th scope="row">Tara Quinn<small>Auto, Northlight</small></th><td>$174.00</td><td>$174.00</td><td class="ok">Paid</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Features -->
-    <section class="section" id="features">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Features</span>
-                <h2>Your entire book, always under control</h2>
-                <p>Built for independent agents who manage their own renewals - no spreadsheets, no missed expirations.</p>
+    <!-- Renewals -->
+    <section class="rd-sec rd-lilac" id="renewals">
+        <div class="container rd-split">
+            <div>
+                <h2>Five reminders before any policy expires</h2>
+                <p class="rd-intro">They arrive at 9 in the morning, this many days before the expiration date. Keep all five, or only the ones you want.</p>
+                <ul class="rd-scale" aria-label="Reminders arrive 90, 60, 30, 14 and 7 days before a policy expires">
+                <li style="--x:0.0%">90</li>
+                <li style="--x:33.3%">60</li>
+                <li style="--x:66.7%">30</li>
+                <li style="--x:84.4%">14</li>
+                <li style="--x:92.2%">7</li>
+                <li style="--x:100.0%">0</li>
+                </ul>
+                <dl class="rd-points">
+                    <div><dt>See where each renewal stands</dt><dd>Move policies through your pipeline, from not started to won, and filter by due date, type or status.</dd></div>
+                    <div><dt>Renew without retyping</dt><dd>Mark a policy renewed and the next term is added for you, with the same client, carrier and premium.</dd></div>
+                    <div><dt>Contact is logged as you go</dt><dd>Text, email or call from the app. Messages go out from your own number and address, and each one is added to the history.</dd></div>
+                </dl>
             </div>
-            <div class="grid grid-3">
-                <div class="feature reveal"><div class="f-icon">📅</div><h3>Renewal pipeline</h3><p>30, 60, and 90-day urgency dashboards surface the policies that need attention right now. Expired policies are flagged separately so nothing slips through.</p></div>
-                <div class="feature reveal"><div class="f-icon">💰</div><h3>Commission forecast</h3><p>12-month commission forecast charts built from your policy data. See projected income by carrier and month - free users get a 3-month view, Pro unlocks the full year.</p></div>
-                <div class="feature reveal"><div class="f-icon">👥</div><h3>Client management</h3><p>Full client profiles with linked policies, logged actions, and notes. Import directly from your iOS Contacts or add manually. Swipe to call or archive.</p></div>
-                <div class="feature reveal"><div class="f-icon">🔔</div><h3>Smart reminders</h3><p>Configurable renewal reminders at 90, 60, 30, 14, and 7 days before expiration, plus a morning digest. Never rely on memory again.</p></div>
-                <div class="feature reveal"><div class="f-icon">📄</div><h3>Reports &amp; export</h3><p>Renewal heat map calendar, carrier donut chart, and forecast bar chart. Pro exports branded PDF and CSV reports for your records or client meetings.</p></div>
-                <div class="feature reveal"><div class="f-icon">📱</div><h3>Widgets</h3><p>Home Screen widgets show renewals due this week and the 30-day pipeline. Lock Screen circular widget shows your 30-day count at a glance. Pro only.</p></div>
+            <div class="ph"><img src="/renewaldesk/screens/policies.webp" width="660" height="1435" alt="The Policies list, sorted by expiration, showing days left and the last contact for each client" loading="lazy"></div>
+        </div>
+    </section>
+
+    <!-- Leads -->
+    <section class="rd-sec rd-ink" id="leads">
+        <div class="container rd-split flip">
+            <div class="ph"><img src="/renewaldesk/screens/lead.webp" width="660" height="1435" alt="A lead named Daniel Reyes with three quotes compared by yearly price and savings" loading="lazy"></div>
+            <div>
+                <h2>Quotes side by side, over the same 12 months</h2>
+                <p class="rd-intro">Six-month and yearly quotes are hard to compare. RenewalDesk puts each one on a yearly price and shows the difference from what your client pays today.</p>
+                <dl class="rd-points">
+                    <div><dt>Win it in one step</dt><dd>Mark a lead won to create the client and the policy. Follow-ups and history move with them.</dd></div>
+                    <div><dt>Send a clean comparison <span class="rd-pro">Pro</span></dt><dd>A PDF written for your client, with your pick marked.</dd></div>
+                    <div><dt>Ask again at the right time</dt><dd>A lead you lost comes back before their next renewal. Cross-sell and win-back ideas come from your own book.</dd></div>
+                </dl>
             </div>
         </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section" id="how">
+    <!-- Promises -->
+    <section class="rd-sec">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">How it works</span>
-                <h2>Simple workflow, powerful results</h2>
-            </div>
-            <div class="steps">
-                <div class="step reveal"><h3>Add your clients &amp; policies</h3><p>Import clients from Contacts or add manually. Attach policies with premium, commission rate, carrier, and expiration date - RenewalDesk calculates expected commission automatically.</p></div>
-                <div class="step reveal"><h3>Work your pipeline</h3><p>Your dashboard surfaces the 30/60/90-day urgency buckets every morning. Log actions, schedule calls, and mark policies renewed - a fresh active policy rolls forward automatically.</p></div>
-                <div class="step reveal"><h3>Report &amp; grow</h3><p>Review your commission forecast, carrier mix, and renewal heat map. Export a branded PDF summary for your own records or to share with your agency.</p></div>
+            <h2>The small things that keep a client</h2>
+            <div class="rd-pair">
+                <div class="rd-tile"><h3>Follow up when you said you would</h3><p>Write down what you promised, for whom and by when. You get a reminder, and it stays on Today until it is done.</p><div class="ph"><img src="/renewaldesk/screens/followups.webp" width="660" height="1435" alt="Follow-ups grouped into today and upcoming" loading="lazy"></div></div>
+                <div class="rd-tile"><h3>Call before a missed payment cancels the policy</h3><p>Type in or scan the carrier's notice. It goes to the top of Today, with reminders before the cancellation date.</p><div class="ph"><img src="/renewaldesk/screens/missed.webp" width="660" height="1435" alt="Today screen with a missed payment at the top: Robert Alvarez, 5 days until the policy cancels" loading="lazy"></div></div>
             </div>
         </div>
     </section>
 
-    <!-- Specs -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="stats reveal">
-                <div class="stat"><div class="s-val gradient-text">iOS 26.5+</div><div class="s-lbl">Compatibility</div></div>
-                <div class="stat"><div class="s-val gradient-text">SwiftData</div><div class="s-lbl">Local storage</div></div>
-                <div class="stat"><div class="s-val gradient-text">CloudKit</div><div class="s-lbl">iCloud sync</div></div>
-                <div class="stat"><div class="s-val gradient-text">PDFKit</div><div class="s-lbl">Branded reports</div></div>
+    <!-- Setup -->
+    <section class="rd-sec rd-lilac" id="setup">
+        <div class="container rd-setup">
+            <div class="rd-scan">
+                <img class="page" src="/renewaldesk/screens/declarations.webp" width="800" height="1035" alt="A sample homeowners declarations page" loading="lazy">
+                <div class="ph"><img src="/renewaldesk/screens/scan.webp" width="660" height="1435" alt="A new policy form filled in from the scanned declarations page" loading="lazy"></div>
             </div>
+            <div>
+                <h2>Bring your book in, without the typing</h2>
+                <dl class="rd-points">
+                    <div><dt>Scan a declarations page</dt><dd>Use the camera, a photo or a PDF. The form fills in on your device, and nothing is saved until you check it.</dd></div>
+                    <div><dt>Import a spreadsheet</dt><dd>Bring clients and policies from Excel or CSV. Duplicates are skipped.</dd></div>
+                    <div><dt>Choose from Contacts</dt><dd>Pick a person and their details fill in. Apple's picker shares only who you choose.</dd></div>
+                    <div><dt>Keep the paperwork</dt><dd>Store scans, photos and PDFs up to 20 MB with the policy they belong to.</dd></div>
+                </dl>
+                <p class="rd-note" style="margin-top:28px">Auto, home, life, health and commercial are built in. Name your own types too, like Umbrella or Professional Liability.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports -->
+    <section class="rd-sec" id="reports">
+        <div class="container">
+            <h2>Reports you can hand over</h2>
+            <p class="rd-intro">See your renewal calendar, 12-month forecast and carrier mix in the app for free. Export them as PDF or CSV with Pro.</p>
+            <div class="rd-pages">
+                <figure><img src="/renewaldesk/screens/report-forecast.webp" width="900" height="1165" alt="Commission Forecast PDF with a 12-month chart and monthly amounts" loading="lazy"><figcaption><b>Commission forecast</b>What to expect, month by month.</figcaption></figure>
+                <figure><img src="/renewaldesk/screens/report-quotes.webp" width="900" height="1165" alt="Your Quotes PDF comparing three carriers for a client" loading="lazy"><figcaption><b>Quote comparison</b>Written for your client to read.</figcaption></figure>
+                <figure><img src="/renewaldesk/screens/report-commission-check.webp" width="900" height="1165" alt="Commission Check PDF listing expected and received commission by carrier" loading="lazy"><figcaption><b>Commission check</b>Expected and received, by carrier.</figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="rd-sec rd-ink" id="privacy">
+        <div class="container rd-split">
+            <div>
+                <h2>Your book belongs to you</h2>
+                <p class="rd-intro">There is no RenewalDesk account and no server of ours holding your clients. Records stay on your device, and in your own private iCloud when sync is on.</p>
+                <dl class="rd-points">
+                    <div><dt>Lock it</dt><dd>Open the app with Face ID, Touch ID or your passcode.</dd></div>
+                    <div><dt>Sync it, if you want</dt><dd>Keep the same book on iPhone and iPad for free. Turn sync off at any time.</dd></div>
+                    <div><dt>Back it up</dt><dd>Save your whole book to one file and restore it later. Restoring only adds what is missing.</dd></div>
+                    <div><dt>What we do collect</dt><dd>Anonymous usage counts, such as a policy being added. Never names, policy numbers or amounts. Read the <a href="/renewaldesk/privacy/" style="color:#fff">privacy policy</a>.</dd></div>
+                </dl>
+            </div>
+            <div class="ph"><img src="/renewaldesk/screens/lock.webp" width="660" height="1435" alt="RenewalDesk locked, with an Unlock button" loading="lazy"></div>
         </div>
     </section>
 
     <!-- Pricing -->
-    <section class="section" id="pricing">
+    <section class="rd-sec" id="pricing">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Pricing</span>
-                <h2>Start free. Go Pro when you're ready.</h2>
-                <p>Track up to 25 policies free. Upgrade Pro for unlimited policies, iCloud sync, full reports, and widgets.</p>
+            <h2>Start free. Go Pro for your whole book.</h2>
+            <div class="rd-plans">
+                <div class="rd-prices">
+                    <h3>RenewalDesk Pro</h3>
+                    <dl>
+                        <div><dt>Yearly<small>Saves 33% over monthly</small></dt><dd>$79.99</dd></div>
+                        <div><dt>Monthly<small>Cancel anytime</small></dt><dd>$9.99</dd></div>
+                        <div><dt>Lifetime<small>Pay once, no subscription</small></dt><dd>$149.99</dd></div>
+                    </dl>
+                    <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="btn btn-gold btn-lg" target="_blank" rel="noopener">Download free</a>
+                </div>
+                <div class="table-wrap">
+                    <table class="comp-table">
+                        <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Policies</th><td>Up to 3</td><td>Unlimited</td></tr>
+                            <tr><th scope="row">Commission statement checks</th><td>1 statement</td><td>Unlimited</td></tr>
+                            <tr><th scope="row">Today list and renewal reminders</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">Leads, quotes and follow-ups</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">Policy scan, file import and documents</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">12-month commission forecast</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">iCloud sync</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">Face ID lock, backup and restore</th><td class="yes">Included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">PDF and CSV export</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">Home Screen and Lock Screen widgets</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+                            <tr><th scope="row">Priority support</th><td class="no">Not included</td><td class="yes">Included</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
+            <p class="rd-small">Prices are in US dollars, and the App Store shows the price for your country. Yearly and monthly plans renew automatically unless you cancel at least 24 hours before the period ends.</p>
+            <p class="rd-small">These plans are for version 7.0 and later. In version 6.0 and earlier, the free plan holds 10 policies, and iCloud sync and the 12-month forecast need Pro. If you already have more than 3 policies when you update, you keep all of them and can still view, edit and renew them. The limit only applies to adding new ones.</p>
+        </div>
+    </section>
 
-            <div class="pricing">
-                <div class="pricing-card reveal">
-                    <h3>Free</h3>
-                    <div class="price">$0</div>
-                    <p class="price-desc">Forever</p>
-                    <ul class="feat">
-                        <li>Up to 25 policies</li>
-                        <li>30/60/90-day pipeline</li>
-                        <li>3-month forecast</li>
-                        <li>Renewal reminders</li>
-                        <li>No iCloud sync</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="btn btn-soft">Get on App Store</a>
-                </div>
-
-                <div class="pricing-card featured reveal">
-                    <span class="tag-pop">Best Value</span>
-                    <h3>Pro Yearly</h3>
-                    <div class="price">$79.99</div>
-                    <p class="price-desc">/year, auto-renews</p>
-                    <ul class="feat">
-                        <li>Unlimited policies</li>
-                        <li>12-month forecast</li>
-                        <li>iCloud sync</li>
-                        <li>PDF &amp; CSV export</li>
-                        <li>Home Screen widgets</li>
-                        <li>Priority support</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="btn btn-primary">Get on App Store</a>
-                </div>
-
-                <div class="pricing-card reveal">
-                    <h3>Pro Monthly</h3>
-                    <div class="price">$9.99</div>
-                    <p class="price-desc">/month, auto-renews</p>
-                    <ul class="feat">
-                        <li>Everything in Free</li>
-                        <li>Unlimited policies</li>
-                        <li>12-month forecast</li>
-                        <li>iCloud sync</li>
-                        <li>PDF &amp; CSV export</li>
-                        <li>Widgets</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="btn btn-soft">Get on App Store</a>
-                </div>
-
-                <div class="pricing-card reveal">
-                    <h3>Pro Lifetime</h3>
-                    <div class="price">$149.99</div>
-                    <p class="price-desc">One-time purchase</p>
-                    <ul class="feat">
-                        <li>All Pro features forever</li>
-                        <li>No subscription</li>
-                        <li>Permanent access</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="btn btn-soft">Get on App Store</a>
-                </div>
+    <!-- Questions -->
+    <section class="rd-sec rd-lilac" id="faq">
+        <div class="container rd-qa">
+            <div><h2>Questions</h2><p class="rd-intro">More answers on the <a href="/renewaldesk/support/">support page</a>.</p></div>
+            <div class="faq">
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Does it replace my agency management system?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>It is not meant to. RenewalDesk is for one agent keeping track of their own book. It does not connect to carriers or agency systems, and it has no shared team access.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Is a commission marked unpaid always owed to me?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Not always. It means your statements cover the time the payment was expected and it was not found. Check it with your carrier. Terms that fall in a gap between statements are not judged.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Does it work outside the United States?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Yes. Choose one currency for your whole book in Settings. Amounts are never converted.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Does it work without internet?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Yes. Your book is on your device. Sync and purchases need a connection.</p></div>
+                </details>
             </div>
         </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta">
+    <!-- Download -->
+    <section class="rd-get" id="download">
         <div class="container">
-            <div class="cta-content reveal">
-                <h2>Available now on the App Store</h2>
-                <p>Download RenewalDesk free and take control of your renewal pipeline today.</p>
-                <div style="display:flex;justify-content:center;margin:8px 0 28px;">
-                    <div class="qr">
-                        <img src="/renewaldesk/appstore-qr.svg" alt="Scan to download RenewalDesk on the App Store">
-                        <span>Scan with your iPhone camera</span>
-                    </div>
-                </div>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="btn btn-primary">Download on App Store</a>
-                    <a href="/renewaldesk/support/" class="btn btn-ghost">Visit support</a>
-                </div>
+            <div>
+                <h2 class="rd-h2">Add a policy. See who to call next.</h2>
+                <p>Your first 3 policies and your first commission statement are free.</p>
+                <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="btn btn-gold btn-lg" target="_blank" rel="noopener">Download on the App Store</a>
+            </div>
+            <div class="qr">
+                <img src="/renewaldesk/appstore-qr.svg" width="168" height="168" alt="Scan to download RenewalDesk on the App Store">
+                <span>Scan with your iPhone camera</span>
             </div>
         </div>
     </section>
@@ -211,9 +297,9 @@
                 <div class="footer-col">
                     <h4>Apps</h4>
                     <a href="/">All apps</a>
-                    <a href="/duplicate-photo-finder/">Photo Cleaner</a>
-                    <a href="/receipt-digitizer/">Receipt Digitizer</a>
                     <a href="/closingdesk/">ClosingDesk</a>
+                    <a href="/receipt-digitizer/">Receipt Digitizer</a>
+                    <a href="/inspectkit/">InspectKit</a>
                 </div>
                 <div class="footer-col">
                     <h4>Company</h4>
@@ -222,7 +308,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
                 <span>
                     <a href="/renewaldesk/">RenewalDesk</a> &nbsp;·&nbsp;
                     <a href="/renewaldesk/privacy/">Privacy</a> &nbsp;·&nbsp;

@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - RenewalDesk</title>
-    <meta name="description" content="RenewalDesk privacy policy. Your client and policy data stays on your device. No tracking, no data collection.">
+    <title>Privacy Policy | RenewalDesk</title>
+    <meta name="description" content="How RenewalDesk handles your data: client and policy records stay on your device or in your own iCloud, and what anonymous usage statistics include.">
     <link rel="canonical" href="https://khsalman.github.io/renewaldesk/privacy/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/renewaldesk/rd.css?v=1">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="rd">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
@@ -20,59 +21,72 @@
                 <a href="/renewaldesk/" class="muted">← RenewalDesk</a>
                 <a href="/renewaldesk/support/">Support</a>
                 <a href="/renewaldesk/terms/">Terms</a>
-                <a href="/renewaldesk/support/" class="nav-cta">Support</a>
+                <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="nav-cta" target="_blank" rel="noopener">Download</a>
             </nav>
         </div>
     </header>
 
     <section class="doc-hero">
         <div class="container-doc">
-            <span class="eyebrow">Legal</span>
             <h1>Privacy Policy</h1>
-            <p class="lead">RenewalDesk is built on a simple principle: your client and policy data is yours. We do not collect, sell, or share your personal or business information.</p>
-            <p class="updated">Last updated: July 7, 2026 &nbsp;·&nbsp; Effective: July 7, 2026</p>
+            <p class="lead">Your client and policy records stay on your device, or in your own private iCloud. We never receive them.</p>
+            <p class="updated">Last updated: January 1, 2027 &nbsp;·&nbsp; Effective: January 1, 2027</p>
         </div>
     </section>
 
     <main id="main" class="doc-body">
         <div class="container-doc">
             <div class="prose">
-
-                <h2>1. Data We Collect</h2>
-                <p><strong>We collect no personal data.</strong> All information you enter into RenewalDesk - clients, policies, carriers, renewal actions, notes, and settings - is stored exclusively on your device using SwiftData.</p>
-                <p>If you enable iCloud sync (Pro feature), your data syncs end-to-end via Apple's CloudKit infrastructure under your Apple ID. LynxApps has no access to your iCloud data.</p>
-
-                <h2>2. Contacts Access</h2>
-                <p>RenewalDesk can optionally import contacts from your iOS Contacts app to prefill client forms. Contact data is read locally and never transmitted to any server. If you deny Contacts permission, you can add clients manually at any time. Permission can be changed in iPhone Settings at any time.</p>
-
-                <h2>3. Analytics &amp; Crash Reporting</h2>
-                <p>RenewalDesk uses Firebase Analytics (Google) for anonymous usage analytics and crash reporting. Events logged include screen views, feature interactions (e.g. policy added, export triggered, paywall shown), and app stability data. No client names, policy details, premium figures, or personally identifiable information is ever included in analytics events.</p>
-                <p>Firebase data is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
-
-                <h2>4. Notifications</h2>
-                <p>RenewalDesk sends local push notifications for policy renewal reminders. These are scheduled on-device and never routed through a LynxApps server. You can disable notifications in iPhone Settings at any time, or customize reminder timing in RenewalDesk's Reminders Settings.</p>
-
-                <h2>5. In-App Purchases</h2>
-                <p>Purchases are processed entirely by Apple via StoreKit 2. LynxApps does not receive or store your payment information. Purchase receipts are validated on-device. Subscription management is handled through your Apple ID in the App Store.</p>
-
-                <h2>6. iCloud Sync (Pro, Optional)</h2>
-                <p>iCloud sync is disabled by default. When enabled by a Pro subscriber, your SwiftData store syncs via Apple's CloudKit container <code>iCloud.com.lynxapps.renewaldesk</code>. This is governed by Apple's iCloud Terms and Privacy Policy. The sync toggle takes effect on next app launch. You can disable sync at any time in Settings.</p>
-
-                <h2>7. Widgets</h2>
-                <p>Home Screen and Lock Screen widgets (Pro) display a snapshot of your upcoming renewals and 30-day count. This snapshot is stored in a shared App Group container on your device (<code>group.com.lynxapps.renewaldesk</code>) and is never transmitted to any server.</p>
-
-                <h2>8. Data Retention &amp; Deletion</h2>
-                <p>All your data is deleted when you uninstall RenewalDesk. If iCloud sync is enabled, you can delete the CloudKit data via iPhone Settings → [Your Name] → iCloud → Manage Account Storage. There is no account to delete on our end because we hold no data.</p>
-
-                <h2>9. Children's Privacy</h2>
-                <p>RenewalDesk is designed for professional insurance agents and is not directed at children under 13. We do not knowingly collect information from children.</p>
-
-                <h2>10. Changes to This Policy</h2>
-                <p>We may update this policy if RenewalDesk's data practices change. The latest version is always available at <a href="/renewaldesk/privacy/">/renewaldesk/privacy</a>. Continued use after an update constitutes acceptance.</p>
-
-                <h2>11. Contact</h2>
-                <p>Questions about privacy? Email us at <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a> - we read every message.</p>
-
+                <h2>1. The short version</h2>
+                <p>We do not receive the clients, policies, leads, quotes, commissions, documents or notes you keep in RenewalDesk. There is no RenewalDesk account. We do not sell data, show ads or track you across other apps.</p>
+                <p>The app does send anonymous usage statistics through Google's Firebase Analytics. Section 4 lists what that includes.</p>
+                <h2>2. What you store, and where</h2>
+                <p>Everything you enter or import is stored on your device. This includes clients, policies, carriers, leads, quotes, follow-ups, payment notices, commission statements, documents, photos, notes and history.</p>
+                <p>It leaves your device only when you choose to send it: by turning on iCloud sync, saving a backup, sharing a report, or sending a message or email.</p>
+                <h2>3. iCloud sync</h2>
+                <p>iCloud sync is optional. When it is on, your records are kept in the private iCloud database of your own Apple Account, using Apple's CloudKit. LynxApps cannot see them. Apple encrypts this data in transit and on its servers, and Apple's own terms and privacy policy apply.</p>
+                <ul>
+                <li><strong>Version 7.0 and later:</strong> sync is free. It is on when you install the app for the first time. If you update from an earlier version, it stays as you had it, and the app asks before turning it on.</li>
+                <li><strong>Version 6.0 and earlier:</strong> sync needs Pro and is off until you turn it on.</li>
+                </ul>
+                <p>You can turn sync off in Settings. The change takes effect the next time you open the app. If you sign out of iCloud while sync is on, iOS removes the synced records from that device until you sign in again.</p>
+                <h2>4. Usage statistics</h2>
+                <p>RenewalDesk uses Firebase Analytics, a Google service, to understand which features are used and whether the app is stable. It receives:</p>
+                <ul>
+                <li>Events, such as a policy added, a statement imported, a report exported or the upgrade screen shown</li>
+                <li>Simple details about those events, such as the kind of policy (Auto or Home), a file format, a count, or the plan in use</li>
+                <li>General technical information, such as device model, iOS version, app version and approximate region</li>
+                <li>A random identifier for that installation of the app, which is not linked to your name or Apple Account</li>
+                </ul>
+                <p>It never receives client names, contact details, policy numbers, premiums, commission amounts, notes, or anything from your documents. Custom policy type names are not sent either. Google's handling of this data is described in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</p>
+                <h2>5. Permissions</h2>
+                <p>The app asks only when you use a feature that needs access. You can change each choice in iOS Settings.</p>
+                <ul>
+                <li><strong>Contacts:</strong> to import clients from your address book. If you choose a single person with Apple's contact picker, no permission is needed and the app sees only that person.</li>
+                <li><strong>Camera:</strong> to scan policies, notices and documents.</li>
+                <li><strong>Face ID:</strong> to unlock the app. Apple handles the check, and the app only learns whether it succeeded.</li>
+                <li><strong>Notifications:</strong> for reminders. These are scheduled on your device and do not pass through a server of ours.</li>
+                </ul>
+                <p>Scans, photos, PDFs, spreadsheets and carrier statements are read on your device. They are not uploaded to us.</p>
+                <h2>6. Messages, email and calendar</h2>
+                <p>Texts and emails are sent from your own Messages and Mail apps, and only when you tap send. Follow-ups are added to your calendar through Apple's own event screen. LynxApps does not receive any of these.</p>
+                <h2>7. Backups and exported reports</h2>
+                <p>A backup is a single file with your whole book, including documents. <strong>It is not encrypted</strong>, so keep it somewhere safe. Reports and CSV files also contain client details. You decide where these files are saved and who receives them.</p>
+                <h2>8. Widgets, notifications and Siri</h2>
+                <p>Widgets use a small summary of upcoming renewals kept in the app's shared storage on your device. Widgets, notifications and Siri can show client names even while the app is locked. You can control what appears on the Lock Screen in iOS Settings.</p>
+                <h2>9. Purchases</h2>
+                <p>Apple processes all purchases. We do not receive your payment details. The app checks with the App Store whether you have Pro.</p>
+                <h2>10. Keeping and deleting your data</h2>
+                <p>Your records stay until you delete them. Deleting the app removes the copy on that device. If you use sync, the copy in iCloud remains, and you can delete it in iOS Settings, under your name, iCloud, then storage. Backups and reports you saved elsewhere are yours to delete.</p>
+                <p>We hold no account or client records of yours, so there is nothing of that kind for us to delete. For a question about usage statistics, email us.</p>
+                <h2>11. Your clients' information</h2>
+                <p>You decide what client information to keep in RenewalDesk. You are responsible for following the privacy rules that apply to you, your carriers and your location.</p>
+                <h2>12. Children</h2>
+                <p>RenewalDesk is made for insurance professionals and is not directed at children under 13. We do not knowingly collect information from children.</p>
+                <h2>13. Changes to this policy</h2>
+                <p>We may update this policy when the app or the law changes. The latest version is always on this page, with its date at the top.</p>
+                <h2>14. Contact</h2>
+                <p>Questions about privacy? Email <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a>.</p>
             </div>
         </div>
     </main>
@@ -87,6 +101,7 @@
                 <div class="footer-col">
                     <h4>RenewalDesk</h4>
                     <a href="/renewaldesk/">App</a>
+                    <a href="/renewaldesk/guides/insurance-renewal-tracking/">Policy renewal guide</a>
                     <a href="/renewaldesk/support/">Support</a>
                     <a href="/renewaldesk/privacy/">Privacy</a>
                     <a href="/renewaldesk/terms/">Terms</a>
@@ -94,9 +109,9 @@
                 <div class="footer-col">
                     <h4>Apps</h4>
                     <a href="/">All apps</a>
-                    <a href="/duplicate-photo-finder/">Photo Cleaner</a>
-                    <a href="/receipt-digitizer/">Receipt Digitizer</a>
                     <a href="/closingdesk/">ClosingDesk</a>
+                    <a href="/receipt-digitizer/">Receipt Digitizer</a>
+                    <a href="/inspectkit/">InspectKit</a>
                 </div>
                 <div class="footer-col">
                     <h4>Company</h4>
@@ -105,7 +120,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
                 <span>
                     <a href="/renewaldesk/">RenewalDesk</a> &nbsp;·&nbsp;
                     <a href="/renewaldesk/privacy/">Privacy</a> &nbsp;·&nbsp;

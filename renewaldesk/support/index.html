@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support - RenewalDesk</title>
-    <meta name="description" content="Get help with RenewalDesk - insurance agent policy tracker. FAQs, contact, and troubleshooting.">
+    <title>Support | RenewalDesk</title>
+    <meta name="description" content="Help with RenewalDesk: adding and importing policies, reminders, commission statements, iCloud sync, backups, moving to a new phone, and plans.">
     <link rel="canonical" href="https://khsalman.github.io/renewaldesk/support/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/renewaldesk/rd.css?v=1">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="rd">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
@@ -20,77 +21,164 @@
                 <a href="/renewaldesk/" class="muted">← RenewalDesk</a>
                 <a href="/renewaldesk/privacy/">Privacy</a>
                 <a href="/renewaldesk/terms/">Terms</a>
-                <a href="mailto:lynxapps.contact@gmail.com?subject=RenewalDesk%20Support" class="nav-cta">Email Support</a>
+                <a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262" class="nav-cta" target="_blank" rel="noopener">Download</a>
             </nav>
         </div>
     </header>
 
     <section class="doc-hero">
         <div class="container-doc">
-            <span class="eyebrow">Support</span>
             <h1>How can we help?</h1>
-            <p class="lead">Get help with RenewalDesk - your insurance agent renewal pipeline tracker.</p>
-            <div class="hero-cta" style="margin-top:28px;">
-                <a href="mailto:lynxapps.contact@gmail.com?subject=RenewalDesk%20Support" class="btn btn-primary">✉️ Email us</a>
-            </div>
+            <p class="lead">Answers for RenewalDesk 7.0 on iPhone and iPad.</p>
+            <div class="hero-cta" style="margin-top:28px"><a href="mailto:lynxapps.contact@gmail.com?subject=RenewalDesk%20Support" class="btn btn-gold">Email support</a></div>
         </div>
     </section>
 
     <main id="main" class="doc-body">
         <div class="container-doc">
-            <div class="callout">
-                <p><strong>✅ RenewalDesk is live on the App Store</strong></p>
-                <p><a href="https://apps.apple.com/us/app/renewaldesk-insurance-agent/id6787748262">Download RenewalDesk →</a></p>
+            <div class="rd-help">
+            <ul class="rd-topics">
+                <li><a href="#start">Getting started</a></li>
+                <li><a href="#renewals">Renewals and reminders</a></li>
+                <li><a href="#commissions">Commissions</a></li>
+                <li><a href="#leads">Leads, follow-ups and payments</a></li>
+                <li><a href="#data">Sync, backup and privacy</a></li>
+                <li><a href="#pro">Plans and purchases</a></li>
+            </ul>
+
+            <h2 id="start">Getting started</h2>
+            <div class="faq">
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How do I add my first policy?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>On an empty Today screen, tap the large card. Later, use the + button. You can:</p><ul><li><strong>Scan a policy</strong> with the camera</li><li><strong>Import from a file</strong>: a photo, PDF, Excel or CSV file</li><li><strong>Type it in</strong></li></ul><p>You can create the client and carrier from inside the policy form.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How do I import my book from a spreadsheet?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><ol><li>On Today, tap + and choose Import from File</li><li>Pick an Excel (.xlsx) or CSV file</li><li>Check which column holds each detail</li><li>Review the rows, then import</li></ol><p>Importing only adds records. Duplicates and expired policies are skipped. The free plan limit of 3 policies applies.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>A scan missed some details. What can I do?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>The app leaves out anything it is not sure of, so check each field and fill in the rest. A flat, well-lit page works best, and a PDF from the carrier is usually read more accurately than a photo.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Can I change the currency?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Yes, in Settings > Currency. Your whole book uses one currency. Changing it changes how amounts are shown and does not convert them. With iCloud sync, choose the same currency on each device.</p></div>
+                </details>
             </div>
 
-            <h2>Frequently Asked Questions</h2>
+            <h2 id="renewals">Renewals and reminders</h2>
+            <div class="faq">
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How does Today decide who comes first?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>It looks at the expiration date, where the renewal stands and when you last made contact. A missed payment goes first, because the policy could be cancelled. Use the menu on the card to be reminded later.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>When do reminders arrive?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>At 9 AM, 90, 60, 30, 14 and 7 days before a policy expires. Choose the days you want in Settings > Renewal reminders. You can also turn on a morning digest.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>I am not getting reminders.</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><ol><li>Open iOS Settings > Apps > RenewalDesk > Notifications and allow them</li><li>In RenewalDesk, open Settings > Renewal reminders and check that days are selected</li><li>Check that a Focus is not silencing the app</li></ol><p>Archived clients do not send reminders. iOS limits how many an app can schedule, so in a large book the soonest ones are scheduled first. Open the app now and then to keep them up to date.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>What happens when I mark a policy renewed?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>The current term is kept as Renewed, and a new active policy is added for the next term with the same length, client, carrier and premium. Edit the new one if the premium changed.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Are texts and emails sent automatically?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>No. The app prepares the message, and you send it from your own Messages or Mail. You can change the wording in Settings > Message templates.</p></div>
+                </details>
+            </div>
 
-            <div class="prose">
+            <h2 id="commissions">Commissions</h2>
+            <div class="faq">
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How is expected commission worked out?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Annual premium multiplied by the commission rate. A $2,000 premium at 15% gives $300.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How do I check a carrier statement?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><ol><li>On Today, tap + and choose Commission Statement</li><li>Choose an Excel, CSV or PDF file, or a picture</li><li>Check the columns, and confirm any line that did not match exactly</li><li>Tap Add Statement</li></ol><p>Excel and CSV files are the most reliable. Nothing is saved until you tap Add Statement. Your first statement is free, and more need Pro.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Why is a policy not checked yet?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>A term is judged only when your statements cover its start date and the 30 days after it, without a gap. Add the missing statement to check it.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>My carrier pays monthly.</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Open Settings > Carriers, choose the carrier and turn on Pays monthly.</p></div>
+                </details>
+            </div>
 
-                <h3>What is RenewalDesk?</h3>
-                <p>RenewalDesk is a book-of-business renewal tracker for independent insurance agents. It helps you manage clients and policies, stay on top of upcoming expirations with 30/60/90-day pipelines, forecast commissions, and export branded reports - all privately on your device.</p>
+            <h2 id="leads">Leads, follow-ups and payments</h2>
+            <div class="faq">
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How do I turn a lead into a client?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Open the lead and tap Mark Won. This creates the client and the policy, and moves follow-ups and history to them.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How are quotes compared?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Every quote is shown as a 12-month price, so a 6-month quote and a yearly one can be compared fairly. Pro can share the comparison as a PDF.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>What do I do with a cancellation notice?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>On Today, tap + and choose Missed Payment, then type in or scan the notice. You get reminders 3 days before, 1 day before and on the day. Tap Mark Paid when it is settled.</p></div>
+                </details>
+            </div>
 
-                <h3>How does the renewal pipeline work?</h3>
-                <p>Your dashboard groups policies into urgency buckets: expiring in 30, 60, or 90 days, plus an expired bucket. Each morning you can see exactly which clients to call. When you mark a policy renewed, RenewalDesk logs the action and automatically creates a fresh active policy rolled forward by the previous term length.</p>
+            <h2 id="data">Sync, backup and privacy</h2>
+            <div class="faq">
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How do I use the same book on iPhone and iPad?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Sign in to the same Apple Account on both, and turn on iCloud sync in Settings on each one. Then close and reopen the app. The first download can take a few minutes.</p><p>Sync is free from version 7.0. In version 6.0 and earlier it needs Pro.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>What should I know before signing out of iCloud?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>With sync on, iOS removes the synced book from that device when you sign out, and brings it back when you sign in again. Save a backup first, and give recent changes time to upload.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How do I back up and restore?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Open Settings > Backup and restore. A backup holds your whole book, including documents, in one file. The file is not encrypted, so keep it somewhere safe.</p><p>Restoring adds only what is missing and never changes or removes what is there. On a new device, let iCloud sync finish first.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>I moved to a new phone. Where is my book?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>If sync was on, sign in to the same Apple Account, turn on sync and wait a few minutes. If not, restore the iPhone from its own backup, or use a RenewalDesk backup file.</p><p>Please do not delete the app from your old phone until you can see your records on the new one.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>The app says my saved book could not be opened.</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Nothing has been deleted. Close RenewalDesk completely and open it again. If the message returns, <strong>do not delete the app</strong>. Email us and we will help.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How do I lock the app?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Turn it on in Settings, under Protection. Your device passcode always works too. Notifications, widgets and Siri can still show client names while the app is locked.</p></div>
+                </details>
+            </div>
 
-                <h3>How is commission calculated?</h3>
-                <p>Expected commission = annual premium x commission rate. Enter the premium and rate on each policy - RenewalDesk does the math. The 12-month forecast chart (Pro) sums expected commissions by month across your entire book.</p>
+            <h2 id="pro">Plans and purchases</h2>
+            <div class="faq">
+                <details class="faq-item">
+                    <summary class="faq-q"><span>What is free, and what needs Pro?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Free covers 3 policies and 1 commission statement, with reminders, leads, quotes, follow-ups, documents, the 12-month forecast and iCloud sync.</p><p>Pro adds unlimited policies and statements, PDF and CSV export, and widgets. It costs $79.99 a year, $9.99 a month or $149.99 once.</p><p>These plans are for version 7.0 and later. In version 6.0 and earlier, the free plan holds 10 policies, and iCloud sync and the 12-month forecast need Pro.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>I have more than 3 policies on the free plan. Will I lose any?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>No. If you already have more than 3 policies when you update, you keep all of them and can still view, edit and renew them. The limit only applies to adding new ones. Every policy record counts, including renewed and lost ones.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How do I restore my purchase?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Open Settings > Restore purchases, signed in with the Apple Account you bought Pro with.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How do I cancel?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Open iOS Settings, tap your name, then Subscriptions > RenewalDesk. Pro stays on until the end of the period you paid for. Deleting the app does not cancel a subscription. Your records stay in the app after Pro ends.</p></div>
+                </details>
+            </div>
 
-                <h3>What's included in the free tier?</h3>
-                <p>The free tier lets you track up to 25 policies, view a 3-month commission forecast, receive renewal reminders, and manage unlimited clients and carriers. Unlimited policies, 12-month forecast, iCloud sync, PDF/CSV export, and widgets require Pro.</p>
-
-                <h3>What are the Pro plans?</h3>
-                <ul>
-                    <li><strong>Pro Monthly</strong> - $9.99/month</li>
-                    <li><strong>Pro Yearly</strong> - $79.99/year (best value)</li>
-                    <li><strong>Pro Lifetime</strong> - $149.99 one-time</li>
-                </ul>
-                <p>All Pro plans include unlimited policies, 12-month forecast, iCloud sync, PDF and CSV export, and Home Screen widgets.</p>
-
-                <h3>How do renewal reminders work?</h3>
-                <p>RenewalDesk schedules local notifications at configurable day offsets before each policy's expiration date - by default 90, 60, 30, 14, and 7 days before, sent at 9 AM. You also get a morning digest. Customize timing in Settings → Renewal Reminders. Notifications are built on-device and never pass through a LynxApps server.</p>
-
-                <h3>Can I import my clients from Contacts?</h3>
-                <p>Yes. Tap the + menu in the Clients tab and choose "Import from Contacts." RenewalDesk prefills the client form with the contact's name and phone number. If you deny Contacts permission, you can add clients manually or grant permission later in iPhone Settings.</p>
-
-                <h3>Does RenewalDesk sync across my devices?</h3>
-                <p>Yes, with a Pro subscription and iCloud sync enabled in Settings. Sync uses Apple's CloudKit and is disabled by default. The sync toggle takes effect on the next app launch. Your data is encrypted end-to-end and never accessible to LynxApps.</p>
-
-                <h3>What data does RenewalDesk collect?</h3>
-                <p>Your client, policy, and carrier data stays on your device. RenewalDesk uses Firebase for anonymous crash and usage analytics only - no client names, policy details, or premium figures are ever included. See our <a href="/renewaldesk/privacy/">Privacy Policy</a> for full details.</p>
-
-                <h3>Can I export my data?</h3>
-                <p>Pro subscribers can export a branded PDF report and a CSV data file from the Reports tab via the share sheet.</p>
-
-                <h3>How do I cancel my subscription?</h3>
-                <p>Open iPhone Settings → tap your name → Subscriptions → RenewalDesk → Cancel Subscription. Your Pro access continues until the end of the current billing period.</p>
-
-                <h3>How do I restore my purchase?</h3>
-                <p>Tap the Pro upgrade button inside RenewalDesk, then tap Restore Purchases. Make sure you're signed in with the same Apple ID used for the original purchase.</p>
-
-                <h3>Still need help?</h3>
-                <p>Email us at <a href="mailto:lynxapps.contact@gmail.com?subject=RenewalDesk%20Support">lynxapps.contact@gmail.com</a> - we respond to every message.</p>
-
+            <div class="doc-contact">
+                <h2>Still stuck?</h2>
+                <p>Tell us what you were doing and which version you have. You can find it at the bottom of Settings. Please leave out client details.</p>
+                <a href="mailto:lynxapps.contact@gmail.com?subject=RenewalDesk%20Support" class="btn btn-gold">Email support</a>
+            </div>
             </div>
         </div>
     </main>
@@ -105,6 +193,7 @@
                 <div class="footer-col">
                     <h4>RenewalDesk</h4>
                     <a href="/renewaldesk/">App</a>
+                    <a href="/renewaldesk/guides/insurance-renewal-tracking/">Policy renewal guide</a>
                     <a href="/renewaldesk/support/">Support</a>
                     <a href="/renewaldesk/privacy/">Privacy</a>
                     <a href="/renewaldesk/terms/">Terms</a>
@@ -112,9 +201,9 @@
                 <div class="footer-col">
                     <h4>Apps</h4>
                     <a href="/">All apps</a>
-                    <a href="/duplicate-photo-finder/">Photo Cleaner</a>
-                    <a href="/receipt-digitizer/">Receipt Digitizer</a>
                     <a href="/closingdesk/">ClosingDesk</a>
+                    <a href="/receipt-digitizer/">Receipt Digitizer</a>
+                    <a href="/inspectkit/">InspectKit</a>
                 </div>
                 <div class="footer-col">
                     <h4>Company</h4>
@@ -123,7 +212,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
                 <span>
                     <a href="/renewaldesk/">RenewalDesk</a> &nbsp;·&nbsp;
                     <a href="/renewaldesk/privacy/">Privacy</a> &nbsp;·&nbsp;

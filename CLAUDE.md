@@ -110,6 +110,12 @@ Homepage privacy copy must match the apps' privacy pages: some apps sync to iClo
 
 The slug stays `duplicate-photo-finder`: the app and its App Store listing link to it. The landing page uses the look of the App Store screenshots: night blue, amber, Gabarito headlines (self-hosted in `fonts/`) and a kept print with its copies stacked behind. `screens/` and `prints/` are cut from `AppStoreScreenshots/raw/` and `AppStoreScreenshots/source/prints/` in the MediaDuplicate repo. Never write a price for this app: they are set in the App Store. The free limits (50 photo groups, 10 video groups) and the Pro-only cleanup tools come from Remote Config, so update the pages if those values change.
 
+## RenewalDesk (`renewaldesk/`)
+
+All RenewalDesk pages load `renewaldesk/rd.css` after `lynx.css` (`<body class="rd">`). The look follows the 7.0 App Store screenshots: indigo ground, ink cards, and gold for money. `screens/` holds real 7.0 captures with sample data, so replace them when the app changes. `icon.webp` is the iOS icon from 7.0. `app-icon.jpg` and `assets/home/icon-renewaldesk-android.webp` are the older icon that the Android pages and homepage row still use: do not delete them.
+
+The pages describe version 7.0 (3 free policies, 1 free commission statement, free sync and forecast) and say what differs in 6.0 (10 free policies, Pro sync and forecast). Keep the 6.0 notes while people may still use it. Limits are in `AppConstants.FreeTier` in the RenewalDesk repo. Records stay on the device or in the user's iCloud, but the app sends anonymous Firebase Analytics events, so never claim "no data collection", and do not call iCloud sync end-to-end encrypted.
+
 ## ClosingDesk (`closingdesk/`)
 
 The landing page uses the look of the 7.0 App Store pictures: navy, gold and cream, with the app's cards lifted off the phone. `screens/` are cut from `AppStore/7.0-iPhone/` and `AppStore/7.0-iPad/` in the ClosingDesk repo, and `icon.webp` is drawn from its `AppIcon.icon`. `app-icon.jpg` and `assets/home/icon-closingdesk-android.webp` are the older icon that the Android pages still use: do not delete them.
