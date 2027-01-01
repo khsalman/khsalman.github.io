@@ -7,10 +7,12 @@
     <meta name="description" content="Support, FAQ, and contact information for UpRep, the exercise alarm by LynxApps.">
     <link rel="canonical" href="https://khsalman.github.io/uprep/support/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=swap">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/uprep/up.css?v=1">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="up">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
@@ -20,7 +22,7 @@
                 <a href="/uprep/" class="muted">&#8592; UpRep</a>
                 <a href="/uprep/privacy/">Privacy</a>
                 <a href="/uprep/terms/">Terms</a>
-                <a href="https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313" class="nav-cta">Download</a>
+                <a href="https://apps.apple.com/app/id6812702313" class="nav-cta">Download</a>
             </nav>
         </div>
     </header>
@@ -40,13 +42,13 @@
             <div class="quick-links">
                 <div class="qlink"><h3>📧 Email support</h3><p>Questions, bugs, or feature requests - we read every message.</p><a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a></div>
                 <div class="qlink"><h3>⏱️ Response time</h3><p>We typically reply within 2-3 business days. Include your iOS version and device model for the fastest response.</p></div>
-                <div class="qlink"><h3>🔒 Your data is local</h3><p>Your alarms and progress stay on your device. We cannot access or recover them remotely.</p></div>
+                <div class="qlink"><h3>🔒 Your data is local</h3><p>Your alarms and progress stay on your device. We cannot see or recover them.</p></div>
             </div>
 
             <div class="callout">
-                <p><strong>⏰ UpRep is now on the App Store</strong></p>
-                <p>Download UpRep free on the App Store. Have a question? Email us and we'll get back to you.</p>
-                <p><a href="https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313" class="btn btn-primary">Download on App Store</a></p>
+                <p><strong>New in version 4.0</strong></p>
+                <p>No more ads, better rep counting from more camera angles, a new look, and 3 free wake-ups with every exercise for new users.</p>
+                <p><a href="https://apps.apple.com/app/id6812702313" class="btn btn-primary">Download on App Store</a></p>
             </div>
 
             <h2>Frequently asked questions</h2>
@@ -55,119 +57,126 @@
                 <details class="faq-item" open>
                     <summary class="faq-q"><span>What is UpRep?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <p>UpRep is a wake-up alarm that makes you physically get out of bed. Instead of a snooze button, the alarm gives you an exercise challenge - and the only way to turn it off is to complete the reps you set. Your iPhone's camera watches and counts each rep in real time, so there's no faking it and no going back to sleep.</p>
+                        <p>UpRep is an alarm clock with no snooze button. When it rings, you do the exercise you chose the night before, and your camera counts the reps. When you reach your number, the alarm is done.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-q"><span>How does the camera count my reps?</span><span class="chev">+</span></summary>
+                    <summary class="faq-q"><span>What is free, and what needs Premium?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <p>UpRep uses Apple's Vision framework and on-device pose detection to watch your movement and count each valid rep live, with a large counter and progress bar. Prop up your phone, get in frame, and start moving. Every frame is processed on your device and immediately discarded - nothing is recorded, saved, or uploaded.</p>
+                        <p><strong>New users:</strong> your first 3 completed wake-ups are free with every exercise, including routines. After that your alarms still ring, but without the exercise. Premium brings it back.</p><p><strong>If you used UpRep before version 4.0:</strong> push-ups and squats stay free for you. Update the app rather than deleting it, because this is stored on your device.</p><p><strong>Premium</strong> includes all 6 exercises, routines and unlimited alarms. Without it you can save up to 2 alarms. You can pay monthly, yearly or once for life.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-q"><span>Which exercises are supported?</span><span class="chev">+</span></summary>
+                    <summary class="faq-q"><span>What uses up a free wake-up?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <p>UpRep counts six exercises:</p>
-                        <ul>
-                            <li><strong>Free:</strong> push-ups, squats</li>
-                            <li><strong>Premium:</strong> sumo squats, lunges, side lunges, high knees</li>
-                        </ul>
-                        <p>Each exercise gives a quick camera-positioning tip so you can frame yourself for accurate counting.</p>
+                        <p>Only finishing one of your own alarms. Practice rounds, test alarms and mornings you skip or turn off early are not counted.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Which exercises can it count?</span><span class="chev">+</span></summary>
+                    <div class="faq-a">
+                        <p>Push-ups, squats, sumo squats, lunges, side lunges and high knees. Do one, or chain several into a routine.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
                     <summary class="faq-q"><span>How do I set up a wake-up?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <ol class="steps-list">
-                            <li>Choose a time for the alarm</li>
-                            <li>Pick an exercise, or build a routine of several</li>
-                            <li>Set how many reps you need to complete</li>
-                            <li>Choose a repeat schedule - once, every day, weekdays, or custom days</li>
-                        </ol>
-                        <p>You can schedule multiple wake-ups for different times and days.</p>
+                        <ol class="steps-list"><li>Choose a time</li><li>Pick an exercise, or build a routine</li><li>Set how many reps you want to do</li><li>Choose which days it repeats, or ring once</li></ol>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-q"><span>What are routines?</span><span class="chev">+</span></summary>
+                    <summary class="faq-q"><span>Does it ring in Silent mode or Focus?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <p>A routine chains multiple exercises into one wake-up - for example 10 squats, then 10 push-ups, then 10 sumo squats. You complete each exercise in turn to dismiss the alarm.</p>
+                        <p>Yes, once you allow UpRep to use alarms. Your device needs to be on and charged.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-q"><span>What is auto-progress?</span><span class="chev">+</span></summary>
+                    <summary class="faq-q"><span>What happens if I leave before I finish?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <p>You can pick easy, normal, or hard rep targets, or let a wake-up automatically add a few reps each time you complete it - so you gradually get stronger without having to adjust the target yourself.</p>
+                        <p>If you lock your phone, switch apps or close UpRep during the challenge, the alarm rings again about a minute later.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q"><span>I am sick or hurt. How do I turn it off?</span><span class="chev">+</span></summary>
+                    <div class="faq-a">
+                        <p>Tap <strong>Can't right now</strong> on the challenge screen. You can do an easy version with fewer reps, which keeps your streak, or choose <strong>Dismiss anyway</strong>. Stop exercising if you feel pain or dizziness.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q"><span>What does "Go lower to count it" mean?</span><span class="chev">+</span></summary>
+                    <div class="faq-a">
+                        <p>The camera saw a push-up or squat that was not deep enough to count. Go a little lower on the next one.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
                     <summary class="faq-q"><span>How do streaks work?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <p>The Progress tab tracks completed wake-ups, total reps, weekly activity, completion rate, and your current and best streaks. Streaks are honest: dismissing an alarm without finishing only counts against you once you've genuinely skipped it in favor of a later wake-up, not for a single missed morning.</p>
+                        <p>Your streak grows each day you finish a wake-up. The Progress tab also shows total reps, your week and a monthly recap you can share.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q"><span>What is auto-progress?</span><span class="chev">+</span></summary>
+                    <div class="faq-a">
+                        <p>It adds a few reps each time you finish that wake-up, up to a limit, so you get stronger bit by bit. You can turn it on for each alarm.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
                     <summary class="faq-q"><span>Is my camera feed private?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <p>Yes. All image and body-pose processing happens entirely on-device. Your camera feed is never recorded, saved, or uploaded - not to us, not to anyone. The only thing kept is your rep count and completion result, stored locally. See our <a href="/uprep/privacy/">Privacy Policy</a> for full details.</p>
+                        <p>Yes. Each frame is checked on your device and then discarded. Nothing is recorded or uploaded. See our <a href="/uprep/privacy/">Privacy Policy</a>.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-q"><span>Does UpRep sync across my devices?</span><span class="chev">+</span></summary>
+                    <summary class="faq-q"><span>Are there ads?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <p>No. UpRep is device-local by design. Your alarms, history, and progress stay on the iPhone where you use the app and are not synced to iCloud or any other service. Deleting the app is a clean reset.</p>
+                        <p>Not from version 4.0. If you still see ads, update UpRep in the App Store.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-q"><span>What's the difference between Free and Premium?</span><span class="chev">+</span></summary>
+                    <summary class="faq-q"><span>Does UpRep work with Apple Health?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <p><strong>Free:</strong></p>
-                        <ul>
-                            <li>Up to 2 saved wake-ups</li>
-                            <li>Two exercises (push-ups and squats)</li>
-                            <li>Full rep counting, routines within limits, progress and streaks</li>
-                            <li>Supported by ads</li>
-                        </ul>
-                        <p><strong>Premium:</strong></p>
-                        <ul>
-                            <li>All six exercises (adds sumo squats, lunges, side lunges and high knees)</li>
-                            <li>Unlimited wake-ups</li>
-                            <li>Completely ad-free</li>
-                            <li>Available monthly, yearly, or as a one-time lifetime purchase</li>
-                        </ul>
+                        <p>Yes, if you want. Turn on <strong>Save to Apple Health</strong> in Settings and each finished wake-up is saved as a workout. UpRep never reads your Health data.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How do I add the widget?</span><span class="chev">+</span></summary>
+                    <div class="faq-a">
+                        <p>Touch and hold your Home Screen or Lock Screen, choose to edit it, and search for UpRep. The widget shows your next wake-up and your streak.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Does UpRep sync between devices?</span><span class="chev">+</span></summary>
+                    <div class="faq-a">
+                        <p>No. Alarms, history and streaks stay on the device where you made them. Deleting the app deletes them. A Premium purchase can be restored on your other devices.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
                     <summary class="faq-q"><span>How do I cancel my subscription?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <ol class="steps-list">
-                            <li>Open <strong>Settings</strong> on your iPhone</li>
-                            <li>Tap your <strong>name</strong> at the top</li>
-                            <li>Tap <strong>Subscriptions</strong></li>
-                            <li>Find <strong>UpRep</strong> and tap it</li>
-                            <li>Tap <strong>Cancel Subscription</strong></li>
-                        </ol>
-                        <p>You'll keep Premium access until the end of the current billing period. The lifetime purchase is one-time and never needs cancelling.</p>
+                        <ol class="steps-list"><li>Open <strong>Settings</strong> on your iPhone or iPad</li><li>Tap your <strong>name</strong> at the top</li><li>Tap <strong>Subscriptions</strong>, then <strong>UpRep</strong></li><li>Tap <strong>Cancel Subscription</strong></li></ol><p>You keep Premium until the end of the period you paid for. The lifetime purchase never needs cancelling.</p>
                     </div>
                 </details>
 
                 <details class="faq-item">
-                    <summary class="faq-q"><span>What iOS version is required?</span><span class="chev">+</span></summary>
+                    <summary class="faq-q"><span>Which devices does it work on?</span><span class="chev">+</span></summary>
                     <div class="faq-a">
-                        <ul>
-                            <li><strong>iOS 26.1</strong> or later (iPhone)</li>
-                            <li>Camera access is required for rep counting</li>
-                        </ul>
-                        <p>UpRep uses AlarmKit and Vision features that require iOS 26.1 or later.</p>
+                        <p>iPhone and iPad with iOS or iPadOS 26.1 or later. Camera access is needed to count your reps.</p>
                     </div>
                 </details>
 
@@ -177,33 +186,39 @@
 
             <h3>The camera isn't counting my reps</h3>
             <ol class="steps-list">
-                <li>Follow the on-screen camera tip for the exercise so your full range of motion is in frame</li>
-                <li>Make sure the room is well-lit and your phone is propped up steadily</li>
-                <li>Step back so your whole body (or the relevant part) is visible</li>
-                <li>Confirm UpRep has camera permission in iOS Settings &rarr; UpRep</li>
+                <li>Stand your phone against something steady and step back until your whole body is in view</li>
+                <li>For lunges and side lunges, stand side-on to the camera</li>
+                <li>Wait for <strong>Go!</strong> before your first rep</li>
+                <li>Turn on a light if the room is dark</li>
+                <li>Check that UpRep can use the camera in Settings &rarr; Apps &rarr; UpRep</li>
+                <li>Still missing reps? Email us the exercise, where the phone was and how many it counted</li>
             </ol>
 
-            <h3>The alarm didn't sound</h3>
+            <h3>The alarm didn't ring</h3>
             <ol class="steps-list">
-                <li>Check that notifications are enabled for UpRep in iOS Settings</li>
-                <li>Make sure your device isn't in a mode that silences alarms and that the volume is up</li>
-                <li>Keep your device charged - a dead battery can't sound an alarm</li>
-                <li>Do not rely on UpRep as your only alarm for safety-critical wake-ups</li>
+                <li>In UpRep, open Settings &rarr; <strong>Night-before check</strong>. It shows whether your alarm is set and allowed to ring</li>
+                <li>Check that alarms are allowed for UpRep in Settings &rarr; Apps &rarr; UpRep</li>
+                <li>Turn up the alarm volume in Settings &rarr; Sounds &amp; Haptics</li>
+                <li>Keep your device charged overnight</li>
+                <li>Don't rely on UpRep as your only alarm when being late would be serious</li>
             </ol>
+
+            <h3>My alarm rings, but there is no exercise</h3>
+            <p>Your 3 free wake-ups have been used. If you have Premium, open the Premium screen and tap <strong>Restore Purchases</strong>.</p>
 
             <h3>Premium isn't showing after a purchase</h3>
             <ol class="steps-list">
-                <li>Make sure you're signed in to the Apple Account used for the purchase</li>
-                <li>Open the Premium screen in UpRep and tap <strong>Restore Purchases</strong></li>
-                <li>Check your subscriptions in iPhone Settings &rarr; your name &rarr; Subscriptions</li>
+                <li>Sign in with the Apple Account you used to buy it</li>
+                <li>In UpRep, open Settings and tap <strong>Restore Purchases</strong></li>
+                <li>Check Settings &rarr; your name &rarr; Subscriptions</li>
             </ol>
 
-            <h3>App is slow or crashing</h3>
+            <h3>The app is slow or crashing</h3>
             <ol class="steps-list">
-                <li>Force-close the app (swipe up from the bottom and swipe away UpRep)</li>
-                <li>Restart your iPhone</li>
-                <li>Check for an app update in the App Store</li>
-                <li>If crashes persist, email us - crash reports help us fix issues fast</li>
+                <li>Close UpRep from the app switcher and open it again</li>
+                <li>Restart your device</li>
+                <li>Check for an update in the App Store</li>
+                <li>If it keeps happening, email us your device model and iOS version</li>
             </ol>
 
             <div class="doc-contact">
@@ -215,7 +230,7 @@
 
             <h2>More resources</h2>
             <ul>
-                <li><a href="/uprep/">App overview</a> - features and pricing</li>
+                <li><a href="/uprep/">App overview</a> - features, free use and Premium</li>
                 <li><a href="/uprep/privacy/">Privacy Policy</a> - how your data is handled</li>
                 <li><a href="/uprep/terms/">Terms of Service</a> - terms and conditions</li>
             </ul>
@@ -225,7 +240,7 @@
     <footer class="site-footer">
         <div class="container">
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
                 <span>
                     <a href="/uprep/">UpRep</a> &nbsp;&middot;&nbsp;
                     <a href="/uprep/privacy/">Privacy</a> &nbsp;&middot;&nbsp;

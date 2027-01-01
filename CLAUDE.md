@@ -45,7 +45,7 @@ The skip link targets `#main`: use `<main id="main">` when the page has one. Lan
 | `propertynest` | PropertyNest | ✅ Live | https://apps.apple.com/us/app/propertynest-home-organizer/id6794704452 |
 | `halalcheck` | HalalCheck | 🔧 Under Development | — |
 | `furivio` | Furivio | 🔧 Under Development | — |
-| `uprep` | UpRep | ✅ Live | https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313 |
+| `uprep` | UpRep | ✅ Live | https://apps.apple.com/app/id6812702313 |
 | `chattale` | ChatTale: Chat Wrapped | ✅ Live | https://apps.apple.com/us/app/chattale-chat-wrapped/id6813243920 |
 | `zakatbook-android` | Zakat Book for Android | 🔧 Under Development | — |
 | `inspectkit-android` | InspectKit for Android | 🔧 Under Development | — |
@@ -123,6 +123,12 @@ The landing page uses the look of the 7.0 App Store pictures: navy, gold and cre
 The calculator on the landing page follows the app's order: gross commission, broker's share limited by what is left of the cap, then fees. Keep it in step with `DealMoney` and `BrokerCap` in the app.
 
 Prices appear only in the landing page's `#pricing` section. They are the live US App Store prices, checked on January 1, 2027. The app repo's `Products.storekit` and `CLAUDE.md` hold different test prices, so check the App Store page, not the repo. The privacy page follows `docs/privacy-policy-7.0.md` in the app repo.
+
+## UpRep (`uprep/`)
+
+All UpRep pages load `uprep/up.css` after `lynx.css` (`<body class="up">`). The look follows the 4.0 App Store screenshots: teal morning sky, night hills, orange for the alarm. `art/` holds the 3D characters and clock, and `screens/` holds captures, both from `docs/app-store-screenshots/` in the UpRep repo. `icon.webp` is the 4.0 icon. `Icon.png`, `01.png`-`07.png` and `screenshots/` are the 3.0 artwork and are no longer used by any page.
+
+Use the region-free App Store link (`apps.apple.com/app/id6812702313`), which opens each visitor's own store. Don't write prices. The pages describe 4.0: 3 free completed wake-ups for new users, push-ups and squats still free for people who used an earlier version, no ads. The privacy policy and terms keep a note about ads in 3.0 and earlier: leave it while people may still use that version. The app sends Firebase Analytics events and crash reports, so never claim "no data collection".
 
 ## Adding a new app
 

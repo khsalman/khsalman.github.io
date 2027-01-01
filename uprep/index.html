@@ -3,408 +3,253 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UpRep - The Exercise Alarm That Won't Snooze</title>
-    <meta name="description" content="UpRep is a wake-up alarm that won't turn off until you've done the reps. Push-ups, squats, sumo squats, lunges and more, counted live by your iPhone camera, all on-device.">
+    <title>Exercise Alarm Clock: Push-Ups Stop Your Alarm | UpRep</title>
+    <meta name="description" content="UpRep is an exercise alarm clock for iPhone and iPad. Your camera counts push-ups, squats and more, and the alarm is done when your reps are. First 3 wake-ups free.">
+
     <!-- Open Graph -->
-    <meta property="og:title" content="UpRep - The Exercise Alarm That Won't Snooze">
-    <meta property="og:description" content="The exercise alarm that won't turn off until you've done the reps - verified by your camera, all on your device.">
-    <meta property="og:image" content="https://khsalman.github.io/uprep/Icon.png">
-    <meta property="og:url" content="https://khsalman.github.io/uprep/">
     <meta property="og:type" content="website">
-    <!-- Twitter Card -->
+    <meta property="og:url" content="https://khsalman.github.io/uprep/">
+    <meta property="og:title" content="UpRep: Push-ups stop your alarm">
+    <meta property="og:description" content="UpRep is an exercise alarm clock for iPhone and iPad. Your camera counts push-ups, squats and more, and the alarm is done when your reps are. First 3 wake-ups free.">
+    <meta property="og:image" content="https://khsalman.github.io/uprep/og.jpg?v=4">
+
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="UpRep - The Exercise Alarm">
-    <meta name="twitter:description" content="Your alarm won't stop until you've done the reps, counted live by your iPhone camera - all on-device.">
-    <meta name="twitter:image" content="https://khsalman.github.io/uprep/Icon.png">
+    <meta name="twitter:title" content="UpRep: Push-ups stop your alarm">
+    <meta name="twitter:description" content="UpRep is an exercise alarm clock for iPhone and iPad. Your camera counts push-ups, squats and more, and the alarm is done when your reps are. First 3 wake-ups free.">
+    <meta name="twitter:image" content="https://khsalman.github.io/uprep/og.jpg?v=4">
     <link rel="canonical" href="https://khsalman.github.io/uprep/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "UpRep: Exercise Alarm Clock",
+      "operatingSystem": "iOS 26.1 or later",
+      "applicationCategory": "HealthApplication",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://apps.apple.com/app/id6812702313",
+      "description": "An alarm clock for iPhone and iPad that stops when you finish your push-ups, squats or other exercise, counted on the device by the camera."
+    }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=swap">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/uprep/up.css?v=1">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
-    <style>
-        .app-icon-hero {
-            width: 96px;
-            height: 96px;
-            border-radius: 22px;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
-            margin-bottom: 20px;
-        }
-        .shots {
-            display: flex;
-            gap: 18px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            padding: 8px 0 24px;
-            -webkit-overflow-scrolling: touch;
-        }
-        .shots img {
-            flex: none;
-            height: 480px;
-            width: auto;
-            border-radius: 28px;
-            border: 1px solid var(--accent-border);
-            box-shadow: 0 12px 30px rgba(12,42,68,0.18);
-            scroll-snap-align: start;
-        }
-        @media (max-width:600px){ .shots img { height: 400px; } }
-        @media (max-width:920px){ .app-icon-hero { margin-left: auto; margin-right: auto; } }
-        .feature.tier-free { border-top: 3px solid var(--accent); }
-        .feature.tier-premium { border-top: 3px solid #f2b841; }
-        .tier { margin-left: 4px; font-size: var(--text-xs); font-weight: 600; color: var(--muted); white-space: nowrap; }
-        .tier-premium .tier { color: #b45309; }
-        .stats-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-7); }
-        .stats-6 .stat + .stat { border-left: 1px solid var(--line); }
-        .stats-6 .stat:nth-child(3n+1) { border-left: 0; }
-        @media (max-width:600px){ .stats-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats-6 .stat:nth-child(3n+1) { border-left: 1px solid var(--line); } .stats-6 .stat:nth-child(odd) { border-left: 0; } }
-        .stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        @media (max-width:600px){ .stats-3 { grid-template-columns: 1fr; } .stats-3 .stat + .stat { border-left: 0; border-top: 1px solid var(--line); padding-top: var(--space-5); } }
-        .fineprint { max-width: 720px; margin: var(--space-8) auto 0; text-align: center; }
-        .fineprint p { font-size: var(--text-sm); color: var(--muted); line-height: 1.7; }
-    </style>
 </head>
-<body>
+<body class="up">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
             <a href="/" class="brand"><img src="/svg/lynxapp-logo.png" alt="LynxApps"></a>
             <button class="nav-toggle" aria-label="Menu">☰</button>
             <nav class="nav">
-                <a href="/" class="muted">&#8592; All apps</a>
+                <a href="/" class="muted">← All apps</a>
                 <a href="#features">Features</a>
-                <a href="#pricing">Pricing</a>
-                <a href="/uprep/privacy/">Privacy</a>
-                <a href="/uprep/terms/">Terms</a>
+                <a href="#exercises">Exercises</a>
+                <a href="#pricing">Free and Premium</a>
                 <a href="/uprep/support/">Support</a>
-                <a href="https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313" class="nav-cta">Download</a>
+                <a href="https://apps.apple.com/app/id6812702313" class="nav-cta" target="_blank" rel="noopener">Download</a>
             </nav>
         </div>
     </header>
 
     <!-- Hero -->
-    <section id="main" class="hero">
-        <div class="container hero-grid">
+    <section id="main" class="up-hero">
+        <svg class="up-hill" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C260 8 520 6 800 34s440 34 640 2v114H0z" fill="#00161D"/></svg>
+        <div class="container">
+            <div class="up-copy">
+                <div class="up-app"><img src="/uprep/icon.webp" width="60" height="60" alt=""><span>UpRep for iPhone and iPad</span></div>
+                <h1><span class="nb">Push-ups</span> stop your alarm.</h1>
+                <p class="lead">Or squats. Or lunges. UpRep is an alarm clock with no snooze button. Your camera counts the reps, and the alarm is done when you are.</p>
+                <div class="up-actions">
+                    <a href="https://apps.apple.com/app/id6812702313" class="btn btn-sun btn-lg" target="_blank" rel="noopener">Download on the App Store</a>
+                    <a href="#features" class="btn btn-on-dark btn-lg">See how it works</a>
+                </div>
+                <p class="up-facts">First 3 wake-ups free. No ads. No account.</p>
+            </div>
+            <div class="up-stage">
+                <img class="clock" src="/uprep/art/clock.webp" width="900" height="1011" alt="">
+                <img class="push" src="/uprep/art/push.webp" width="1000" height="444" alt="A man doing a push-up in front of a giant alarm clock">
+            </div>
+        </div>
+    </section>
+
+    <!-- Counting -->
+    <section class="up-sec up-night" id="features">
+        <div class="container up-split">
             <div>
-                <img src="/uprep/Icon.png" alt="UpRep exercise alarm app icon" class="app-icon-hero">
-                <span class="eyebrow">⏰ The Exercise Alarm</span>
-                <h1>The alarm that won't quit until <span class="gradient-text">you get up.</span></h1>
-                <p class="lead">Ordinary alarms let you tap snooze and fall back asleep. UpRep replaces the snooze button with an exercise challenge - the only way to turn it off is to finish your reps. Your iPhone camera watches and counts each one live, so there's no faking it and no going back to bed.</p>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313" class="btn btn-primary">Download on App Store</a>
-                    <a href="#features" class="btn btn-ghost">Explore features</a>
-                </div>
-                <div class="hero-meta">
-                    <div><div class="m-val gradient-text">6</div><div class="m-lbl">Camera-counted exercises</div></div>
-                    <div><div class="m-val gradient-text">100%</div><div class="m-lbl">On-device and private</div></div>
-                    <div><div class="m-val gradient-text">0</div><div class="m-lbl">Ways to cheat the snooze</div></div>
-                </div>
+                <h2>Your camera counts every rep</h2>
+                <p class="up-intro">Prop up your phone, step back and move. The number on screen goes up each time you finish a full rep.</p>
+                <dl class="up-points">
+                    <div><dt>Set it the night before</dt><dd>Choose a time, an exercise and how many reps. Repeat it on the days you want.</dd></div>
+                    <div><dt>Get up when it rings</dt><dd>It rings through Silent mode and Focus. Open the challenge and step back from the phone.</dd></div>
+                    <div><dt>Do all your reps</dt><dd>Too shallow? It tells you to go lower. Reach your number and the alarm is done.</dd></div>
+                </dl>
             </div>
-            <div class="hero-visual">
-                <div class="device">
-                    <div class="device-screen">
-                        <div class="d-icon">⏰</div>
-                        <div class="d-title">UpRep</div>
-                        <div class="d-sub">Do the reps to dismiss</div>
-                    </div>
-                    <div class="device-float f1"><span class="dot">💪</span> 8 / 10 push-ups counted</div>
-                    <div class="device-float f2"><span class="dot">🔥</span> 12-day streak</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Screenshots -->
-    <section class="section-sm" aria-label="App screenshots">
-        <div class="container">
-            <div class="shots reveal">
-                <img src="/uprep/screenshots/01.png" alt="UpRep app screenshot 1 of 7" width="900" height="1957" loading="lazy">
-                <img src="/uprep/screenshots/02.png" alt="UpRep app screenshot 2 of 7" width="900" height="1957" loading="lazy">
-                <img src="/uprep/screenshots/03.png" alt="UpRep app screenshot 3 of 7" width="900" height="1957" loading="lazy">
-                <img src="/uprep/screenshots/04.png" alt="UpRep app screenshot 4 of 7" width="900" height="1957" loading="lazy">
-                <img src="/uprep/screenshots/05.png" alt="UpRep app screenshot 5 of 7" width="900" height="1957" loading="lazy">
-                <img src="/uprep/screenshots/06.png" alt="UpRep app screenshot 6 of 7" width="900" height="1957" loading="lazy">
-                <img src="/uprep/screenshots/07.png" alt="UpRep app screenshot 7 of 7" width="900" height="1957" loading="lazy">
-            </div>
-        </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="section" id="how">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">How it works</span>
-                <h2>From alarm to wide awake in four steps</h2>
-                <p>No willpower required at 6am - the app simply won't let you back into bed until you've moved.</p>
-            </div>
-            <div class="grid grid-4">
-                <div class="feature reveal">
-                    <div class="f-icon">⏰</div>
-                    <h3>1. Set a wake-up</h3>
-                    <p>Pick a time, an exercise or a routine, how many reps, and a repeat schedule - once, every day, weekdays, or custom days.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🔔</div>
-                    <h3>2. The alarm rings</h3>
-                    <p>At the set time UpRep sounds a real alarm using Apple's AlarmKit - it behaves like a proper alarm, even from the lock screen.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">💪</div>
-                    <h3>3. Do the reps</h3>
-                    <p>Prop up your phone, get in frame, and start moving. On-device motion detection counts each valid rep live, with a big counter and progress bar.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">☀️</div>
-                    <h3>4. Alarm dismisses</h3>
-                    <p>Hit your target and the alarm turns off. A short "You're up" screen celebrates the win and shows your streak.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features -->
-    <section class="section" id="features">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Features</span>
-                <h2>Built to actually get you moving</h2>
-                <p>Camera-verified counting, chained routines, streaks, and a device-local history - everything runs on your iPhone.</p>
-            </div>
-            <div class="grid grid-3">
-                <div class="feature reveal">
-                    <div class="f-icon">📷</div>
-                    <h3>Camera-verified reps</h3>
-                    <p>Real-time counting using Apple's Vision framework and on-device pose detection. You can't skip ahead - the count only moves when you do.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🔗</div>
-                    <h3>Routines</h3>
-                    <p>Chain multiple exercises into one wake-up - for example 10 squats, then 10 push-ups, then 10 sumo squats.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">📈</div>
-                    <h3>Difficulty & auto-progress</h3>
-                    <p>Pick easy, normal, or hard rep targets - or let a wake-up add a few reps each time you complete it, so you gradually get stronger.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🔥</div>
-                    <h3>Progress & streaks</h3>
-                    <p>A dedicated Progress tab tracks completed wake-ups, total reps, weekly activity, completion rate, and your current and best streaks.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">✅</div>
-                    <h3>Honest streaks</h3>
-                    <p>Dismissing without finishing only counts against you once you've genuinely skipped in favor of a later wake-up - not for a single missed morning.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">📱</div>
-                    <h3>Stays on your iPhone</h3>
-                    <p>Your alarms, history, and progress are stored on your device. There's no account and no cloud sync - deleting the app is a clean reset.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🎯</div>
-                    <h3>Onboarding & help</h3>
-                    <p>A quick intro explains the app, plus an in-app "How UpRep works" guide and per-exercise camera tips. Replay the intro anytime.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🕗</div>
-                    <h3>Multiple wake-ups</h3>
-                    <p>Schedule several alarms for different times and days - a gentle weekday routine and a tougher weekend one, side by side.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">📴</div>
-                    <h3>Works offline</h3>
-                    <p>Everything works without a connection. Counting, alarms, history and progress all run on your device.</p>
-                </div>
-            </div>
+            <div class="ph"><img src="/uprep/screens/squat.webp" width="660" height="1435" alt="The challenge screen during squats, showing 12 of 15 reps counted" loading="lazy"></div>
         </div>
     </section>
 
     <!-- Exercises -->
-    <section class="section" id="exercises">
+    <section class="up-sec" id="exercises">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Exercises</span>
-                <h2>Six moves, counted by your camera</h2>
-                <p>On-device pose detection counts each exercise. Every one gives a quick camera-positioning tip so you frame yourself for accurate counting.</p>
-            </div>
-            <div class="grid grid-3">
-                <div class="feature tier-free reveal">
-                    <div class="f-icon">💪</div>
-                    <h3>Push-ups <span class="tier">&middot; Free</span></h3>
-                    <p>The classic wake-up move. Frame your side profile so the camera can track your full range of motion.</p>
-                </div>
-                <div class="feature tier-free reveal">
-                    <div class="f-icon">🦵</div>
-                    <h3>Squats <span class="tier">&middot; Free</span></h3>
-                    <p>Get the blood flowing with full-body squats, counted rep by rep as you rise back up.</p>
-                </div>
-                <div class="feature tier-premium reveal">
-                    <div class="f-icon">🏋️</div>
-                    <h3>Sumo squats <span class="tier">&middot; Premium</span></h3>
-                    <p>A wider stance that works the inner thighs and glutes, counted rep by rep as you stand back up.</p>
-                </div>
-                <div class="feature tier-premium reveal">
-                    <div class="f-icon">🚶</div>
-                    <h3>Lunges <span class="tier">&middot; Premium</span></h3>
-                    <p>Alternating lunges for lower-body strength, counted each time you step through and return to standing.</p>
-                </div>
-                <div class="feature tier-premium reveal">
-                    <div class="f-icon">↔️</div>
-                    <h3>Side lunges <span class="tier">&middot; Premium</span></h3>
-                    <p>Step out to the side and back, tracked for hip and inner-leg strength. Stand side-on to the camera for the best count.</p>
-                </div>
-                <div class="feature tier-premium reveal">
-                    <div class="f-icon">🏃</div>
-                    <h3>High knees <span class="tier">&middot; Premium</span></h3>
-                    <p>High-energy cardio that gets your heart rate up fast, tracked knee by knee.</p>
+            <h2>Six exercises. Your pick.</h2>
+            <p class="up-intro">Do one, or chain several into a routine. Start easy, or let UpRep add a few reps each time you finish.</p>
+            <div class="up-crew">
+                <svg viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C220 2 420 8 640 24s380 20 560-6v92H0z" fill="#00333F"/></svg>
+                <div>
+                    <img src="/uprep/art/lunge.webp" width="230" height="252" alt="A man in a lunge" loading="lazy">
+                    <img src="/uprep/art/knees.webp" width="206" height="307" alt="A woman doing high knees" loading="lazy">
+                    <img src="/uprep/art/side.webp" width="270" height="312" alt="A woman in a side lunge" loading="lazy">
+                    <img src="/uprep/art/sumo.webp" width="270" height="231" alt="A man in a sumo squat" loading="lazy">
                 </div>
             </div>
+            <ul class="up-moves">
+                <li><h3>Push-ups</h3><p>Keep your whole body in view.</p></li>
+                <li><h3>Squats</h3><p>Stand far enough back to fit head to toe.</p></li>
+                <li><h3>Sumo squats</h3><p>Take a wide stance and stay in frame.</p></li>
+                <li><h3>Lunges</h3><p>Stand side-on and drop your back knee toward the floor.</p></li>
+                <li><h3>Side lunges</h3><p>Stand side-on so the camera sees your knee bend.</p></li>
+                <li><h3>High knees</h3><p>Step back until your head and ankles both show.</p></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Quit early -->
+    <section class="up-sec up-alarm" id="no-snooze">
+        <div class="container up-split">
+            <div>
+                <h2>Quit early?<br>It rings again.</h2>
+                <p class="up-intro">Lock your phone, leave the app or close it halfway through, and the alarm comes back about a minute later.</p>
+                <dl class="up-points">
+                    <div><dt>Checks that you stayed up</dt><dd>Five minutes after you finish, UpRep asks if you are still awake.</dd></div>
+                    <div><dt>Has a way out for bad mornings</dt><dd>Sick or sore? Do a shorter version and keep your streak. You can also turn the alarm off without finishing, and that morning is saved as incomplete.</dd></div>
+                </dl>
+            </div>
+            <div class="up-again">
+                <img class="clock" src="/uprep/art/clock.webp" width="900" height="1011" alt="" loading="lazy">
+                <div class="ph"><img src="/uprep/screens/knees.webp" width="660" height="1435" alt="The challenge screen during high knees, showing 8 of 20 reps counted" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dark room -->
+    <section class="up-sec up-night" id="dark-room">
+        <div class="container up-split flip">
+            <div class="ph"><img src="/uprep/screens/dark.webp" width="660" height="1435" alt="The challenge screen in a dark room, with a bright white light around the edges" loading="lazy"></div>
+            <div>
+                <h2>Dark room? It lights up.</h2>
+                <p class="up-intro">Most alarms go off before the sun does. When the camera cannot see you, the edges of your screen turn into a light.</p>
+                <dl class="up-points">
+                    <div><dt>Check before you sleep</dt><dd>One screen shows that your alarm is set, that it is allowed to ring and that the camera is ready. Test the spot where your phone will stand.</dd></div>
+                    <div><dt>Get a bedtime reminder</dt><dd>Turn it on to hear about tomorrow's wake-up, only on nights before an alarm.</dd></div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="up-sec up-mint" id="progress">
+        <div class="container up-split">
+            <div>
+                <h2>Watch your streak grow</h2>
+                <p class="up-intro">See every wake-up, every rep and the week you just had. Each month ends with a recap you can share.</p>
+                <dl class="up-points">
+                    <div><dt>On your Home Screen and Lock Screen</dt><dd>Widgets show your next wake-up and your streak.</dd></div>
+                    <div><dt>In Apple Health, if you want</dt><dd>Each finished wake-up can be saved as a workout. UpRep never reads your Health data.</dd></div>
+                </dl>
+            </div>
+            <div class="ph"><img src="/uprep/screens/progress.webp" width="660" height="1435" alt="The Progress screen with a 24-day streak, 30 wake-ups and 629 total reps" loading="lazy"></div>
+        </div>
+    </section>
+
+    <!-- Free and Premium -->
+    <section class="up-sec" id="pricing">
+        <div class="container">
+            <h2>Your first 3 <span class="nb">wake-ups</span> are free</h2>
+            <p class="up-intro">Every exercise is included. A wake-up only counts when you finish it, so practice runs and mornings you skip don't use one.</p>
+            <ol class="up-days">
+                <li style="--rise:-34px"><b>Wake-up 1</b><span>Any exercise, free</span></li>
+                <li style="--rise:-10px"><b>Wake-up 2</b><span>Any exercise, free</span></li>
+                <li style="--rise:14px"><b>Wake-up 3</b><span>Any exercise, free</span></li>
+                <li><b>After that</b><span>Your alarms still ring, without the exercise. Premium brings it back.</span></li>
+            </ol>
+            <div class="table-wrap up-plans">
+                <table class="comp-table">
+                    <thead><tr><th scope="col">What you get</th><th scope="col">First 3 wake-ups</th><th scope="col">After that, free</th><th scope="col">Premium</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Alarms that ring</th><td class="yes">Included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+                        <tr><th scope="row">Exercise challenge</th><td class="yes">All 6</td><td class="no">Not included</td><td class="yes">All 6</td></tr>
+                        <tr><th scope="row">Routines</th><td class="yes">Included</td><td class="no">Not included</td><td class="yes">Included</td></tr>
+                        <tr><th scope="row">Saved alarms</th><td>Up to 2</td><td>Up to 2</td><td class="yes">Unlimited</td></tr>
+                        <tr><th scope="row">Streaks and history</th><td class="yes">Included</td><td class="yes">Included</td><td class="yes">Included</td></tr>
+                        <tr><th scope="row">Ads</th><td class="yes">None</td><td class="yes">None</td><td class="yes">None</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="up-small">Premium comes as a monthly or yearly subscription, or as a one-time lifetime purchase. The app shows the price for your country before you buy. Subscriptions renew automatically unless you cancel at least 24 hours before the period ends.</p>
+            <p class="up-small"><strong>Used UpRep before version 4.0?</strong> Push-ups and squats stay free for you when you update. Keep the app installed, because deleting it also removes your alarms and history.</p>
         </div>
     </section>
 
     <!-- Privacy -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Privacy</span>
-                <h2>Your camera feed never leaves your phone</h2>
-                <p>Privacy is built into the design, not bolted on afterward.</p>
-            </div>
-            <div class="stats stats-6 reveal">
-                <div class="stat"><div class="s-val">📷</div><div class="s-lbl">Camera processed on-device</div></div>
-                <div class="stat"><div class="s-val">🚫</div><div class="s-lbl">Nothing recorded or uploaded</div></div>
-                <div class="stat"><div class="s-val">📱</div><div class="s-lbl">Data stays on your iPhone</div></div>
-                <div class="stat"><div class="s-val">🖥️</div><div class="s-lbl">No personal backend</div></div>
-                <div class="stat"><div class="s-val">📴</div><div class="s-lbl">Works fully offline</div></div>
-                <div class="stat"><div class="s-val">🛡️</div><div class="s-lbl">ATT-respecting ads</div></div>
-            </div>
-            <div class="fineprint reveal">
-                <p>All image and body-pose processing happens entirely on-device using Apple's Vision framework. Nothing is recorded, saved, or uploaded - not to us, not to anyone. Free users see ads and anonymous crash/usage diagnostics help us improve the app; none of that ever includes your camera or motion data. Ads and tracking respect Apple's App Tracking Transparency and you can decline.</p>
+    <section class="up-sec up-night" id="privacy">
+        <div class="container up-split flip">
+            <div class="ph"><img src="/uprep/screens/privacy.webp" width="660" height="1435" alt="The setup screen that explains camera access: counting happens on your iPhone, and footage is never saved or uploaded" loading="lazy"></div>
+            <div>
+                <h2>Your video is never saved</h2>
+                <p class="up-intro">A camera in the bedroom needs a clear promise. Each frame is checked on your device and then thrown away. Nothing is recorded or uploaded.</p>
+                <dl class="up-points">
+                    <div><dt>Your alarms stay with you</dt><dd>There is no account. Alarms, history and streaks are stored on your device.</dd></div>
+                    <div><dt>No ads and no tracking</dt><dd>We don't use your advertising ID or follow you across other apps.</dd></div>
+                    <div><dt>What we do collect</dt><dd>Usage events, such as which exercise was finished, plus crash reports. They are not tied to your name. Read the <a href="/uprep/privacy/">privacy policy</a>.</dd></div>
+                </dl>
             </div>
         </div>
     </section>
 
-    <!-- Free vs Premium -->
-    <section class="section">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">What's included</span>
-                <h2>Start free. Do more with Premium.</h2>
-                <p>The free tier gets you up in the morning. Premium unlocks every exercise, unlimited wake-ups, and removes ads.</p>
-            </div>
-            <div class="table-wrap reveal">
-                <table class="comp-table">
-                    <thead>
-                        <tr>
-                            <th>Feature</th>
-                            <th>Free</th>
-                            <th>Premium</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>Saved wake-ups</td><td class="yes">✓ Up to 2</td><td class="yes">✓ Unlimited</td></tr>
-                        <tr><td>Push-ups & squats</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Sumo squats, lunges, side lunges & high knees</td><td class="no">✗</td><td class="yes">✓</td></tr>
-                        <tr><td>Camera-verified rep counting</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Routines (chained exercises)</td><td class="yes">✓ Within limits</td><td class="yes">✓</td></tr>
-                        <tr><td>Progress & streaks</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>On-device alarms & history</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Ad-free experience</td><td class="no">✗</td><td class="yes">✓</td></tr>
-                    </tbody>
-                </table>
+    <!-- Questions -->
+    <section class="up-sec up-mint" id="faq">
+        <div class="container up-qa">
+            <div><h2>Questions</h2><p class="up-intro">More answers on the <a href="/uprep/support/">support page</a>.</p></div>
+            <div class="faq">
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Does it ring when my phone is on silent?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Yes. UpRep uses Apple's alarm system, so it rings through Silent mode and Focus once you allow alarms. Your phone still needs to be on and charged.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>How much space do I need?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Enough for the camera to see your whole body. Stand your phone against something steady and step back. You can do a short practice round before your first alarm.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Can I use it without exercising?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>You can turn off an alarm without finishing, and it is saved as an incomplete morning. After the 3 free wake-ups, alarms ring without an exercise unless you have Premium.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Which devices does it work on?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>iPhone and iPad with iOS or iPadOS 26.1 or later. It needs the camera to count your reps.</p></div>
+                </details>
             </div>
         </div>
     </section>
 
-    <!-- Pricing -->
-    <section class="section" id="pricing">
+    <!-- Download -->
+    <section class="up-get" id="download">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Pricing</span>
-                <h2>Simple, transparent pricing</h2>
-                <p>Free to start. Upgrade monthly, yearly, or once for life - your choice.</p>
+            <img class="win" src="/uprep/art/win.webp" width="460" height="950" alt="" loading="lazy">
+            <div>
+                <h2 class="up-h2">Set one for tomorrow morning.</h2>
+                <p>Your first 3 wake-ups are free, with every exercise.</p>
+                <a href="https://apps.apple.com/app/id6812702313" class="btn btn-sun btn-lg" target="_blank" rel="noopener">Download on the App Store</a>
             </div>
-            <div class="pricing reveal">
-                <div class="price-card">
-                    <h3>Free</h3>
-                    <div class="amount">$0</div>
-                    <div class="per">Forever</div>
-                    <ul>
-                        <li>Up to 2 saved wake-ups</li>
-                        <li>Push-ups and squats</li>
-                        <li>Camera-verified counting</li>
-                        <li>Routines within limits</li>
-                        <li>Progress & streaks</li>
-                        <li>Supported by ads</li>
-                    </ul>
-                    <a href="https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313" class="btn btn-soft">Download free</a>
-                </div>
-                <div class="price-card featured">
-                    <div class="tag-pop">Best value</div>
-                    <h3>Premium Yearly</h3>
-                    <div class="amount">Yearly</div>
-                    <div class="per">All Premium features</div>
-                    <ul>
-                        <li>All six exercises</li>
-                        <li>Unlimited wake-ups</li>
-                        <li>Completely ad-free</li>
-                        <li>Monthly and lifetime options too</li>
-                    </ul>
-                    <a href="https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313" class="btn btn-primary">Get Premium</a>
-                </div>
-                <div class="price-card">
-                    <h3>Lifetime</h3>
-                    <div class="amount">One-time</div>
-                    <div class="per">Yours forever</div>
-                    <ul>
-                        <li>All Premium features</li>
-                        <li>Pay once, no subscription</li>
-                        <li>Restores across your devices</li>
-                        <li>Monthly plan also available</li>
-                    </ul>
-                    <a href="https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313" class="btn btn-soft">Get Lifetime</a>
-                </div>
-            </div>
-            <div class="fineprint reveal">
-                <p>Purchases restore across your devices signed in to the same Apple Account, and subscriptions are managed through your Apple Account.</p>
+            <div class="qr">
+                <img src="/uprep/appstore-qr.svg" width="168" height="168" alt="Scan to download UpRep on the App Store">
+                <span>Scan with your iPhone camera</span>
             </div>
         </div>
     </section>
 
-    <!-- Requirements -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Requirements</span>
-                <h2>What you'll need</h2>
-            </div>
-            <div class="stats stats-3 reveal">
-                <div class="stat"><div class="s-val">📱</div><div class="s-lbl">iPhone</div></div>
-                <div class="stat"><div class="s-val">iOS 26.1</div><div class="s-lbl">or later</div></div>
-                <div class="stat"><div class="s-val">📷</div><div class="s-lbl">Camera required</div></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="cta reveal">
-                <h2>Get UpRep on the App Store</h2>
-                <p>Turn "just five more minutes" into ten push-ups. Start free and upgrade whenever you want more exercises.</p>
-                <div style="display:flex;justify-content:center;margin:8px 0 28px;">
-                    <div class="qr">
-                        <img src="/uprep/appstore-qr.svg" alt="Scan to download UpRep on the App Store">
-                        <span>Scan with your iPhone camera</span>
-                    </div>
-                </div>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313" class="btn btn-white">Download on App Store</a>
-                    <a href="/uprep/support/" class="btn btn-on-dark">Visit support</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-top">
@@ -414,27 +259,31 @@
                 </div>
                 <div class="footer-col">
                     <h4>UpRep</h4>
-                    <a href="/uprep/">Overview</a>
-                    <a href="/uprep/#features">Features</a>
-                    <a href="/uprep/#pricing">Pricing</a>
-                    <a href="/uprep/support/">Support &amp; FAQ</a>
+                    <a href="/uprep/">App</a>
+                    <a href="/uprep/support/">Support</a>
+                    <a href="/uprep/privacy/">Privacy</a>
+                    <a href="/uprep/terms/">Terms</a>
                 </div>
                 <div class="footer-col">
-                    <h4>Legal</h4>
-                    <a href="/uprep/privacy/">Privacy Policy</a>
-                    <a href="/uprep/terms/">Terms of Service</a>
-                </div>
-                <div class="footer-col">
-                    <h4>More apps</h4>
+                    <h4>Apps</h4>
                     <a href="/">All apps</a>
                     <a href="/honestfast/">Honest Fast</a>
                     <a href="/vow/">Vow</a>
                     <a href="/microhabit-physics/">MicroHabit Physics</a>
                 </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="/">Home</a>
+                    <a href="mailto:lynxapps.contact@gmail.com">Contact</a>
+                </div>
             </div>
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
-                <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
+                <span>
+                    <a href="/uprep/">UpRep</a> &nbsp;·&nbsp;
+                    <a href="/uprep/privacy/">Privacy</a> &nbsp;·&nbsp;
+                    <a href="/uprep/support/">Support</a>
+                </span>
             </div>
         </div>
     </footer>

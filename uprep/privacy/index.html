@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - UpRep</title>
-    <meta name="description" content="Privacy Policy for UpRep by LynxApps. Your camera feed is processed on-device and never leaves your phone.">
+    <meta name="description" content="Privacy Policy for UpRep by LynxApps. Your camera feed is processed on your device and never uploaded. No ads and no tracking from version 4.0.">
     <link rel="canonical" href="https://khsalman.github.io/uprep/privacy/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=swap">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/uprep/up.css?v=1">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="up">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
@@ -20,7 +22,7 @@
                 <a href="/uprep/" class="muted">&#8592; UpRep</a>
                 <a href="/uprep/terms/">Terms</a>
                 <a href="/uprep/support/">Support</a>
-                <a href="https://apps.apple.com/sa/app/uprep-exercise-alarm-clock/id6812702313" class="nav-cta">Download</a>
+                <a href="https://apps.apple.com/app/id6812702313" class="nav-cta">Download</a>
             </nav>
         </div>
     </header>
@@ -31,102 +33,94 @@
                 <a href="/">LynxApps</a><span>/</span><a href="/uprep/">UpRep</a><span>/</span><span>Privacy Policy</span>
             </div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Last updated: October 2026</p>
+            <p class="updated">Last updated: January 2027</p>
         </div>
     </section>
 
     <main id="main" class="doc-body">
         <div class="container-doc">
             <div class="callout">
-                <p><strong>Your camera feed never leaves your phone.</strong> UpRep processes every camera frame and body-pose measurement entirely on your device. Nothing is recorded, saved, or uploaded - not to us, not to anyone. Your alarms and progress live on your device, never on our servers.</p>
+                <p><strong>Your camera feed never leaves your device.</strong> UpRep checks each camera frame on your iPhone or iPad and then discards it. Nothing is recorded, saved or uploaded. Your alarms and history are stored on your device, not on our servers.</p>
             </div>
 
-            <h2>1. Data We Don't Collect</h2>
-            <p>UpRep does not:</p>
+            <h2>1. The Short Version</h2>
             <ul>
-                <li>Record, store, or transmit your camera feed or any images of you</li>
-                <li>Send your body-pose or motion data anywhere - it is analysed on-device and discarded frame by frame</li>
-                <li>Create or require an account with us</li>
-                <li>Store your alarms, history, or progress on any server we control</li>
-                <li>Sell or share your personal information with third parties for marketing</li>
+                <li>We never record, store or receive your camera feed, images of you, or body-pose data</li>
+                <li>There is no account, and we don't ask for your name or email</li>
+                <li>There are no ads, and we don't track you across other apps or websites</li>
+                <li>We do collect usage events and crash reports, described in section 6</li>
+                <li>We do not sell your personal information</li>
             </ul>
 
-            <h2>2. Camera and Motion Processing</h2>
-            <p>Rep counting is the core of UpRep, and it is built to be private:</p>
+            <p>This policy describes version 4.0 and later. Section 7 explains what is different in earlier versions.</p>
+
+            <h2>2. Camera</h2>
             <ul>
-                <li>The camera is used only while an alarm's exercise challenge is active</li>
-                <li>Each frame is analysed in real time on your device using Apple's Vision framework and on-device pose detection</li>
-                <li>Frames are processed to detect a valid rep and then immediately discarded - no image, video, or pose data is ever saved or uploaded</li>
-                <li>The only thing kept is the rep count and completion result, stored locally as part of your progress history</li>
+                <li>The camera is used during an exercise challenge or a practice round</li>
+                <li>Each frame is analysed on your device with Apple's Vision framework, then discarded</li>
+                <li>No image, video or body-pose data is saved or uploaded</li>
+                <li>Only the result is kept, such as the exercise and the number of reps</li>
             </ul>
 
             <h2>3. Data Stored on Your Device</h2>
-            <p>All app data lives locally on your device:</p>
             <ul>
-                <li><strong>Wake-ups:</strong> Your alarm times, exercises, rep targets, routines, and repeat schedules</li>
-                <li><strong>Progress and history:</strong> Completed wake-ups, total reps, weekly activity, completion rate, and current and best streaks</li>
-                <li><strong>Settings:</strong> Difficulty preferences, onboarding and intro completion status, and notification preferences</li>
+                <li><strong>Alarms:</strong> times, exercises, rep targets, routines and repeat days</li>
+                <li><strong>History:</strong> wake-ups, reps and streaks</li>
+                <li><strong>Settings:</strong> your preferences, reminders and how many free wake-ups you have used</li>
             </ul>
+            <p>UpRep has no cloud sync. If you back up your device with iCloud or a computer, Apple's backup may include UpRep's data. You control that in your device settings.</p>
 
-            <h2>4. No Cloud Sync</h2>
-            <p>UpRep is device-local by design. It does not sync your alarms, history, or progress to iCloud or any other cloud service, so that data exists only on the iPhone where you use the app. Deleting the app is a clean reset.</p>
-
-            <h2>5. App Permissions</h2>
-            <p>UpRep may request the following permissions:</p>
+            <h2>4. Permissions</h2>
             <ul>
-                <li><strong>Camera (required):</strong> To count your reps during an exercise challenge. Frames are processed on-device and never uploaded. Without camera access, UpRep cannot verify reps.</li>
-                <li><strong>Notifications:</strong> Used together with alarms so a wake-up can reliably alert you. You control this in iOS Settings.</li>
-                <li><strong>App Tracking Transparency (ATT):</strong> Requested only if we serve ads to free-tier users. Declining means you may see less relevant ads; it does not affect any app functionality.</li>
+                <li><strong>Camera:</strong> to count your reps</li>
+                <li><strong>Alarms:</strong> so a wake-up can ring, even in Silent mode or Focus</li>
+                <li><strong>Notifications:</strong> for the "Still awake?" check, the bedtime reminder and occasional reminders to set a wake-up</li>
+                <li><strong>Apple Health (optional):</strong> to save finished wake-ups as workouts. See section 5</li>
             </ul>
+            <p>You can change these at any time in your device settings. UpRep does not ask for your location or for permission to track you.</p>
 
-            <h2>6. Advertising (Free Tier)</h2>
-            <p>Free users see advertisements. Ad providers may use your device's advertising identifier (IDFA) to serve ads only if you grant ATT permission. Ads never have access to your camera feed or motion data. Premium subscribers see no ads. Any third-party ad provider's data use is governed by its own privacy policy.</p>
+            <h2>5. Apple Health</h2>
+            <p>Saving to Apple Health is off until you turn it on. When it is on, UpRep writes each finished wake-up to Health as a workout. UpRep never reads your Health data, and data in Health is not sent to us or used for advertising. If you later delete UpRep, you can remove these workouts in the Health app.</p>
 
-            <h2>7. Analytics and Diagnostics</h2>
-            <p>To improve the app, UpRep may collect anonymous, aggregated analytics (for example, which exercises are used or how often the app is opened) and crash/diagnostic reports (device model, iOS version, and a stack trace). None of this includes your camera feed, images, or body-pose data. This data helps us fix bugs and improve reliability.</p>
-
-            <h2>8. In-App Purchases</h2>
-            <p>Premium subscriptions and the lifetime purchase are processed entirely by Apple via StoreKit. LynxApps never sees or stores your payment details. Purchases restore across your devices through your Apple Account, and subscriptions are managed in your Apple Account settings.</p>
-
-            <h2>9. Data Retention and Deletion</h2>
-            <p>Your data exists only on your device:</p>
+            <h2>6. Analytics and Crash Reports</h2>
+            <p>UpRep uses two Google services, Firebase Analytics and Firebase Crashlytics, to show us which features are used and what goes wrong. They receive:</p>
             <ul>
-                <li>Delete individual wake-ups or history entries in the app at any time</li>
-                <li>Delete the app from your iPhone to remove all locally stored UpRep data</li>
+                <li><strong>Usage events:</strong> for example, that an alarm was created, a challenge was finished or the Premium screen was opened, with details such as the exercise, the rep target and the repeat setting</li>
+                <li><strong>Purchase events:</strong> the product, price, currency and transaction number, and whether you have Premium. Never your payment details</li>
+                <li><strong>Device information:</strong> such as device model, system version, language and a random ID for this installation of the app</li>
+                <li><strong>General location:</strong> Google estimates your country or city from your IP address. UpRep never uses GPS or Location Services</li>
+                <li><strong>Crash reports:</strong> the state of the app and device when something failed</li>
+            </ul>
+            <p>These never include camera images, video or body-pose data. We don't link them to your name, and UpRep does not use your device's advertising ID. Google processes this data as described in <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a>. There is no switch for this in the app. Deleting UpRep stops it.</p>
+
+            <h2>7. Advertising and Tracking</h2>
+            <p><strong>Version 4.0 and later:</strong> UpRep shows no ads, contains no advertising services and does not track you.</p>
+            <p><strong>Version 3.0 and earlier:</strong> people without Premium may see ads from third-party ad providers. Those providers may use your device's advertising ID, only if you allow tracking when iOS asks. Ads never have access to your camera or movement. Update to the latest version to remove them.</p>
+
+            <h2>8. Purchases</h2>
+            <p>Apple handles all payments for UpRep Premium. We never see your card or billing details. Subscriptions are managed in your Apple Account settings.</p>
+
+            <h2>9. Keeping and Deleting Data</h2>
+            <ul>
+                <li>Delete an alarm in the app at any time</li>
+                <li>Delete the app to remove the data UpRep stored on your device</li>
+                <li>Analytics and crash data is kept by Google for a limited time and then deleted</li>
             </ul>
 
             <h2>10. Security</h2>
-            <p>UpRep relies on iOS's built-in security model:</p>
-            <ul>
-                <li>Local data is stored in the app sandbox, encrypted at rest by iOS data protection</li>
-                <li>Camera frames are never written to disk or transmitted</li>
-            </ul>
+            <p>UpRep's data is stored in the app's own protected area on your device, where other apps can't read it. Camera frames are never written to storage.</p>
 
             <h2>11. Children's Privacy</h2>
-            <p>UpRep is not directed to children under 13. We do not knowingly collect information from children under 13.</p>
+            <p>UpRep is not directed to children under 13, and we do not knowingly collect information from them.</p>
 
-            <h2>12. Your Rights (GDPR / CCPA)</h2>
-            <p>Because UpRep stores your personal data only on your device:</p>
-            <ul>
-                <li><strong>Access:</strong> All your data is visible within the app at any time</li>
-                <li><strong>Deletion:</strong> Delete records in-app or delete the app entirely</li>
-                <li><strong>No data sale:</strong> We do not sell personal data</li>
-                <li><strong>Opt-out:</strong> Decline ATT to limit ad tracking, and disable notifications any time in iOS Settings</li>
-            </ul>
+            <h2>12. Your Rights</h2>
+            <p>Depending on where you live, for example under GDPR or CCPA, you may have the right to access, delete or object to the use of your personal data. Your alarms and history are on your device, where you can see and delete them yourself. For anything else, email us. Because our analytics are not linked to your name, we may not be able to tell which records came from you.</p>
 
             <h2>13. Changes to This Policy</h2>
-            <p>We may update this policy from time to time. Material changes will be reflected in the "Last updated" date above. Continued use of the app constitutes acceptance of the revised policy.</p>
+            <p>We may update this policy from time to time. We will change the "Last updated" date above when we do.</p>
 
             <h2>14. Contact</h2>
-            <p>Privacy questions? Reach us at:</p>
-            <ul>
-                <li><strong>Email:</strong> <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a></li>
-                <li><strong>Response time:</strong> within 2-3 business days</li>
-            </ul>
-
-            <div class="callout callout-warn">
-                <p><strong>Privacy by design.</strong> UpRep watches you exercise so it can count your reps - and then forgets what it saw. The morning you had is yours alone.</p>
-            </div>
+            <p>Email <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a>. We usually reply within 2-3 business days.</p>
 
             <div class="doc-contact">
                 <h2>Questions about your privacy?</h2>
@@ -139,7 +133,7 @@
     <footer class="site-footer">
         <div class="container">
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
                 <span>
                     <a href="/uprep/">UpRep</a> &nbsp;&middot;&nbsp;
                     <a href="/uprep/terms/">Terms</a> &nbsp;&middot;&nbsp;
