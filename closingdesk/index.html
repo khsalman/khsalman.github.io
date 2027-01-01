@@ -4,193 +4,342 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Real Estate Commission Calculator and Deal Tracker | ClosingDesk</title>
-    <meta name="description" content="Real estate commission calculator and deal tracker for iPhone. Track closings, calculate commissions, log expenses and generate tax reports. Private on your device. Free to start.">
+    <meta name="description" content="See what you keep from every closing after your split, cap and fees. ClosingDesk tracks commissions, deals, mileage and taxes for real estate agents on iPhone and iPad.">
+    <!-- Open Graph -->
+    <meta property="og:title" content="ClosingDesk: know what you'll keep from every deal">
+    <meta property="og:description" content="Commissions, deals, mileage, expenses and taxes in one app for real estate agents. Free to start.">
+    <meta property="og:image" content="https://khsalman.github.io/closingdesk/og.jpg">
+    <meta property="og:url" content="https://khsalman.github.io/closingdesk/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://khsalman.github.io/closingdesk/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ClosingDesk Commission Tracker",
+      "alternateName": "ClosingDesk",
+      "operatingSystem": "iOS 18.0 or later, iPadOS 18.0 or later",
+      "applicationCategory": "BusinessApplication",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://khsalman.github.io/closingdesk/",
+      "image": "https://khsalman.github.io/closingdesk/icon.webp",
+      "description": "Commission tracker, deal pipeline, mileage log and tax planner for real estate agents on iPhone and iPad."
+    }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
     <link rel="stylesheet" href="/assets/css/lynx.css">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
+    <style>
+        /* The look of the app's App Store pictures: navy, gold and cream, with the app's own cards lifted off the phone. */
+        .cd { --navy:#12204a; --deep:#0d1838; --gold:#f4ba42; --goldink:#8f5b00; --cream:#fbf3de; --ink:#101b3d; --soft:#4b5573; --rule:#dfe3ee; --pale:#f1f3f8; background:#fff; color:var(--ink); font-size:18px; line-height:1.55; }
+        .cd h1,.cd h2,.cd h3 { color:inherit; text-wrap:balance; }
+        .cd h1,.cd h2 { font-weight:800; letter-spacing:-.045em; line-height:1.02; }
+        .cd h1 { font-size:clamp(2.9rem,1.5rem + 4.7vw,5.3rem); }
+        .cd h2 { font-size:clamp(2.2rem,1.5rem + 2.7vw,3.6rem); }
+        .cd h3 { font-size:23px; font-weight:700; letter-spacing:-.022em; line-height:1.25; }
+        .cd .sub { font-size:clamp(1.08rem,1rem + .35vw,1.25rem); line-height:1.55; max-width:33em; margin-top:22px; text-wrap:pretty; }
+        .cd .band { padding:clamp(72px,8.5vw,128px) 0; }
+        .night { color:#fff; background:radial-gradient(820px 720px at 78% 62%,#2c4d9c,transparent),linear-gradient(#101c40,#0d1838); }
+        .night :focus-visible { outline-color:var(--gold); }
+        .night .sub { color:#d5def5; }
+        .gold { background:linear-gradient(#f7c04c,#f1b136); } .gold .sub { color:#2b2a33; } .gold :focus-visible { outline-color:var(--navy); }
+        .cream { background:linear-gradient(#fdf7e8,#f6e8c4); } .cream .sub { color:#4a4636; }
+        .cd .em { color:var(--gold); } .cream .em { color:#9a6000; }
+        .cd .gold h2 { line-height:1.16; }
+        .gold .em { display:inline-block; background:var(--navy); color:var(--gold); border-radius:.22em; padding:.02em .2em .1em; margin-left:-.04em; }
+        .split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(40px,7vw,104px); align-items:center; }
+        .cd .btn { border-radius:14px; min-height:54px; font-weight:700; }
+        .b-gold { background:var(--gold); color:var(--ink); } .b-gold:hover { background:#ffcd66; color:var(--ink); }
+        .b-navy { background:var(--navy); color:#fff; } .b-navy:hover { background:#1e3470; color:#fff; }
+        .b-line { border:2px solid rgba(255,255,255,.42); color:#fff; } .b-line:hover { background:rgba(255,255,255,.12); color:#fff; }
+        .go { display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+        .facts { list-style:none; margin-top:30px; padding:0; } .facts li { padding:14px 0; border-top:1px solid var(--rule); } .facts li:last-child { border-bottom:1px solid var(--rule); }
+        .cream .facts li { border-color:#dccb9d; } .gold .facts li { border-color:rgba(18,32,74,.28); } .night .facts li { border-color:rgba(255,255,255,.24); }
+
+        /* Phones run off the bottom of their section, as they do in the App Store pictures */
+        .shot { display:block; width:100%; max-width:440px; height:auto; margin:0 auto; filter:drop-shadow(0 22px 34px rgba(6,12,34,.3)); }
+        .rise { padding-bottom:0 !important; overflow:hidden; } .rise .split { align-items:end; } .rise .text { align-self:center; padding-bottom:clamp(72px,8.5vw,128px); }
+
+        .hero-cd .split { grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); }
+        .hero-cd.band { padding-top:clamp(44px,5vw,72px); }
+        .who { display:flex; align-items:center; gap:15px; margin-bottom:32px; font-weight:700; line-height:1.3; } .who img { width:62px; height:62px; border-radius:15px; } .who span { display:block; font-weight:400; font-size:16px; color:#c3cfee; }
+        .note { margin-top:20px; font-size:16px; color:#c3cfee; }
+
+        /* Calculator */
+        .calc { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:clamp(28px,4.5vw,72px); margin-top:52px; align-items:start; }
+        .fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 20px; }
+        .fields .wide { grid-column:1/-1; }
+        .fields label { display:block; font-weight:600; font-size:16px; margin-bottom:8px; color:var(--ink); }
+        .fields .box { display:flex; align-items:center; border:1.5px solid #8a93ad; border-radius:14px; background:#fff; padding:0 16px; min-height:56px; color:var(--soft); }
+        .fields .box:focus-within { border-color:var(--navy); box-shadow:0 0 0 3px rgba(18,32,74,.16); }
+        #calc input,#calc input:hover,#calc input:focus { border:0; background:none; box-shadow:none; outline:0; }
+        #calc input { flex:1; min-width:0; width:100%; min-height:0; padding:12px 6px; font:600 19px/1.3 var(--font-sans); font-variant-numeric:tabular-nums; color:var(--ink); }
+        .fields small { display:block; margin-top:7px; font-size:15px; line-height:1.4; color:var(--soft); }
+        .result { background:linear-gradient(135deg,#20376f,#12204a 62%); color:#fff; border-radius:28px; padding:clamp(24px,3.4vw,40px); box-shadow:0 26px 50px -20px rgba(13,24,56,.55); }
+        .result .lab { color:#d5def5; } .result output { display:block; font-weight:800; font-size:clamp(2.9rem,1.9rem + 3.6vw,4.6rem); letter-spacing:-.04em; line-height:1.1; font-variant-numeric:tabular-nums; }
+        .bar { display:flex; gap:5px; height:16px; margin:20px 0 16px; } .bar i { display:block; border-radius:5px; min-width:0; flex:0 1 auto; transition:flex-grow .35s ease; } .bar .y { background:var(--gold); } .bar .b { background:#8394cb; } .bar .f { background:#dbe2f4; }
+        .key { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:16px; color:#e6ecfb; } .key span::before { content:""; display:inline-block; width:12px; height:12px; border-radius:4px; margin-right:8px; background:var(--c); }
+        .sum { margin:26px 0 0; border-top:1px solid rgba(255,255,255,.22); font-variant-numeric:tabular-nums; } .sum div { display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.14); } .sum dt { color:#c9d4f0; } .sum dd { margin:0; font-weight:600; }
+        .capline { margin-top:18px; color:var(--gold); font-weight:600; min-height:1.55em; }
+        .fine { margin-top:34px; font-size:16px; color:var(--soft); max-width:46em; }
+
+        /* Contract being read behind the phone */
+        .scan-scene { position:relative; padding-top:170px; max-width:480px; margin:0 auto; width:100%; }
+        .paper { position:absolute; top:0; left:10%; width:70%; height:300px; background:#fff; border-radius:8px; padding:34px 32px; transform:rotate(-5deg); box-shadow:0 14px 34px rgba(94,66,0,.2); font:15px/1.5 Georgia,serif; color:#1c1a14; overflow:hidden; }
+        .paper b { display:block; text-align:center; font-size:15px; letter-spacing:.03em; border-bottom:1px solid #77715f; padding-bottom:10px; margin-bottom:12px; } .paper span { display:block; margin-bottom:5px; }
+        .paper::after { content:""; position:absolute; left:0; right:0; top:128px; height:5px; background:var(--gold); box-shadow:0 0 22px 9px rgba(244,186,66,.5); }
+        .scan-scene .shot { position:relative; }
+        @media (prefers-reduced-motion:no-preference) { .paper::after { animation:read 5s ease-in-out infinite alternate; } @keyframes read { from { top:18px; } to { top:176px; } } }
+
+        .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+        .tile { border-radius:32px; overflow:hidden; padding:clamp(28px,4vw,56px) clamp(22px,4vw,56px) 0; display:flex; flex-direction:column; } .tile:not(.night),.plan:not(.night) { background:var(--pale); }
+        .tile h2 { font-size:clamp(1.9rem,1.4rem + 1.8vw,2.8rem); } .tile p { margin:16px 0 38px; max-width:28em; color:var(--soft); } .tile.night p { color:#d5def5; }
+        .tile .window { margin-top:auto; height:clamp(430px,44vw,600px); } .tile .shot { max-width:390px; }
+
+        .more { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 52px; margin-top:54px; } .more p { margin-top:8px; color:var(--soft); }
+        .tablet { display:block; width:100%; height:auto; filter:drop-shadow(0 22px 34px rgba(3,8,30,.4)); }
+        .pad .split { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+
+        .calm { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(40px,7vw,104px); } .calm h2 { font-size:clamp(1.9rem,1.4rem + 1.8vw,2.8rem); } .calm .sub { color:var(--soft); }
+        .plans { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:28px; margin-top:52px; }
+        .plan { border-radius:32px; padding:clamp(26px,3.6vw,48px); display:flex; flex-direction:column; align-items:flex-start; } .plan h3 { font-size:32px; } .plan > p { margin-top:8px; } .plan .facts { width:100%; margin:26px 0 34px; } .plan .facts li { padding:11px 0; } .plan .btn { margin-top:auto; } .plan:not(.night) .facts li { border-color:#cfd5e4; }
+        .prices { width:100%; margin-top:26px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } .prices div { background:rgba(255,255,255,.1); border-radius:16px; padding:18px; } .prices b { display:block; font-size:clamp(1.5rem,1.1rem + 1.1vw,2rem); letter-spacing:-.03em; line-height:1.15; } .prices span { font-size:16px; color:#d5def5; }
+        .ask { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:32px 72px; }
+        .qa { border-top:2px solid var(--ink); } .qa details { border-bottom:1px solid var(--rule); }
+        .qa summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; font-weight:700; font-size:19px; padding:21px 0; } .qa summary::-webkit-details-marker { display:none; }
+        .qa summary::after { content:"+"; font-size:26px; line-height:1; font-weight:400; } .qa details[open] summary::after { content:"\2212"; } .qa p { color:var(--soft); padding-bottom:24px; max-width:44em; }
+        .end .scan { display:flex; align-items:center; gap:18px; font-size:16px; color:#2b2a33; } .end .scan img { width:132px; height:132px; padding:10px; background:#fff; border-radius:16px; }
+        .end .row { display:flex; flex-wrap:wrap; align-items:center; gap:28px 48px; margin-top:38px; }
+
+        @media (max-width:920px) {
+            .split,.hero-cd .split,.pad .split,.calc,.calm,.plans,.ask { grid-template-columns:minmax(0,1fr); }
+            .rise .text { padding-bottom:0; order:-1; } .more { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .hero-cd .shot { max-width:400px; }
+        }
+        @media (max-width:640px) {
+            .cd { font-size:17px; } .pair,.more { grid-template-columns:minmax(0,1fr); } .more { gap:28px; } .go .btn,.plan .btn { width:100%; justify-content:center; }
+            .prices { grid-template-columns:minmax(0,1fr); gap:10px; } .prices div { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; }
+            .tile { border-radius:26px; } .scan-scene { padding-top:140px; } .paper { padding:24px 22px; font-size:13px; } .paper b { font-size:13px; }
+        }
+        @media (max-width:420px) { .fields { grid-template-columns:minmax(0,1fr); } }
+    </style>
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
             <a href="/" class="brand"><img src="/svg/lynxapp-logo.png" alt="LynxApps"></a>
-            <button class="nav-toggle" aria-label="Menu">☰</button>
+            <button class="nav-toggle" aria-label="Menu">&#9776;</button>
             <nav class="nav">
-                <a href="/" class="muted">← All apps</a>
+                <a href="/" class="muted">&#8592; All apps</a>
+                <a href="#calculator">Calculator</a>
                 <a href="#features">Features</a>
                 <a href="#pricing">Pricing</a>
                 <a href="/closingdesk/support/">Support</a>
-                <a href="/closingdesk/support/" class="nav-cta">Support</a>
+                <a href="https://apps.apple.com/us/app/closingdesk-commission-tracker/id6787710712" class="nav-cta">Download</a>
             </nav>
         </div>
     </header>
 
+    <main class="cd">
+
     <!-- Hero -->
-    <section id="main" class="hero">
-        <div class="container hero-grid">
-            <div>
-                <span class="eyebrow"><span aria-hidden="true">🏡</span>Real estate commission tracker</span>
-                <h1>Your deal pipeline. Your commissions. <span class="gradient-text">All in one place.</span></h1>
-                <p class="lead">ClosingDesk gives independent real estate agents a complete view of their business - track deals from lead to close, calculate commissions automatically, log expenses and mileage, and export branded tax reports at year-end.</p>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/closingdesk-real-estate-crm/id6787710712" class="btn btn-white">Download on App Store</a>
-                    <a href="/closingdesk/support/" class="btn btn-ghost">Support</a>
+    <section id="main" class="band night hero-cd rise">
+        <div class="container split">
+            <div class="text">
+                <div class="who"><img src="/closingdesk/icon.webp" width="384" height="384" alt=""><div>ClosingDesk<span>For real estate agents</span></div></div>
+                <h1>Know what you&rsquo;ll <span class="em">keep</span> from every deal</h1>
+                <p class="sub">ClosingDesk works out your commission after your split, broker cap and fees. It also keeps your deals, mileage, expenses and tax estimates in one place.</p>
+                <div class="go">
+                    <a href="https://apps.apple.com/us/app/closingdesk-commission-tracker/id6787710712" class="btn b-gold">Download on the App Store</a>
+                    <a href="#calculator" class="btn b-line">Try the calculator</a>
                 </div>
-                <div class="hero-meta">
-                    <div><div class="m-val gradient-text">Auto</div><div class="m-lbl">Commission calc</div></div>
-                    <div><div class="m-val gradient-text">iCloud</div><div class="m-lbl">Optional sync</div></div>
-                    <div><div class="m-val gradient-text">Free</div><div class="m-lbl">to get started</div></div>
-                </div>
+                <p class="note">Free to start, with no account to create. For iPhone and iPad with iOS 18 or later.</p>
             </div>
-            <div class="hero-visual">
-                <div class="device">
-                    <div class="device-screen">
-                        <div class="d-icon">🏡</div>
-                        <div class="d-title">ClosingDesk</div>
-                        <div class="d-sub">Commission & deal tracker</div>
-                    </div>
-                    <div class="device-float f1"><span class="dot">📊</span> $87,500 YTD net</div>
-                    <div class="device-float f2"><span class="dot">🏠</span> 6 active deals</div>
-                </div>
-            </div>
+            <img class="shot" src="/closingdesk/screens/keep.webp" width="840" height="1450" fetchpriority="high" alt="A deal in ClosingDesk: a $735,000 sale where the agent keeps $16,250 after the broker split, transaction fee and insurance">
         </div>
     </section>
 
-    <!-- Features -->
-    <section class="section" id="features">
+    <!-- Calculator -->
+    <section class="band" id="calculator">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Features</span>
-                <h2>Everything an independent agent needs</h2>
-                <p>Built for 1099 agents who track their own business - no spreadsheets, no guesswork.</p>
+            <h2>Work out your next closing</h2>
+            <p class="sub" style="color:var(--soft)">Put in your own numbers. This is the same percentage calculation the app does for each deal.</p>
+            <div class="calc">
+                <form class="fields" id="calc" autocomplete="off">
+                    <div class="wide"><label for="c-price">Sale price</label><div class="box">$<input id="c-price" inputmode="decimal" value="735,000"></div></div>
+                    <div><label for="c-rate">Commission</label><div class="box"><input id="c-rate" inputmode="decimal" value="2.5">%</div></div>
+                    <div><label for="c-split">Your split</label><div class="box"><input id="c-split" inputmode="decimal" value="80">%</div></div>
+                    <div><label for="c-cap">Left until you cap</label><div class="box">$<input id="c-cap" inputmode="decimal" value="1,580" aria-describedby="c-cap-h"></div><small id="c-cap-h">Leave empty if you have no cap</small></div>
+                    <div><label for="c-fees">Fees and referrals</label><div class="box">$<input id="c-fees" inputmode="decimal" value="545"></div></div>
+                </form>
+                <div class="result">
+                    <div class="lab">You keep</div>
+                    <output id="r-keep" for="c-price c-rate c-split c-cap c-fees">$16,250</output>
+                    <div class="bar" aria-hidden="true"><i class="y" id="b-y" style="flex-grow:88.4"></i><i class="b" id="b-b" style="flex-grow:8.6"></i><i class="f" id="b-f" style="flex-grow:3"></i></div>
+                    <div class="key"><span style="--c:#f4ba42">You <b id="p-y">88%</b></span><span style="--c:#8394cb">Broker <b id="p-b">9%</b></span><span style="--c:#dbe2f4">Fees <b id="p-f">3%</b></span></div>
+                    <dl class="sum">
+                        <div><dt>Gross commission</dt><dd id="r-gross">$18,375</dd></div>
+                        <div><dt>Broker&rsquo;s share</dt><dd id="r-broker">&minus;$1,580</dd></div>
+                        <div><dt>Fees and referrals</dt><dd id="r-fees">&minus;$545</dd></div>
+                    </dl>
+                    <p class="capline" id="r-cap">Your cap saves you $2,095 on this deal</p>
+                </div>
             </div>
-            <div class="grid grid-3">
-                <div class="feature reveal"><div class="f-icon">🗂️</div><h3>Deal pipeline</h3><p>Kanban board with drag-and-drop stages: Lead, Under Contract, Pending, and Closed. Full deal detail with commission auto-calculation on every edit.</p></div>
-                <div class="feature reveal"><div class="f-icon">💰</div><h3>Commission calculator</h3><p>Enter sale price, gross commission rate, and agent split - ClosingDesk instantly calculates your net payout. Mark commissions received with a date.</p></div>
-                <div class="feature reveal"><div class="f-icon">🧾</div><h3>Expense tracking</h3><p>Log business expenses by category with receipt photos. Monthly breakdown charts keep your deductions organized all year long.</p></div>
-                <div class="feature reveal"><div class="f-icon">🚗</div><h3>Mileage deduction</h3><p>Track business mileage trips and calculate IRS deductions automatically using the standard mileage rate. Included in your tax summary.</p></div>
-                <div class="feature reveal"><div class="f-icon">📄</div><h3>Tax reports</h3><p>Generate branded PDF and CSV reports - tax summary, commission breakdown, expense report. Export via share sheet in seconds.</p></div>
-                <div class="feature reveal"><div class="f-icon">📱</div><h3>Widgets & app lock</h3><p>Home Screen and Lock Screen widgets show YTD income and goal progress. Face ID / Touch ID app lock keeps your financials private.</p></div>
+            <p class="fine">Nothing you type here leaves this page. An estimate for planning, before taxes. In the app you can also use flat fee and tiered commissions, and ClosingDesk keeps track of your cap through the year.</p>
+        </div>
+    </section>
+
+    <!-- Contract scan -->
+    <section class="band cream rise" id="features">
+        <div class="container split">
+            <div class="text">
+                <h2><span class="em">Scan a contract</span> to start a deal</h2>
+                <p class="sub">Take a photo or pick a PDF. ClosingDesk fills in the address, price, names and dates it can read clearly. You check them and save.</p>
+                <ul class="facts"><li>Contract deadlines go onto the deal&rsquo;s checklist</li><li>Anything unclear is left empty, never guessed</li><li>Contracts are read on your device, and the pages aren&rsquo;t kept</li></ul>
+            </div>
+            <div class="scan-scene">
+                <div class="paper" aria-hidden="true"><b>RESIDENTIAL PURCHASE AGREEMENT</b><span>Property: 2316 Juniper Hill Rd</span><span>Buyer: Emily Carter</span><span>Seller: Daniel Brooks</span><span>Purchase price: $612,000</span></div>
+                <img class="shot" src="/closingdesk/screens/scan.webp" width="840" height="1288" loading="lazy" alt="New Deal form after a scan, with the address 2316 Juniper Hill Rd and the client Emily Carter filled in">
             </div>
         </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section" id="how">
+    <!-- Today and commissions -->
+    <section class="band">
+        <div class="container pair">
+            <div class="tile night">
+                <h2>See what needs you <span class="em">today</span></h2>
+                <p>The app opens with your most urgent deadline, follow-up or payment. Reminders cover due dates and client follow-ups.</p>
+                <div class="window"><img class="shot" src="/closingdesk/screens/today.webp" width="840" height="1564" loading="lazy" alt="Needs you today: a closing tomorrow worth $7,375, followed by two checklist steps"></div>
+            </div>
+            <div class="tile">
+                <h2>Track every commission</h2>
+                <p>See what has been paid and what is still on its way. When money arrives, the app suggests how much to set aside for tax.</p>
+                <div class="window"><img class="shot" src="/closingdesk/screens/commissions.webp" width="840" height="1564" loading="lazy" alt="Commissions screen: $85,745 received and $145,635 pending, with a list of deals"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mileage -->
+    <section class="band gold rise">
+        <div class="container split">
+            <img class="shot" src="/closingdesk/screens/mileage.webp" width="840" height="1564" loading="lazy" alt="A trip being tracked at 12.3 miles, worth $9.35, above the year's expenses by category">
+            <div class="text">
+                <h2>Track mileage with <span class="em">one tap</span></h2>
+                <p class="sub">Tap Start when you drive and Stop when you arrive. You can stop from the Lock Screen, or ask Siri to do both.</p>
+                <ul class="facts"><li>Your route is never saved, only the miles</li><li>Each trip shows its value at the standard mileage rate</li><li>Snap a receipt, and the amount, merchant and date fill in</li><li>Expenses by category, ready for your accountant</li></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Taxes -->
+    <section class="band cream rise">
+        <div class="container split">
+            <div class="text">
+                <h2>Plan for <span class="em">quarterly taxes</span></h2>
+                <p class="sub">See an estimate for each federal payment and the day it is due, based on the commissions you have received and the costs you logged.</p>
+                <ul class="facts"><li>IRS figures for 2025, 2026 and 2027</li><li>Mileage and expense deductions added up for you</li><li>PDF and CSV reports for your accountant, with Pro</li></ul>
+                <p style="margin-top:22px;font-size:16px;color:#4a4636">Estimates for planning, not tax advice. State tax and credits are not included.</p>
+            </div>
+            <img class="shot" src="/closingdesk/screens/tax.webp" width="840" height="1564" loading="lazy" alt="Estimated tax for 2027: $4,097 per quarter, with the next payment due June 15">
+        </div>
+    </section>
+
+    <!-- Clients -->
+    <section class="band rise">
+        <div class="container split">
+            <img class="shot" src="/closingdesk/screens/clients.webp" width="840" height="1564" loading="lazy" alt="Client profile for Marcus Webb, a repeat client with 3 deals and a follow-up in two days">
+            <div class="text">
+                <h2>Remember every client</h2>
+                <p class="sub" style="color:var(--soft)">Keep notes, tags, birthdays and follow-up dates together with each client&rsquo;s deals. Add people straight from your contacts.</p>
+                <ul class="facts"><li>Deal history and lifetime value for each client</li><li>Referral partners, and the fees you owe them</li><li>The lead sources that bring in the most income</li></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- iPad and the rest -->
+    <section class="band night pad rise">
+        <div class="container split">
+            <div class="text">
+                <h2>Room to spread out on iPad</h2>
+                <p class="sub">Your pipeline on one side and the deal on the other. Turn on iCloud Sync with Pro, and your iPhone and iPad stay the same.</p>
+            </div>
+            <img class="tablet" src="/closingdesk/screens/ipad.webp" width="1300" height="936" loading="lazy" alt="ClosingDesk on iPad with the list of deals beside an open deal">
+        </div>
+    </section>
+    <section class="band">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">How it works</span>
-                <h2>Simple workflow for busy agents</h2>
-            </div>
-            <div class="steps">
-                <div class="step reveal"><h3>Add your deals</h3><p>Create a deal from your pipeline. Enter the property, client, list price, sale price, commission rate, and your split - ClosingDesk does the math.</p></div>
-                <div class="step reveal"><h3>Track expenses & mileage</h3><p>Log every business expense and mileage trip as they happen. Attach receipt photos so you never lose a deduction.</p></div>
-                <div class="step reveal"><h3>Export at tax time</h3><p>Generate a branded PDF tax summary covering gross income, net commissions, deductible expenses, mileage, and estimated taxable income.</p></div>
+            <h2>Made for the way agents work</h2>
+            <div class="more">
+                <div><h3>Visual pipeline</h3><p>Drag deals from lead to closed, switch to a list, or see closings on a calendar.</p></div>
+                <div><h3>Checklists with due dates</h3><p>Steps for buyers, sellers and dual agency. Change the templates to match your process.</p></div>
+                <div><h3>Closing countdown</h3><p>Follow the days to closing on your Lock Screen and in the Dynamic Island.</p></div>
+                <div><h3>Widgets and Apple Watch</h3><p>Your income and goal at a glance. Home Screen and Lock Screen widgets come with Pro.</p></div>
+                <div><h3>Siri and search</h3><p>Add a deal, log an expense or check your income by voice, and find deals in Spotlight.</p></div>
+                <div><h3>Five languages</h3><p>English, Spanish, Portuguese, French and Japanese. Switch at any time in Settings.</p></div>
             </div>
         </div>
     </section>
 
-    <!-- Specs -->
-    <section class="section-sm">
+    <!-- Trust -->
+    <section class="band" style="background:var(--pale)">
+        <div class="container calm">
+            <div><h2>Your records stay with you</h2><p class="sub">Deals, clients and receipts are kept on your device, or in your own iCloud if you turn on sync. They are never stored on our servers. The <a href="/closingdesk/privacy/">privacy policy</a> explains the usage and crash reports we do collect.</p></div>
+            <div><h2>Backups are free for everyone</h2><p class="sub">Save your records and receipt photos in one file whenever you like. Restoring only adds what is missing, so it never replaces or deletes what is already in the app.</p></div>
+        </div>
+    </section>
+
+    <!-- Plans -->
+    <section class="band" id="pricing">
         <div class="container">
-            <div class="stats reveal">
-                <div class="stat"><div class="s-val gradient-text">iOS 26+</div><div class="s-lbl">Compatibility</div></div>
-                <div class="stat"><div class="s-val gradient-text">SwiftData</div><div class="s-lbl">Local storage</div></div>
-                <div class="stat"><div class="s-val gradient-text">CloudKit</div><div class="s-lbl">iCloud sync</div></div>
-                <div class="stat"><div class="s-val gradient-text">PDFKit</div><div class="s-lbl">Branded reports</div></div>
+            <h2>Start free, upgrade when you need more</h2>
+            <div class="plans">
+                <div class="plan">
+                    <h3>Free</h3><p>Try it with your own deals.</p>
+                    <ul class="facts"><li>3 deals in total</li><li>10 expenses a month</li><li>5 tracked drives a month, and unlimited trips typed by hand</li><li>Commission, cap and tax estimates</li><li>Report previews</li><li>Backup and restore</li></ul>
+                    <a href="https://apps.apple.com/us/app/closingdesk-commission-tracker/id6787710712" class="btn b-navy">Download free</a>
+                </div>
+                <div class="plan night">
+                    <h3>Pro</h3><p>Everything in Free, without the limits.</p>
+                    <div class="prices"><div><b>$4.99</b><span>a month</span></div><div><b>$49.99</b><span>a year</span></div><div><b>$99.99</b><span>once, for lifetime</span></div></div>
+                    <ul class="facts"><li>Unlimited deals, expenses and tracked drives</li><li>iCloud Sync between your devices</li><li>PDF and CSV exports</li><li>Home Screen and Lock Screen widgets</li></ul>
+                    <a href="https://apps.apple.com/us/app/closingdesk-commission-tracker/id6787710712" class="btn b-gold">Get ClosingDesk</a>
+                </div>
+            </div>
+            <p class="fine">US prices. The app shows the price in your currency before you buy. Monthly and yearly plans renew automatically unless you cancel at least 24 hours before the period ends.</p>
+        </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="band" style="background:var(--pale)">
+        <div class="container ask">
+            <div><h2>Questions</h2><p class="sub"><a href="/closingdesk/support/">More answers in Support</a></p></div>
+            <div class="qa">
+                <details><summary>How is my commission calculated?</summary><p>The sale price times your commission rate gives the gross commission. ClosingDesk takes off your broker&rsquo;s share, which stops once you reach your yearly cap, and then any referral fee and deal fees. Flat fee and tiered commissions work too.</p></details>
+                <details><summary>Do I need an account?</summary><p>No. Download the app and add your first deal. There is nothing to sign up for.</p></details>
+                <details><summary>Does deleting a deal free up a place in the free plan?</summary><p>No. The free plan covers 3 deals in total, so a deleted deal still counts.</p></details>
+                <details><summary>Does mileage tracking follow me all day?</summary><p>No. Location is used only while a trip you started is running. ClosingDesk saves the miles and the date, and never your route.</p></details>
+                <details><summary>Is there a version for Android?</summary><p>Not yet. <a href="/closingdesk-android/">ClosingDesk for Android</a> is under development.</p></details>
             </div>
         </div>
     </section>
 
-    <!-- Pricing -->
-    <section class="section" id="pricing">
+    <!-- End -->
+    <section class="band gold end" id="download">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Pricing</span>
-                <h2>Start free. Upgrade when you're ready.</h2>
-                <p>Core tracking is free. Pro unlocks unlimited deals, iCloud sync, widgets, and full export.</p>
-            </div>
-
-            <div class="pricing">
-                <div class="pricing-card reveal">
-                    <h3>Free</h3>
-                    <div class="price">$0</div>
-                    <p class="price-desc">Forever</p>
-                    <ul class="feat">
-                        <li>Up to 3 active deals</li>
-                        <li>Commission calculator</li>
-                        <li>10 expenses/month</li>
-                        <li>Report previews</li>
-                        <li>No iCloud sync</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/closingdesk-real-estate-crm/id6787710712" class="btn btn-ghost">Get on App Store</a>
-                </div>
-
-                <div class="pricing-card featured reveal">
-                    <span class="tag-pop">Popular</span>
-                    <h3>Pro Monthly</h3>
-                    <div class="price">$12.99</div>
-                    <p class="price-desc">/month, auto-renews</p>
-                    <ul class="feat">
-                        <li>Unlimited deals</li>
-                        <li>Unlimited expenses</li>
-                        <li>iCloud sync</li>
-                        <li>PDF &amp; CSV export</li>
-                        <li>Home Screen widgets</li>
-                        <li>Priority support</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/closingdesk-real-estate-crm/id6787710712" class="btn btn-primary">Get on App Store</a>
-                </div>
-
-                <div class="pricing-card reveal">
-                    <h3>Pro Yearly</h3>
-                    <div class="price">$99.99</div>
-                    <p class="price-desc">/year, auto-renews</p>
-                    <ul class="feat">
-                        <li>Everything in Monthly</li>
-                        <li>Save $55.89/year</li>
-                        <li>CSV data backup</li>
-                        <li>Priority support</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/closingdesk-real-estate-crm/id6787710712" class="btn btn-ghost">Get on App Store</a>
-                </div>
-
-                <div class="pricing-card reveal">
-                    <h3>Pro Lifetime</h3>
-                    <div class="price">$249.99</div>
-                    <p class="price-desc">One-time purchase</p>
-                    <ul class="feat">
-                        <li>All Pro features forever</li>
-                        <li>No subscription</li>
-                        <li>Permanent access</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/closingdesk-real-estate-crm/id6787710712" class="btn btn-ghost">Get on App Store</a>
-                </div>
+            <h2>Put your next closing in&nbsp;ClosingDesk</h2>
+            <p class="sub">Your first three deals are free.</p>
+            <div class="row">
+                <a href="https://apps.apple.com/us/app/closingdesk-commission-tracker/id6787710712" class="btn b-navy">Download on the App Store</a>
+                <div class="scan"><img src="/closingdesk/appstore-qr.svg" width="132" height="132" loading="lazy" alt="QR code for ClosingDesk on the App Store">Or scan with your iPhone camera</div>
             </div>
         </div>
     </section>
+    </main>
 
-    <!-- CTA -->
-    <section class="cta">
-        <div class="container">
-            <div class="cta-content reveal">
-                <h2>Available now on the App Store</h2>
-                <p>Download ClosingDesk free and track every deal, commission, and deduction in one place.</p>
-                <div style="display:flex;justify-content:center;margin:8px 0 28px;">
-                    <div class="qr">
-                        <img src="/closingdesk/appstore-qr.svg" alt="Scan to download ClosingDesk on the App Store">
-                        <span>Scan with your iPhone camera</span>
-                    </div>
-                </div>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/closingdesk-real-estate-crm/id6787710712" class="btn btn-white">Download on App Store</a>
-                    <a href="/closingdesk/support/" class="btn btn-on-dark">Visit support</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-top">
@@ -200,7 +349,7 @@
                 </div>
                 <div class="footer-col">
                     <h4>ClosingDesk</h4>
-                    <a href="/closingdesk/">App</a>
+                    <a href="/closingdesk/">Overview</a>
                     <a href="/closingdesk/guides/real-estate-commission-tracking/">Commission tracking guide</a>
                     <a href="/closingdesk/support/">Support</a>
                     <a href="/closingdesk/privacy/">Privacy</a>
@@ -209,7 +358,7 @@
                 <div class="footer-col">
                     <h4>Apps</h4>
                     <a href="/">All apps</a>
-                    <a href="/duplicate-photo-finder/">Photo Cleaner</a>
+                    <a href="/renewaldesk/">RenewalDesk</a>
                     <a href="/receipt-digitizer/">Receipt Digitizer</a>
                     <a href="/inspectkit/">InspectKit</a>
                 </div>
@@ -220,16 +369,53 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
-                <span>
-                    <a href="/closingdesk/">ClosingDesk</a> &nbsp;·&nbsp;
-                    <a href="/closingdesk/privacy/">Privacy</a> &nbsp;·&nbsp;
-                    <a href="/closingdesk/support/">Support</a>
-                </span>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
+                <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a>
             </div>
         </div>
     </footer>
 
     <script src="/assets/js/lynx.js"></script>
+    <script>
+    /* Same order as the app: gross, broker's share limited by the cap, then fees. */
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        function num(id, max) {
+            var v = parseFloat($(id).value.replace(/[^0-9.]/g, ''));
+            return isFinite(v) ? Math.min(v, max) : 0;
+        }
+        function usd(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+        function less(v) { return Math.round(v) ? '\u2212' + usd(v) : '$0'; }
+        function update() {
+            var gross = num('c-price', 1e9) * num('c-rate', 100) / 100;
+            var full = gross * (1 - num('c-split', 100) / 100);
+            var hasCap = /[0-9]/.test($('c-cap').value);
+            var broker = hasCap ? Math.min(full, num('c-cap', 1e9)) : full;
+            var fees = num('c-fees', 1e9);
+            var keep = gross - broker - fees;
+            $('r-keep').textContent = (keep < -0.5 ? '\u2212' : '') + usd(Math.abs(keep));
+            $('r-gross').textContent = usd(gross);
+            $('r-broker').textContent = less(broker);
+            $('r-fees').textContent = less(fees);
+            var parts = { y: Math.max(keep, 0), b: broker, f: fees }, total = parts.y + parts.b + parts.f;
+            Object.keys(parts).forEach(function (k) {
+                var share = total ? parts[k] / total * 100 : 0;
+                $('b-' + k).style.flexGrow = share;
+                $('b-' + k).style.display = share ? '' : 'none';
+                $('p-' + k).textContent = Math.round(share) + '%';
+            });
+            var saved = full - broker;
+            $('r-cap').textContent = saved >= 0.5 ? 'Your cap saves you ' + usd(saved) + ' on this deal' : '';
+        }
+        $('calc').addEventListener('input', update);
+        $('calc').addEventListener('submit', function (e) { e.preventDefault(); });
+        ['c-price', 'c-cap', 'c-fees'].forEach(function (id) {
+            $(id).addEventListener('blur', function () {
+                if (/[0-9]/.test(this.value)) this.value = num(id, 1e9).toLocaleString('en-US');
+            });
+        });
+        update();
+    })();
+    </script>
 </body>
 </html>

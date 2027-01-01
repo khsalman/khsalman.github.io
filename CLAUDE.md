@@ -36,7 +36,7 @@ The skip link targets `#main`: use `<main id="main">` when the page has one. Lan
 | `honestfast` | Honest Fast | ✅ Live | https://apps.apple.com/us/app/honest-fast-track-your-fasts/id6786001645 |
 | `homelogbook` | Home Logbook | ✅ Live | https://apps.apple.com/us/app/home-logbook/id6786788852 |
 | `renewaldesk` | RenewalDesk | ✅ Live | https://apps.apple.com/pk/app/renewaldesk/id6787748262 |
-| `closingdesk` | ClosingDesk | ✅ Live | https://apps.apple.com/pk/app/closingdesk/id6787710712 |
+| `closingdesk` | ClosingDesk (ClosingDesk Commission Tracker on the App Store) | ✅ Live | https://apps.apple.com/us/app/closingdesk-commission-tracker/id6787710712 |
 | `zakatbook` | Zakat Book | ✅ Live | https://apps.apple.com/us/app/zakat-book/id6789597763 |
 | `pillvault` | PillVault | ✅ Live | https://apps.apple.com/us/app/pillvault/id6773266360 |
 | `microhabit-physics` | MicroHabit Physics | ✅ Live | https://apps.apple.com/us/app/microhabit-physics/id6779247649 |
@@ -109,6 +109,14 @@ Homepage privacy copy must match the apps' privacy pages: some apps sync to iClo
 ## Photo Cleaner (`duplicate-photo-finder/`)
 
 The slug stays `duplicate-photo-finder`: the app and its App Store listing link to it. The landing page uses the look of the App Store screenshots: night blue, amber, Gabarito headlines (self-hosted in `fonts/`) and a kept print with its copies stacked behind. `screens/` and `prints/` are cut from `AppStoreScreenshots/raw/` and `AppStoreScreenshots/source/prints/` in the MediaDuplicate repo. Never write a price for this app: they are set in the App Store. The free limits (50 photo groups, 10 video groups) and the Pro-only cleanup tools come from Remote Config, so update the pages if those values change.
+
+## ClosingDesk (`closingdesk/`)
+
+The landing page uses the look of the 7.0 App Store pictures: navy, gold and cream, with the app's cards lifted off the phone. `screens/` are cut from `AppStore/7.0-iPhone/` and `AppStore/7.0-iPad/` in the ClosingDesk repo, and `icon.webp` is drawn from its `AppIcon.icon`. `app-icon.jpg` and `assets/home/icon-closingdesk-android.webp` are the older icon that the Android pages still use: do not delete them.
+
+The calculator on the landing page follows the app's order: gross commission, broker's share limited by what is left of the cap, then fees. Keep it in step with `DealMoney` and `BrokerCap` in the app.
+
+Prices appear only in the landing page's `#pricing` section. They are the live US App Store prices, checked on January 1, 2027. The app repo's `Products.storekit` and `CLAUDE.md` hold different test prices, so check the App Store page, not the repo. The privacy page follows `docs/privacy-policy-7.0.md` in the app repo.
 
 ## Adding a new app
 
