@@ -46,7 +46,7 @@ The skip link targets `#main`: use `<main id="main">` when the page has one. Lan
 | `halalcheck` | HalalCheck | 🔧 Under Development | — |
 | `furivio` | Furivio | 🔧 Under Development | — |
 | `uprep` | UpRep | ✅ Live | https://apps.apple.com/app/id6812702313 |
-| `chattale` | ChatTale: Chat Wrapped | ✅ Live | https://apps.apple.com/us/app/chattale-chat-wrapped/id6813243920 |
+| `chattale` | ChatTale (ChatTale: Chat Wrapped & Stats on the App Store from 3.0) | ✅ Live | https://apps.apple.com/app/id6813243920 |
 | `zakatbook-android` | Zakat Book for Android | 🔧 Under Development | — |
 | `inspectkit-android` | InspectKit for Android | 🔧 Under Development | — |
 | `reefdose-android` | ReefDose for Android | 🔧 Under Development | — |
@@ -85,7 +85,7 @@ Each app gets a `data-theme="<key>"` attribute on `<html>`, which maps to CSS va
 [data-theme="propertynest"] { --g1:#15233F; --g2:#1C6B50; --accent:#1C6B50; --accent-soft:#EDF5F1; --accent-border:#C3DDD1; }
 [data-theme="halalcheck"]   { --g1:#14532d; --g2:#16a34a; --accent:#15803d; --accent-soft:#f0fdf4; --accent-border:#bbf7d0; }
 [data-theme="uprep"]        { --g1:#0c2a44; --g2:#2dd4bf; --accent:#0f766e; --accent-soft:#f0fdfa; --accent-border:#99f6e4; }
-[data-theme="chattale"]     { --g1:#7c3aed; --g2:#ec4899; --accent:#9333ea; --accent-soft:#faf5ff; --accent-border:#f0d0fe; }
+[data-theme="chattale"]     { --g1:#2F4BFF; --g2:#2F4BFF; --accent:#2F4BFF; --accent-soft:#EEF0FF; --accent-border:#C5CDFF; }
 [data-theme="furivio"]      { --g1:#e11d48; --g2:#f59e0b; --accent:#e11d48; --accent-soft:#fff1f2; --accent-border:#fecdd3; --accent-text:#9f1239; }
 [data-theme="pillvault-android"] { --g1:#0ea5e9; --g2:#14b8a6; --accent:#0d9488; --accent-soft:#ecfeff; --accent-border:#cffafe; }
 [data-theme="receipt-android"] { --g1:#0F5B4C; --g2:#1f8a74; --accent:#0F5B4C; --accent-soft:#ecf6f3; --accent-border:#b9ddd3; }
@@ -129,6 +129,14 @@ Prices appear only in the landing page's `#pricing` section. They are the live U
 All UpRep pages load `uprep/up.css` after `lynx.css` (`<body class="up">`). The look follows the 4.0 App Store screenshots: teal morning sky, night hills, orange for the alarm. `art/` holds the 3D characters and clock, and `screens/` holds captures, both from `docs/app-store-screenshots/` in the UpRep repo. `icon.webp` is the 4.0 icon.
 
 Use the region-free App Store link (`apps.apple.com/app/id6812702313`), which opens each visitor's own store. Don't write prices. The pages describe 4.0: 3 free completed wake-ups for new users, push-ups and squats still free for people who used an earlier version, no ads. The privacy policy and terms keep a note about ads in 3.0 and earlier: leave it while people may still use that version. The app sends Firebase Analytics events and crash reports, so never claim "no data collection".
+
+## ChatTale (`chattale/`)
+
+All ChatTale pages load `chattale/ct.css` after `lynx.css` (`<body class="ct">`). The look follows the 3.0 App Store screenshots: flat poster colours, no gradients or shadows, compressed black headlines (Anton) and speech bubbles with one tight corner. "You" is always persimmon and the other person cobalt. `screens/` comes from `AppStore/source/screens/` and `icon.webp` from the app icon in the ChatTale repo, so replace them from there when the app changes. In `talked-more.webp` the two small bubbles are painted out, because the page draws larger ones over the phone.
+
+The pages describe 3.0: one free story with everything open, 3 questions per chat, no ads. They also say what differs in 2.0 (ads, locked cards). Keep those notes, above all in the privacy policy, while people may still use 2.0. Limits are in `FreeTier` in the ChatTale repo. Don't write prices.
+
+Messages are saved on the device (left out of backups), so never say that only results are saved. The app sends Firebase Analytics events and crash reports, so never claim "no data collection". Use the region-free App Store link (`apps.apple.com/app/id6813243920`).
 
 ## Adding a new app
 

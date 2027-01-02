@@ -1,0 +1,175 @@
+/* ChatTale pages only. Loaded after /assets/css/lynx.css.
+   Same world as the 3.0 app and App Store screenshots: flat poster colours and speech bubbles.
+   "You" is always persimmon, the other person cobalt, and ink is where they overlap. */
+:root[data-theme="chattale"] {
+    --butter: #FFD25A; --persimmon: #FF5A36; --cobalt: #2F4BFF; --pink: #FFA6C9; --forest: #0B5D4B;
+    --ink: #16123D; --ink-2: #3F3B5E; --muted: #5E5B78; --line: #E0DFEA; --line-strong: #C9C7D8;
+    --bg: #fff; --bg-2: #F3F3F8; --accent-text: #2038D6;
+    --poster: 'Anton', 'Arial Narrow', Impact, sans-serif;
+}
+.ct .site-header { background: #16123D; }
+.ct .nav .nav-cta, .ct .nav .nav-cta:hover { background: var(--butter); color: var(--ink); box-shadow: none; }
+.ct h1, .ct h2, .ct-num { font-family: var(--poster); font-weight: 400; letter-spacing: 0; line-height: 1.06; }
+.ct h3 { font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; }
+.ct-btn { background: var(--ink); color: #fff; }
+.ct-btn:hover { background: #2A2463; color: #fff; }
+.ct-btn-line { border: 2px solid var(--ink); color: var(--ink); }
+.ct-btn-line:hover { background: var(--ink); color: #fff; }
+
+/* Phone frame around a real capture */
+.ct-ph { position: relative; width: 100%; max-width: 330px; padding: 8px; border-radius: 52px; background: #0B0922; }
+.ct-ph img { display: block; width: 100%; border-radius: 44px; }
+.ct-ph::after { content: ""; position: absolute; top: 19px; left: 50%; width: 29%; height: 25px; transform: translateX(-50%); border-radius: 20px; background: #000; }
+
+/* Bubbles that cross from one colour into the next */
+.ct-blob { position: absolute; z-index: 2; width: 150px; height: 150px; border-radius: 42% 42% 7% 42%; bottom: -75px; pointer-events: none; }
+.ct-blob.pink { background: var(--pink); right: 4%; }
+.ct-blob.butter { background: var(--butter); left: 5%; border-radius: 42% 42% 42% 7%; }
+.ct-blob.persimmon { background: var(--persimmon); right: 6%; }
+
+/* Hero */
+.ct-hero { position: relative; background: var(--butter); }
+.ct-hero .container { display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 48px; align-items: center; }
+.ct-copy { padding: 88px 0; }
+.ct-app { display: flex; align-items: center; gap: 14px; font-weight: 600; margin-bottom: 28px; }
+.ct-app img { border-radius: 23%; box-shadow: 0 0 0 2px var(--ink); }
+.ct-hero h1 { font-size: clamp(4rem, 1.6rem + 7.6vw, 8rem); line-height: 1; margin-bottom: 26px; }
+.ct-hero .lead { color: var(--ink); font-size: 1.25rem; line-height: 1.55; max-width: 40ch; margin-bottom: 32px; }
+.ct-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ct-facts { margin-top: 22px; font-size: .9375rem; font-weight: 500; }
+.ct-stage { position: relative; align-self: end; height: 640px; overflow: hidden; }
+.ct-stage .ct-ph { position: absolute; top: 40px; left: 85px; }
+.ct-talk { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; }
+.ct-talk.you { width: 252px; height: 252px; left: 8px; top: 96px; background: var(--persimmon); border-radius: 42% 42% 42% 7%; font-size: 1.5rem; transform-origin: 0 100%; animation: ct-pop .6s .15s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.ct-talk.them { width: 206px; height: 206px; left: 254px; top: 142px; background: var(--cobalt); color: #fff; border-radius: 42% 42% 7% 42%; font-size: 1.25rem; z-index: 0; transform-origin: 100% 100%; animation: ct-pop .6s .3s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.ct-stage .ct-ph { z-index: 0; }
+.ct-talk.you b { font-size: 6rem; }
+.ct-talk.them b { font-size: 4.75rem; }
+@keyframes ct-pop { from { transform: scale(.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ct-talk { animation: none !important; } }
+
+/* Sections */
+.ct-sec { position: relative; padding: 112px 0; }
+.ct-sec h2 { font-size: clamp(2.75rem, 1.5rem + 4.4vw, 5rem); }
+.ct-intro { margin-top: 20px; font-size: 1.1875rem; line-height: 1.6; max-width: 50ch; }
+.white { background: #fff; color: var(--ink); }
+.butter { background: var(--butter); color: var(--ink); }
+.pink { background: var(--pink); color: var(--ink); }
+.persimmon { background: var(--persimmon); color: var(--ink); }
+.cobalt { background: var(--cobalt); color: #fff; }
+.forest { background: var(--forest); color: #fff; }
+.ink { background: var(--ink); color: #fff; }
+:is(.cobalt, .forest, .ink).ct-sec h2 { color: #fff; }
+.ct-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+.ct-list { margin: 30px 0 0; padding: 0; list-style: none; max-width: 50ch; }
+.ct-list li { padding: 13px 0; border-top: 1px solid rgba(255, 255, 255, .35); font-weight: 500; }
+
+/* Story cards */
+.ct-cards { list-style: none; display: grid; gap: 14px; }
+.ct-cards li { border-radius: 36px; padding: 24px 30px 26px; }
+.ct-cards li:nth-child(odd) { transform: rotate(-2deg); }
+.ct-cards li:nth-child(even) { transform: rotate(2deg); }
+.ct-cards span { display: block; font-weight: 600; }
+.ct-cards b { display: block; font-size: 5.25rem; margin: 4px 0 6px; }
+.ct-cards strong { font-size: 1.1875rem; font-weight: 800; }
+.ct-cards .ink b { color: var(--pink); }
+.ct-cards .forest b { color: var(--butter); }
+
+/* Vibe match */
+.ct-duo { width: 100%; height: auto; overflow: visible; }
+.ct-effort { margin-top: 32px; padding: 24px 26px; border-radius: 30px; background: #fff; box-shadow: 0 0 0 4px var(--ink); max-width: 480px; }
+.ct-effort .names { display: flex; justify-content: space-between; font-weight: 600; margin: 10px 0 8px; }
+.ct-effort .bar { display: flex; gap: 4px; margin-bottom: 14px; }
+.ct-effort .bar i { height: 18px; border-radius: 9px; background: var(--cobalt); }
+.ct-effort .bar i + i { background: var(--persimmon); }
+.ct-note { margin-top: 24px; font-size: .9375rem; }
+
+/* Groups */
+.ct-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.ct-pair .ct-ph { padding: 6px; border-radius: 40px; }
+.ct-pair .ct-ph img { border-radius: 34px; }
+.ct-pair .ct-ph::after { top: 14px; height: 19px; }
+.ct-pair .ct-ph + .ct-ph { margin-top: 56px; }
+.ct-roles { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.ct-roles li { padding: 11px 20px; border-radius: 22px 22px 22px 4px; font-weight: 700; }
+
+/* Ask */
+.ct-split > .ct-ph { justify-self: center; }
+.ink .ct-ph { box-shadow: 0 0 0 2px #4A447F; }
+.ct-points { margin-top: 32px; display: grid; gap: 22px; max-width: 56ch; }
+.ct-points dt { font-weight: 700; font-size: 1.0625rem; color: var(--butter); }
+.ct-points dd { margin-top: 3px; color: #DAD8EA; }
+.ct-points a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Steps */
+.ct-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
+.ct-steps li { padding: 30px; border-radius: 40px 40px 40px 7px; }
+.ct-steps b { font-size: 5rem; }
+.ct-steps p { margin-top: 12px; font-size: 1.125rem; line-height: 1.5; }
+.ct-more { margin-top: 30px; max-width: 70ch; color: var(--ink-2); }
+
+/* Free and Premium */
+.ct-plans { margin-top: 40px; border-radius: 30px; box-shadow: 0 0 0 4px var(--ink); background: #fff; }
+.ct-plans .comp-table { max-width: none; min-width: 0; border: 0; border-radius: 30px; box-shadow: none; }
+.ct-plans .comp-table :is(th, td) { padding: 15px 24px; background: #fff; vertical-align: middle; }
+.ct-plans .comp-table thead th { font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.ct-plans .comp-table tbody th { text-align: left; width: auto; font-weight: 500; }
+.ct-small { margin-top: 24px; font-size: .9375rem; max-width: 84ch; }
+
+/* Questions, download */
+.ct-qa { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); gap: 64px; }
+.ct-qa .faq { margin: 0; }
+.ct .faq-item, .ct .faq-item:hover { box-shadow: none; }
+.ct-get .container { display: flex; justify-content: space-between; align-items: center; gap: 48px; }
+.ct-get .ct-btn { margin-top: 32px; }
+.ct-get .qr { box-shadow: none; flex-shrink: 0; }
+
+/* Privacy, terms, support */
+.ct .doc-hero { background: var(--butter); border: 0; }
+.ct .doc-hero::before, .ct .doc-hero::after { display: none; }
+.ct .doc-hero h1 { font-size: clamp(3rem, 2rem + 4vw, 5rem); font-weight: 400; letter-spacing: 0; line-height: 1.06; }
+.ct .doc-hero .updated, .ct .doc-hero .breadcrumb, .ct .doc-hero .breadcrumb :is(a, span) { color: var(--ink); }
+.ct .doc-body { background: #fff; }
+.ct .doc-body h2 { font-weight: 400; letter-spacing: 0; font-size: 2rem; }
+.ct .steps-list { box-shadow: none; }
+.ct .doc-contact { background: var(--ink); box-shadow: none; border-radius: 40px 40px 40px 7px; }
+.ct .doc-contact::after { display: none; }
+.ct .doc-contact h2 { color: #fff; }
+
+@media (max-width: 1100px) {
+    .ct-hero .container { grid-template-columns: minmax(0, 1fr) 420px; gap: 24px; }
+    .ct-stage .ct-ph { left: 45px; }
+    .ct-talk.you { width: 218px; height: 218px; left: 0; top: 130px; }
+    .ct-talk.them { width: 182px; height: 182px; left: 214px; top: 166px; }
+    .ct-talk.you b { font-size: 5rem; }
+    .ct-talk.them b { font-size: 4rem; }
+    .ct-split { gap: 48px; }
+}
+@media (max-width: 920px) {
+    .ct-sec { padding: 80px 0; }
+    .ct-hero .container, .ct-split, .ct-qa { grid-template-columns: minmax(0, 1fr); }
+    .ct-hero .container { gap: 0; }
+    .ct-copy { padding: 52px 0 12px; }
+    .ct-stage { width: 420px; max-width: 100%; height: 520px; margin: 0 auto; }
+    .ct-split.flip > :first-child { order: 2; }
+    .ct-sync { max-width: 420px; margin: 0 auto; width: 100%; }
+    .ct-steps { grid-template-columns: minmax(0, 1fr); }
+    .ct-qa { gap: 30px; }
+    .ct-blob { width: 100px; height: 100px; bottom: -50px; }
+}
+@media (max-width: 640px) {
+    .ct-actions .btn { width: 100%; }
+    .ct-stage { height: 460px; }
+    .ct-stage .ct-ph { width: 76%; left: 12%; top: 28px; }
+    .ct-talk.you { width: 50%; height: auto; aspect-ratio: 1; top: 95px; }
+    .ct-talk.them { width: 42%; height: auto; aspect-ratio: 1; left: 50%; top: 121px; }
+    .ct-talk.you b { font-size: 4rem; }
+    .ct-talk.them b { font-size: 3.25rem; }
+    .ct-cards b { font-size: 4.25rem; }
+    .ct-pair { gap: 10px; }
+    .ct-pair .ct-ph { padding: 4px; border-radius: 26px; }
+    .ct-pair .ct-ph img { border-radius: 22px; }
+    .ct-pair .ct-ph::after { top: 9px; height: 12px; }
+    .ct-plans .comp-table :is(th, td) { padding: 12px; font-size: .9rem; }
+    .ct-get .container { flex-direction: column; align-items: flex-start; }
+}

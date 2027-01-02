@@ -3,14 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChatTale - Chat Wrapped for your DMs</title>
-    <meta name="description" content="Turn your WhatsApp chats and screenshots into a shareable, Wrapped-style story. Fun stats, beautiful cards, 100% on your device. iPhone & iPad.">
+    <title>ChatTale: WhatsApp Chat Wrapped and Stats</title>
+    <meta name="description" content="ChatTale turns a WhatsApp chat into a story: who texts first, who replies faster, your top emoji and your vibe match. Read on your iPhone or iPad, never uploaded.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://khsalman.github.io/chattale/">
+    <meta property="og:title" content="ChatTale: Your chat kept score">
+    <meta property="og:description" content="ChatTale turns a WhatsApp chat into a story: who texts first, who replies faster, your top emoji and your vibe match. Read on your iPhone or iPad, never uploaded.">
+    <meta property="og:image" content="https://khsalman.github.io/chattale/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ChatTale: Your chat kept score">
+    <meta name="twitter:description" content="ChatTale turns a WhatsApp chat into a story: who texts first, who replies faster, your top emoji and your vibe match. Read on your iPhone or iPad, never uploaded.">
+    <meta name="twitter:image" content="https://khsalman.github.io/chattale/og.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ChatTale: Chat Wrapped & Stats",
+      "operatingSystem": "iOS 18.0 or later",
+      "applicationCategory": "LifestyleApplication",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://apps.apple.com/app/id6813243920",
+      "description": "Turns a WhatsApp, Telegram, Instagram or Messenger chat export into a story about the people in it, on the device."
+    }
+    </script>
     <link rel="canonical" href="https://khsalman.github.io/chattale/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/chattale/ct.css?v=1">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="ct">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
@@ -19,340 +42,196 @@
             <nav class="nav">
                 <a href="/" class="muted">&#8592; All apps</a>
                 <a href="#features">Features</a>
-                <a href="#pricing">Pricing</a>
+                <a href="#how">How it works</a>
+                <a href="#pricing">Free and Premium</a>
                 <a href="/chattale/support/">Support</a>
-                <a href="https://apps.apple.com/us/app/chattale-chat-wrapped/id6813243920" class="nav-cta">Download</a>
+                <a href="https://apps.apple.com/app/id6813243920" class="nav-cta" target="_blank" rel="noopener">Download</a>
             </nav>
         </div>
     </header>
 
     <!-- Hero -->
-    <section id="main" class="hero">
-        <div class="container hero-grid">
+    <section id="main" class="ct-hero">
+        <i class="ct-blob pink" aria-hidden="true"></i>
+        <div class="container">
+            <div class="ct-copy">
+                <div class="ct-app"><img src="/chattale/icon.webp" width="60" height="60" alt=""><span>ChatTale for iPhone and iPad</span></div>
+                <h1>Your chat kept&nbsp;score.</h1>
+                <p class="lead">Who texts first? Who replies faster? Who sends three messages in a row? ChatTale turns a WhatsApp chat into the story of you two.</p>
+                <div class="ct-actions">
+                    <a href="https://apps.apple.com/app/id6813243920" class="btn btn-lg ct-btn" target="_blank" rel="noopener">Download on the App Store</a>
+                    <a href="#how" class="btn btn-lg ct-btn-line">See how it works</a>
+                </div>
+                <p class="ct-facts">Your first story is free. No account. Your chat is never uploaded.</p>
+            </div>
+            <div class="ct-stage">
+                <div class="ct-ph"><img src="/chattale/screens/talked-more.webp" width="720" height="1565" alt="A ChatTale story card that says: You talked more. You sent 60% of all messages."></div>
+                <div class="ct-talk you" aria-hidden="true"><b class="ct-num">60%</b>You</div>
+                <div class="ct-talk them" aria-hidden="true"><b class="ct-num">40%</b>Maya</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story cards -->
+    <section class="ct-sec cobalt" id="features">
+        <i class="ct-blob butter" aria-hidden="true"></i>
+        <div class="container ct-split">
             <div>
-                <span class="eyebrow"><span aria-hidden="true">💬</span>The Wrapped for your DMs</span>
-                <h1>Turn any conversation into <span class="gradient-text">a story worth sharing.</span></h1>
-                <p class="lead">ChatTale reads your chat history and reveals the stats, patterns, and surprises hiding inside it - who talks more, who replies fastest, your busiest nights, your most-used emoji, and more. All on your device. Nothing uploaded, ever.</p>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/chattale-chat-wrapped/id6813243920" class="btn btn-primary">Download on App Store</a>
-                    <a href="#how" class="btn btn-ghost">See how it works</a>
-                </div>
-                <div class="hero-meta">
-                    <div><div class="m-val gradient-text">100%</div><div class="m-lbl">On-device analysis</div></div>
-                    <div><div class="m-val gradient-text">Free</div><div class="m-lbl">to get started</div></div>
-                    <div><div class="m-val gradient-text">iPhone &amp; iPad</div><div class="m-lbl">Designed for both</div></div>
-                </div>
+                <h2>Who replies faster?</h2>
+                <p class="ct-intro">Swipe through your story one card at a time. Every number is counted from your real messages.</p>
+                <ul class="ct-list">
+                    <li>Who talks more, and who starts the conversation</li>
+                    <li>Your top emoji and your signature word</li>
+                    <li>Your busiest day, longest streak and longest silence</li>
+                    <li>When you two really talk, by day and by hour</li>
+                </ul>
             </div>
-            <div class="hero-visual">
-                <div class="device">
-                    <div class="device-screen">
-                        <div class="d-icon">💬</div>
-                        <div class="d-title">ChatTale</div>
-                        <div class="d-sub">Every chat has a story</div>
-                    </div>
-                    <div class="device-float f1"><span class="dot">📊</span> You sent 62% of the messages</div>
-                    <div class="device-float f2"><span class="dot">🌙</span> Your busiest hour: 11pm</div>
+            <ul class="ct-cards">
+                <li class="persimmon"><span>Who replies faster?</span><b class="ct-num">5 min</b><strong>Maya is quicker on the draw</strong></li>
+                <li class="ink"><span>Who always started it?</span><b class="ct-num">430</b><strong>You broke the silence most</strong></li>
+                <li class="forest"><span>Double-text champion</span><b class="ct-num">2,176</b><strong>You couldn’t wait for a reply</strong></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Vibe match -->
+    <section class="ct-sec pink">
+        <div class="container ct-split flip">
+            <div class="ct-sync"><svg class="ct-duo" viewBox="0 0 400 360" role="img" aria-label="Example vibe match: 87 percent, perfectly in sync"><clipPath id="sync"><path d="M151.8 42.1H199.8A126 126 0 0 1 325.8 168.1V216.1A126 126 0 0 1 199.8 342.1H45.9A20.1 20.1 0 0 1 25.8 322V168.1A126 126 0 0 1 151.8 42.1Z"/></clipPath><path d="M151.8 42.1H199.8A126 126 0 0 1 325.8 168.1V216.1A126 126 0 0 1 199.8 342.1H45.9A20.1 20.1 0 0 1 25.8 322V168.1A126 126 0 0 1 151.8 42.1Z" fill="#FF5A36"/><path d="M200.2 17.9H248.2A126 126 0 0 1 374.2 143.9V297.8A20.1 20.1 0 0 1 354.1 317.9H200.2A126 126 0 0 1 74.2 191.9V143.9A126 126 0 0 1 200.2 17.9Z" fill="#2F4BFF"/><path d="M200.2 17.9H248.2A126 126 0 0 1 374.2 143.9V297.8A20.1 20.1 0 0 1 354.1 317.9H200.2A126 126 0 0 1 74.2 191.9V143.9A126 126 0 0 1 200.2 17.9Z" fill="#16123D" clip-path="url(#sync)"/><text class="ct-num" x="201" y="203" font-size="118" text-anchor="middle" fill="#FFA6C9">87%</text><text x="201" y="240" font-size="24" font-weight="800" text-anchor="middle" fill="#FFA6C9">Perfectly in sync</text></svg></div>
+            <div>
+                <h2>How in sync are you two?</h2>
+                <p class="ct-intro">One-to-one chats get a vibe match, worked out from how you really text: effort, reply speed, style, mood and the hours you share.</p>
+                <div class="ct-effort">
+                    <h3>Who puts in more effort</h3>
+                    <p class="names"><span>Maya 41%</span><span>59% You</span></p>
+                    <div class="bar" aria-hidden="true"><i style="flex:41"></i><i style="flex:59"></i></div>
+                    <p>Counted from who starts chats, who asks questions and who writes more words.</p>
                 </div>
+                <p class="ct-note">It's based on messaging patterns only. Just for fun, not relationship advice.</p>
             </div>
         </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section" id="how">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">How it works</span>
-                <h2>Three steps to your ChatTale</h2>
-                <p>Import a conversation and ChatTale builds a full-screen deck of beautiful cards, plus a clean stats dashboard. One-on-one or group, either works.</p>
+    <!-- Groups -->
+    <section class="ct-sec forest">
+        <i class="ct-blob persimmon" aria-hidden="true"></i>
+        <div class="container ct-split">
+            <div>
+                <h2>Who's the main character?</h2>
+                <p class="ct-intro">Every group chat has one. ChatTale shows how much each person talks and hands out the roles.</p>
+                <ul class="ct-roles">
+                    <li class="cobalt">The Main Character</li>
+                    <li class="persimmon">The Rapid Responder</li>
+                    <li class="pink">The Emoji Specialist</li>
+                    <li class="butter">The Question Machine</li>
+                    <li class="persimmon">The Double-Texter</li>
+                    <li class="pink">The Observer</li>
+                </ul>
             </div>
-            <div class="grid grid-3">
-                <div class="feature reveal">
-                    <div class="f-icon">📥</div>
-                    <h3>1. Import your chat</h3>
-                    <p>Export a WhatsApp conversation as a text file, or just drop in screenshots - ChatTale reads them with on-device text recognition. One-on-one or group, either works.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">✨</div>
-                    <h3>2. We find the story</h3>
-                    <p>ChatTale analyzes your messages right on your device and surfaces the numbers and moments that make your chat yours.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">▶️</div>
-                    <h3>3. Play &amp; share</h3>
-                    <p>Swipe through your story deck, then share a card to your feed in a tap. Ready for Instagram, Stories, or the group chat itself.</p>
-                </div>
+            <div class="ct-pair">
+                <div class="ct-ph"><img src="/chattale/screens/group.webp" width="720" height="1565" alt="Results for a group chat called Weekend Crew, with each person shown as a bubble sized by how much they wrote" loading="lazy"></div>
+                <div class="ct-ph"><img src="/chattale/screens/cast.webp" width="720" height="1565" alt="The cast of a group chat: Priya is The Main Character, You are The Rapid Responder, Leo is The Emoji Specialist" loading="lazy"></div>
             </div>
         </div>
     </section>
 
-    <!-- Features -->
-    <section class="section" id="features">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">What makes it special</span>
-                <h2>A story deck, not a spreadsheet</h2>
-                <p>Your ChatTale plays like Stories: full-screen gradient cards, one surprising stat at a time, built with native charts. Beautiful on iPhone and iPad, in light and dark mode.</p>
-            </div>
-            <div class="grid grid-3">
-                <div class="feature reveal">
-                    <div class="f-icon">🎞️</div>
-                    <h3>A story deck, not a spreadsheet</h3>
-                    <p>Swipe through full-screen gradient cards, one surprising stat at a time, built with native charts. Beautiful on iPhone and iPad, in light and dark mode.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">📊</div>
-                    <h3>Stats that actually say something</h3>
-                    <p>A scannable dashboard shows your headline numbers at a glance - total messages, active days, words, messages per day, fastest reply, longest silence, questions asked - plus who talked more and your signature emoji and words.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">👥</div>
-                    <h3>Made for group chats too</h3>
-                    <p>ChatTale ranks the group, spotlights who carried the conversation, and hands out playful roles - so the whole squad gets a story, not just a stat sheet.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">📸</div>
-                    <h3>Screenshots welcome</h3>
-                    <p>No export? No problem. Point ChatTale at your chat screenshots and its on-device text recognition does the reading. Text exports give the richest results.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🖼️</div>
-                    <h3>Shareable by design</h3>
-                    <p>Every card renders into a crisp image ready for Instagram, Stories, or the group chat itself. Share any insight in a single tap.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🪄</div>
-                    <h3>Optional AI polish</h3>
-                    <p>On supported devices, ChatTale can phrase your highlights in a friendlier voice using Apple's on-device intelligence - and it only ever rephrases facts the app already verified. It never leaves the device.</p>
-                </div>
+    <!-- Ask and privacy -->
+    <section class="ct-sec ink" id="privacy">
+        <div class="container ct-split flip">
+            <div class="ct-ph"><img src="/chattale/screens/ask.webp" width="720" height="1565" alt="The question: Who says sorry more? ChatTale answers with a count for each person and the messages it found." loading="lazy"></div>
+            <div>
+                <h2>Ask anything. It won't tell.</h2>
+                <p class="ct-intro">Type a question like "Who texts first?" or "Who says sorry more?" and get an answer from your own messages.</p>
+                <dl class="ct-points">
+                    <div><dt>Read on your device</dt><dd>Your messages are analyzed on your iPhone or iPad and are never uploaded to us or anyone else. Written answers use Apple Intelligence on the device, where it's available.</dd></div>
+                    <div><dt>Only the chat you choose</dt><dd>ChatTale never connects to your messaging apps. It sees the export you give it and nothing else.</dd></div>
+                    <div><dt>What we do count</dt><dd>Basic usage, like app opens and purchases, and crash reports go to Firebase. They never include messages, names or phone numbers. The <a href="/chattale/privacy/">privacy policy</a> has the details.</dd></div>
+                </dl>
             </div>
         </div>
     </section>
 
-    <!-- What you'll discover -->
-    <section class="section">
+    <!-- How -->
+    <section class="ct-sec white" id="how">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">What you'll discover</span>
-                <h2>The numbers and moments that make your chat yours</h2>
-                <p>ChatTale celebrates your chats. It's not a relationship judge - no toxicity scores, no red-flag labels, no diagnoses.</p>
-            </div>
-            <div class="grid grid-3">
-                <div class="feature reveal">
-                    <div class="f-icon">💬</div>
-                    <h3>Messages, words &amp; active days</h3>
-                    <p>Your total message count, words typed, and how many days your chat has been alive.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">📊</div>
-                    <h3>Who talked more</h3>
-                    <p>The exact split between you and the people you chat with - down to the percentage.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">⚡</div>
-                    <h3>Your fastest reply</h3>
-                    <p>See who's quicker on the draw, and just how fast your fastest reply really was.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🌙</div>
-                    <h3>Peak hours &amp; late nights</h3>
-                    <p>Your busiest day, your peak hours, and those unmistakable late-night chat habits.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🔥</div>
-                    <h3>Longest streak &amp; silence</h3>
-                    <p>Your longest daily streak - and the longest silence you ever sat through.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">❓</div>
-                    <h3>Who asks the most</h3>
-                    <p>Find out who keeps the conversation going by asking the most questions.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">😂</div>
-                    <h3>Top emoji &amp; words</h3>
-                    <p>Your signature emoji and most-used words - the running jokes hiding in plain sight.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🏆</div>
-                    <h3>Group rankings &amp; roles</h3>
-                    <p>ChatTale ranks the whole group and hands out playful roles to every member.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">📈</div>
-                    <h3>A share-ready card</h3>
-                    <p>Every insight renders into a crisp, share-ready card for every moment.</p>
-                </div>
-            </div>
+            <h2>Three steps, about a minute.</h2>
+            <p class="ct-intro">Want a look first? Play the sample story in the app before you add anything.</p>
+            <ol class="ct-steps">
+                <li class="butter"><b class="ct-num">1</b><p>In WhatsApp, open a chat and tap the <strong>name at the top</strong>.</p></li>
+                <li class="pink"><b class="ct-num">2</b><p>Scroll down, tap <strong>Export Chat</strong>, then <strong>Without Media</strong>.</p></li>
+                <li class="cobalt"><b class="ct-num">3</b><p>Pick <strong>ChatTale</strong>, go back to the app and watch your story.</p></li>
+            </ol>
+            <p class="ct-more">ChatTale also reads exports from Telegram, Instagram and Messenger, and screenshots from any other chat app. The <a href="/chattale/support/#add">support page</a> has steps for each one.</p>
         </div>
     </section>
 
-    <!-- Privacy -->
-    <section class="section">
+    <!-- Free and Premium -->
+    <section class="ct-sec butter" id="pricing">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Private by default</span>
-                <h2>Your chats stay yours</h2>
-                <p>ChatTale analyzes everything on your device. Your conversations are never uploaded to a server - not to us, not to anyone. When ChatTale saves a story, it stores only the derived results (the numbers and cards), never your raw messages. No account required to analyze a chat.</p>
-            </div>
-            <div class="grid grid-3 reveal">
-                <div class="feature"><div class="f-icon">📴</div><h3>100% on-device analysis</h3></div>
-                <div class="feature"><div class="f-icon">🚫</div><h3>Chats never uploaded</h3></div>
-                <div class="feature"><div class="f-icon">🔒</div><h3>No account required</h3></div>
-                <div class="feature"><div class="f-icon">🗂️</div><h3>Only results are saved</h3></div>
-                <div class="feature"><div class="f-icon">⚡</div><h3>Built with Apple frameworks</h3></div>
-                <div class="feature"><div class="f-icon">🕵️</div><h3>No message content tracked</h3></div>
-            </div>
-            <div class="section-head reveal" style="margin-top:48px;">
-                <p style="font-size:14px;color:var(--muted);max-width:640px;">ChatTale uses privacy-preserving analytics and crash reporting that contain no message content, names, or contacts - only anonymous, bucketed usage. Optional ads are shown only to free users and respect Apple's App Tracking Transparency; Premium removes them entirely.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why ChatTale -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Why ChatTale</span>
-                <h2>A story, not a report</h2>
-                <p>Most alternatives upload your chats to a server and hand you a wall of numbers. ChatTale does neither.</p>
-            </div>
-            <div class="grid grid-3">
-                <div class="feature reveal">
-                    <div class="f-icon">🔒</div>
-                    <h3>Private by default</h3>
-                    <p>On-device analysis. Most alternatives upload your chats to a server; ChatTale keeps them on your phone.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">🎉</div>
-                    <h3>For the fun of it</h3>
-                    <p>ChatTale celebrates your chats. No toxicity scores, no red-flag labels, no diagnoses - just a story.</p>
-                </div>
-                <div class="feature reveal">
-                    <div class="f-icon">⚡</div>
-                    <h3>Native and fast</h3>
-                    <p>Built entirely with Apple frameworks. It handles tens of thousands of messages in seconds, on iPhone and iPad.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Free vs Premium -->
-    <section class="section">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">What's included</span>
-                <h2>Start free. Unlock the full Wrapped with Premium.</h2>
-                <p>The free tier gives you the full stats dashboard and the core Wrapped story. Premium unlocks every card and more.</p>
-            </div>
-            <div class="table-wrap reveal">
+            <h2>Your first story is free. All of it.</h2>
+            <p class="ct-intro">Nothing inside a story is locked. Premium is for making more of them.</p>
+            <div class="ct-plans table-wrap">
                 <table class="comp-table">
-                    <thead>
-                        <tr>
-                            <th>Feature</th>
-                            <th>Free</th>
-                            <th>Premium</th>
-                        </tr>
-                    </thead>
+                    <thead><tr><th>What you get</th><th>Free</th><th>Premium</th></tr></thead>
                     <tbody>
-                        <tr><td>Import WhatsApp exports</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Import screenshots (OCR)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Full stats dashboard</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Core Wrapped story</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Share your cards</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-                        <tr><td>Your full Wrapped - every card</td><td class="no">✗</td><td class="yes">✓</td></tr>
-                        <tr><td>AI-crafted insights</td><td class="no">✗</td><td class="yes">✓</td></tr>
-                        <tr><td>Advanced group analysis</td><td class="no">✗</td><td class="yes">✓</td></tr>
-                        <tr><td>Premium share cards</td><td class="no">✗</td><td class="yes">✓</td></tr>
-                        <tr><td>Ad-free experience</td><td class="no">✗</td><td class="yes">✓</td></tr>
+                        <tr><th scope="row">Stories</th><td>One</td><td>As many as you like</td></tr>
+                        <tr><th scope="row">Every card and result in a story</th><td>Yes</td><td>Yes</td></tr>
+                        <tr><th scope="row">Share cards and save PDFs</th><td>Yes</td><td>Yes</td></tr>
+                        <tr><th scope="row">Questions to ask your chat</th><td>3 per chat</td><td>As many as you like</td></tr>
+                        <tr><th scope="row">A separate story for each year</th><td>No</td><td>Yes</td></tr>
+                        <tr><th scope="row">Add a chat again to bring it up to date</th><td>No</td><td>Yes</td></tr>
+                        <tr><th scope="row">Ads</th><td>None</td><td>None</td></tr>
                     </tbody>
                 </table>
             </div>
+            <p class="ct-small">Premium comes as a monthly or yearly subscription, or a one-time lifetime purchase. The app shows the price in your currency before you buy. This page describes ChatTale 3.0. In version 2.0, free users see ads and some cards need Premium.</p>
         </div>
     </section>
 
-    <!-- Pricing -->
-    <section class="section" id="pricing">
+    <!-- Questions -->
+    <section class="ct-sec white" id="faq">
+        <div class="container ct-qa">
+            <div><h2>Questions</h2><p class="ct-intro">More answers on the <a href="/chattale/support/">support page</a>.</p></div>
+            <div class="faq">
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Will the other person know?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>ChatTale doesn't tell anyone. It reads the export on your device and never contacts the people in the chat. They only see what you choose to share.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Can it read my WhatsApp by itself?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>No. It only reads a chat after you export it and pick ChatTale. It has no access to your WhatsApp account or your other chats.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>What can I share?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Any story card as a picture, or your results as a PDF. You can also save the full chat as a PDF.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>I used an earlier version. Do I keep my chats?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>Yes. Every chat you already saved stays in the app and still opens. Making new stories needs Premium once you've made one.</p></div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-q"><span>Which devices does it work on?</span><span class="chev" aria-hidden="true">+</span></summary>
+                    <div class="faq-a"><p>iPhone and iPad with iOS or iPadOS 18 or later.</p></div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download -->
+    <section class="ct-sec persimmon ct-get" id="download">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Pricing</span>
-                <h2>Simple, transparent pricing</h2>
-                <p>Free to start. Go Premium monthly, yearly, or with a one-time lifetime purchase.</p>
+            <div>
+                <h2>What does your chat say?</h2>
+                <p class="ct-intro">Pick a chat, export it and find out.</p>
+                <a href="https://apps.apple.com/app/id6813243920" class="btn btn-lg ct-btn" target="_blank" rel="noopener">Download on the App Store</a>
             </div>
-            <div class="pricing reveal">
-                <div class="price-card">
-                    <h3>Free</h3>
-                    <div class="amount">$0</div>
-                    <div class="per">Forever</div>
-                    <ul>
-                        <li>WhatsApp exports &amp; screenshots</li>
-                        <li>Full stats dashboard</li>
-                        <li>Core Wrapped story</li>
-                        <li>Share your cards</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/chattale-chat-wrapped/id6813243920" class="btn btn-soft">Download on App Store</a>
-                </div>
-                <div class="price-card featured">
-                    <div class="tag-pop">Best value</div>
-                    <h3>Premium Yearly</h3>
-                    <div class="amount">$19.90</div>
-                    <div class="per">Per year</div>
-                    <ul>
-                        <li>Your full Wrapped - every card</li>
-                        <li>AI-crafted insights</li>
-                        <li>Advanced group analysis</li>
-                        <li>Premium share cards &amp; no ads</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/chattale-chat-wrapped/id6813243920" class="btn btn-primary">Download on App Store</a>
-                </div>
-                <div class="price-card">
-                    <h3>Premium Monthly</h3>
-                    <div class="amount">$1.99</div>
-                    <div class="per">Per month</div>
-                    <ul>
-                        <li>Every Wrapped card</li>
-                        <li>All premium features</li>
-                        <li>Cancel anytime</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/chattale-chat-wrapped/id6813243920" class="btn btn-soft">Download on App Store</a>
-                </div>
-                <div class="price-card">
-                    <h3>Lifetime</h3>
-                    <div class="amount">$29.90</div>
-                    <div class="per">One-time purchase</div>
-                    <ul>
-                        <li>Premium for the life of the app</li>
-                        <li>Every card &amp; AI insights</li>
-                        <li>No subscription, no ads</li>
-                    </ul>
-                    <a href="https://apps.apple.com/us/app/chattale-chat-wrapped/id6813243920" class="btn btn-soft">Download on App Store</a>
-                </div>
-            </div>
-            <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:24px;">Lifetime is a one-time purchase that unlocks Premium for the life of the app - not a subscription. Prices shown are indicative and set in App Store Connect; the price you see in the app is authoritative.</p>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="cta reveal">
-                <h2>Turn your first chat into a story</h2>
-                <p>ChatTale is now available on the App Store. Turn your first chat into a story worth sharing.</p>
-                <div style="display:flex;justify-content:center;margin:8px 0 28px;">
-                    <div class="qr">
-                        <img src="/chattale/appstore-qr.svg" alt="Scan to download ChatTale on the App Store">
-                        <span>Scan with your iPhone camera</span>
-                    </div>
-                </div>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/chattale-chat-wrapped/id6813243920" class="btn btn-white">Download on App Store</a>
-                    <a href="/chattale/support/" class="btn btn-on-dark">Support &amp; FAQ</a>
-                </div>
-                <div style="margin-top:28px;"><span class="review-note">&#10003; Status: Live on the App Store</span></div>
+            <div class="qr">
+                <img src="/chattale/appstore-qr.svg" width="168" height="168" alt="Scan to download ChatTale on the App Store">
+                <span>Scan with your iPhone camera</span>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-top">
@@ -362,27 +241,27 @@
                 </div>
                 <div class="footer-col">
                     <h4>ChatTale</h4>
-                    <a href="/chattale/">Overview</a>
-                    <a href="/chattale/#features">Features</a>
-                    <a href="/chattale/#pricing">Pricing</a>
-                    <a href="/chattale/support/">Support &amp; FAQ</a>
+                    <a href="/chattale/">App</a>
+                    <a href="/chattale/support/">Support</a>
+                    <a href="/chattale/privacy/">Privacy</a>
+                    <a href="/chattale/terms/">Terms</a>
                 </div>
                 <div class="footer-col">
-                    <h4>Legal</h4>
-                    <a href="/chattale/privacy/">Privacy Policy</a>
-                    <a href="/chattale/terms/">Terms of Service</a>
-                </div>
-                <div class="footer-col">
-                    <h4>More apps</h4>
+                    <h4>Apps</h4>
                     <a href="/">All apps</a>
                     <a href="/duplicate-photo-finder/">Photo Cleaner</a>
                     <a href="/vow/">Vow</a>
                     <a href="/propertynest/">PropertyNest</a>
                 </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="/">Home</a>
+                    <a href="mailto:lynxapps.contact@gmail.com">Contact</a>
+                </div>
             </div>
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
-                <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
+                <span>ChatTale is an independent app. It is not affiliated with or endorsed by WhatsApp, Telegram, Instagram or Messenger.</span>
             </div>
         </div>
     </footer>

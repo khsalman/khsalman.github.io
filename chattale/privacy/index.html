@@ -4,13 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - ChatTale</title>
-    <meta name="description" content="Privacy Policy for ChatTale by LynxApps. Your conversations are analyzed on your device and never uploaded.">
+    <meta name="description" content="How ChatTale handles your chats: read and saved on your device, never uploaded. What the app does send, and how to delete your data.">
     <link rel="canonical" href="https://khsalman.github.io/chattale/privacy/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/chattale/ct.css?v=1">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="ct">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
@@ -20,7 +22,7 @@
                 <a href="/chattale/" class="muted">&#8592; ChatTale</a>
                 <a href="/chattale/terms/">Terms</a>
                 <a href="/chattale/support/">Support</a>
-                <a href="mailto:lynxapps.contact@gmail.com" class="nav-cta">Contact</a>
+                <a href="mailto:lynxapps.contact@gmail.com?subject=ChatTale%20Support" class="nav-cta">Email us</a>
             </nav>
         </div>
     </header>
@@ -31,101 +33,76 @@
                 <a href="/">LynxApps</a><span>/</span><a href="/chattale/">ChatTale</a><span>/</span><span>Privacy Policy</span>
             </div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Last updated: September 2026</p>
+            <p class="updated">Last updated: January 2, 2027</p>
         </div>
     </section>
 
     <main id="main" class="doc-body">
         <div class="container-doc">
             <div class="callout">
-                <p><strong>Your chats stay yours.</strong> ChatTale analyzes your conversations entirely on your device. Your chats are never uploaded to a server - not to us, not to anyone. When ChatTale saves a story, it stores only the derived results (the numbers and cards), never your raw messages.</p>
+                <p><strong>In short.</strong> Your chats are read on your device and are never uploaded to us or anyone else. The app sends basic usage and crash reports, which never include messages, names or phone numbers. ChatTale 3.0 has no ads.</p>
             </div>
 
-            <h2>1. Data We Don't Collect</h2>
-            <p>ChatTale does not:</p>
+            <h2>1. Your chats</h2>
+            <p>ChatTale only reads the chat exports and screenshots you choose to add. It doesn't connect to WhatsApp or any other messaging app, and you don't need an account.</p>
             <ul>
-                <li>Upload your chat exports, screenshots, or raw messages to any server</li>
-                <li>Transmit your conversations, names, or contacts to us or any third party</li>
-                <li>Require you to create an account to analyze a chat</li>
-                <li>Sell or share your personal information with third parties for marketing</li>
-                <li>Store your conversations outside your device</li>
+                <li><strong>Analysis:</strong> everything is worked out on your device, including reading text in screenshots.</li>
+                <li><strong>Written answers:</strong> where Apple Intelligence is available, ChatTale uses Apple's on-device model. Your messages stay on the device.</li>
+                <li><strong>Sharing:</strong> a card or PDF leaves the app only when you share it. A PDF of the full chat contains its messages.</li>
             </ul>
 
-            <h2>2. Data Stored on Your Device</h2>
-            <p>All app data lives locally on your device:</p>
+            <h2>2. What is saved on your device</h2>
             <ul>
-                <li><strong>Imported chats:</strong> Text exports and screenshots you import are processed on your device. Raw messages are used only to compute your stats and story, and are not saved as part of a saved story.</li>
-                <li><strong>Saved stories:</strong> When you save a ChatTale, only the derived results - the numbers and rendered cards - are stored on your device, never your raw messages.</li>
-                <li><strong>Settings:</strong> Your preferences, such as appearance and onboarding status.</li>
+                <li><strong>Messages:</strong> the messages of each chat you add are saved on your device, so you can ask questions and make PDFs later. They are protected by iOS Data Protection and left out of iCloud and device backups.</li>
+                <li><strong>Results:</strong> the numbers, names, words and cards in your stories. These can be part of your own iCloud or computer backup if you have backups turned on.</li>
+                <li><strong>Settings:</strong> for example your theme and how many free questions you have used.</li>
+                <li><strong>Free story marker:</strong> a small yes-or-no note in the device's Keychain that says the free story was used. It contains nothing about your chats and stays if you delete the app.</li>
             </ul>
 
-            <h2>3. On-Device Analysis</h2>
-            <p>All chat analysis runs on your device using Apple frameworks. Text recognition on screenshots uses Apple's Vision framework and happens entirely on your device. No image or message text is ever sent to any external server.</p>
-
-            <h2>4. Optional AI Polish</h2>
-            <p>On supported devices, ChatTale can phrase your highlights in a friendlier voice using Apple's on-device intelligence. This feature runs entirely on your device and only rephrases facts the app has already verified. No message content leaves your device for this feature. On devices that do not support it, the app words the same insights itself.</p>
-
-            <h2>5. App Permissions</h2>
-            <p>ChatTale may request the following permissions:</p>
+            <h2>3. What the app sends</h2>
+            <p>ChatTale uses Google Firebase to understand how the app is used and to fix crashes.</p>
             <ul>
-                <li><strong>Photos:</strong> To let you import chat screenshots. Images are processed on-device for text recognition and are not uploaded.</li>
-                <li><strong>Files:</strong> To let you import a WhatsApp text export. The file is processed on-device.</li>
-                <li><strong>App Tracking Transparency (ATT):</strong> Requested only if we serve ads to free-tier users. Declining ATT means you may see less relevant ads; it does not affect any app functionality.</li>
+                <li><strong>Usage events:</strong> for example that the app was opened, a chat was added, a card was shared or Premium was bought. They can include the type of chat app and a rough size range, such as "200-999 messages".</li>
+                <li><strong>Crash and error reports:</strong> device model, iOS version and technical details of what went wrong.</li>
+                <li><strong>Technical data:</strong> Firebase also creates an identifier for the app installation and collects basic device information, such as device type, language and approximate region.</li>
+            </ul>
+            <p>None of this includes your messages, the questions you ask, names or phone numbers. Google explains its part in <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a>.</p>
+
+            <h2>4. Ads</h2>
+            <p>ChatTale 3.0 and later has no ads.</p>
+            <p><strong>Version 2.0 and earlier:</strong> people without Premium may see ads from third-party ad providers, including Google AdMob and Unity. Those providers may collect device and ad data, and may use your device's advertising ID only if you allow tracking when iOS asks. Ads never have access to your chats.</p>
+
+            <h2>5. Permissions</h2>
+            <ul>
+                <li><strong>Photos and files:</strong> ChatTale sees only the screenshots and files you pick.</li>
+                <li><strong>Notifications:</strong> optional. Reminders are scheduled on your device, and you can turn them off in iOS Settings.</li>
             </ul>
 
-            <h2>6. Advertising (Free Tier)</h2>
-            <p>The free tier may display advertisements. Ad partners may use your device's advertising identifier (IDFA) to serve ads only if you grant ATT permission. Ads are shown only to free-tier users and never contain your message content. Premium subscribers see no ads.</p>
+            <h2>6. Purchases</h2>
+            <p>Apple handles all payments. We never see your card or billing details. The app asks Apple whether you have Premium.</p>
 
-            <h2>7. Analytics and Crash Reporting</h2>
-            <p>ChatTale uses privacy-preserving analytics and crash reporting to improve the app:</p>
+            <h2>7. Deleting your data</h2>
             <ul>
-                <li><strong>Analytics:</strong> Anonymous, bucketed usage events (e.g. that a chat was imported or a card was shared). No message content, names, or contacts are ever included.</li>
-                <li><strong>Crash reporting:</strong> If the app crashes, a report may be sent containing device model, iOS version, and a stack trace. No personal data or chat content is included.</li>
+                <li>Delete a chat in the app, and its story and messages are removed from ChatTale.</li>
+                <li>Choose <strong>Delete all chats</strong> in Settings to remove every one.</li>
+                <li>Delete the app to remove everything it saved, except the free story marker described above.</li>
             </ul>
+            <p>We can't see, recover or delete chats for you, because we never have them.</p>
 
-            <h2>8. In-App Purchases</h2>
-            <p>Premium subscriptions and the lifetime purchase are processed entirely by Apple via StoreKit. LynxApps never sees or stores your payment details. Purchase validation happens on-device.</p>
+            <h2>8. Your rights</h2>
+            <p>Depending on where you live, for example under GDPR or CCPA, you may have the right to ask for access to or deletion of personal data. Your chats are only on your device, so you control them there. For usage and crash data, email us and we'll help where we can. We don't sell your personal data.</p>
 
-            <h2>9. Data Retention and Deletion</h2>
-            <p>Your data exists only on your device. To delete it:</p>
-            <ul>
-                <li>Delete individual saved stories from within the app at any time</li>
-                <li>Delete the app from your device to permanently remove all ChatTale data</li>
-            </ul>
+            <h2>9. Children</h2>
+            <p>ChatTale is not directed to children under 13, and we do not knowingly collect information from them.</p>
 
-            <h2>10. Security</h2>
-            <p>ChatTale relies on iOS's built-in security model. App data is stored in the app sandbox, encrypted at rest by iOS data protection. No conversation content is transmitted over the network.</p>
-
-            <h2>11. Children's Privacy</h2>
-            <p>ChatTale is not directed to children under 13. We do not knowingly collect information from children under 13.</p>
-
-            <h2>12. Your Rights (GDPR / CCPA)</h2>
-            <p>Because ChatTale stores all personal data locally on your device:</p>
-            <ul>
-                <li><strong>Access:</strong> All your saved stories are visible within the app at any time</li>
-                <li><strong>Deletion:</strong> Delete individual stories in-app or delete the app entirely</li>
-                <li><strong>No data sale:</strong> We do not sell personal data</li>
-                <li><strong>Third-party opt-out:</strong> You may decline ATT to limit ad tracking at any time in iOS Settings</li>
-            </ul>
-
-            <h2>13. Changes to This Policy</h2>
-            <p>We may update this policy from time to time. Material changes will be reflected in the "Last updated" date above. Continued use of the app constitutes acceptance of the revised policy.</p>
-
-            <h2>14. Contact</h2>
-            <p>Privacy questions? Reach us at:</p>
-            <ul>
-                <li><strong>Email:</strong> <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a></li>
-                <li><strong>Response time:</strong> within 2-3 business days</li>
-            </ul>
-
-            <div class="callout callout-warn">
-                <p><strong>Privacy by design.</strong> ChatTale reads your chats on your device and celebrates them - what you say and who you say it to is your business, not ours.</p>
-            </div>
+            <h2>10. Changes and contact</h2>
+            <p>If this policy changes, we'll update the date at the top of this page. Questions? Email <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a>.</p>
 
             <div class="doc-contact">
                 <h2>Questions about your privacy?</h2>
-                <p>We're happy to clarify anything in plain language.</p>
-                <a href="mailto:lynxapps.contact@gmail.com" class="btn btn-white">Contact our team</a>
+                <p>We're happy to explain anything in plain language.</p>
+                <a href="mailto:lynxapps.contact@gmail.com?subject=ChatTale%20Support" class="btn btn-white">Email us</a>
+                <p class="response-time">We usually reply within 2-3 business days</p>
             </div>
         </div>
     </main>
@@ -133,7 +110,7 @@
     <footer class="site-footer">
         <div class="container">
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
                 <span>
                     <a href="/chattale/">ChatTale</a> &nbsp;&middot;&nbsp;
                     <a href="/chattale/terms/">Terms</a> &nbsp;&middot;&nbsp;
