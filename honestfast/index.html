@@ -3,591 +3,324 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HonestFast: Fasting Tracker - Intermittent Fasting, Ramadan &amp; Sunnah Fasting</title>
-    <meta name="description" content="HonestFast is a fasting tracker for intermittent fasting and Islamic fasting. Track 16:8, 18:6, OMAD, Ramadan, Sehri, Iftar, Qada, and Sunnah fasts. Ketosis, autophagy stages, water tracking, Live Activity, Apple Watch. Free on iPhone.">
-    <link rel="canonical" href="https://khsalman.github.io/honestfast/">
-    <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
-    <link rel="stylesheet" href="/assets/css/lynx.css">
-    <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
-
-    <!-- Open Graph -->
+    <title>HonestFast: Ramadan, Qada and Sunnah Fasting Tracker</title>
+    <meta name="description" content="Track Ramadan, Qada and Sunnah fasts on iPhone and iPad. See the time left until Iftar, prayer times, Qibla and 134 authentic duas. Every Islamic fast is free. No ads.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://khsalman.github.io/honestfast/">
-    <meta property="og:title" content="HonestFast: Fasting Tracker - Intermittent Fasting, Ramadan &amp; Sunnah Fasting">
-    <meta property="og:description" content="Track 16:8, 18:6, OMAD, Ramadan, Sehri, Iftar, Qada, and Sunnah fasts. Fasting stages from Fed State to Deep Autophagy, water tracking, Live Activity, streaks and history.">
-    <meta property="og:image" content="https://khsalman.github.io/honestfast/HF-Icon.png">
     <meta property="og:site_name" content="LynxApps">
-
-    <!-- Twitter Card -->
+    <meta property="og:url" content="https://khsalman.github.io/honestfast/">
+    <meta property="og:title" content="HonestFast: Watch your fast fill the moon">
+    <meta property="og:description" content="A Ramadan, Qada and Sunnah fasting tracker with prayer times, Qibla and 134 authentic duas. Every Islamic fast is free. No ads.">
+    <meta property="og:image" content="https://khsalman.github.io/honestfast/og.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="HonestFast: Fasting Tracker">
-    <meta name="twitter:description" content="Intermittent fasting and Islamic fasting tracker. 16:8, OMAD, Ramadan mode, Sehri and Iftar times, Qada tracking, ketosis and autophagy stages.">
-    <meta name="twitter:image" content="https://khsalman.github.io/honestfast/HF-Icon.png">
-
-    <!-- JSON-LD Structured Data -->
+    <meta name="twitter:title" content="HonestFast: Watch your fast fill the moon">
+    <meta name="twitter:description" content="A Ramadan, Qada and Sunnah fasting tracker with prayer times, Qibla and 134 authentic duas. Every Islamic fast is free. No ads.">
+    <meta name="twitter:image" content="https://khsalman.github.io/honestfast/og.jpg">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "HonestFast: Fasting Tracker",
-      "description": "HonestFast is a fasting tracker for intermittent fasting and Islamic fasting. Track 16:8, 18:6, 20:4, OMAD, Ramadan, Qada, and Sunnah fasts. Fasting stages from Fed State to Deep Autophagy, water tracking, Live Activity, streaks and fasting history.",
-      "applicationCategory": "HealthApplication",
-      "operatingSystem": "iOS 16",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "url": "https://khsalman.github.io/honestfast/",
-      "downloadUrl": "https://apps.apple.com/us/app/honest-fast-track-your-fasts/id6786001645",
-      "publisher": {
-        "@type": "Organization",
-        "name": "LynxApps",
-        "url": "https://khsalman.github.io/"
-      }
+      "name": "HonestFast: Ramadan Fasting",
+      "operatingSystem": "iOS 18.0 or later",
+      "applicationCategory": "LifestyleApplication",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://apps.apple.com/app/id6786001645",
+      "description": "Tracks Ramadan, Qada and Sunnah fasts, with prayer times, Qibla and duas from the Quran and authentic hadith. Intermittent fasting is optional."
     }
     </script>
-
-    <style>
-        .icon-hero {
-            width: 110px;
-            height: 110px;
-            border-radius: 26px;
-            box-shadow: 0 8px 32px rgba(0,0,0,.18);
-            display: block;
-            margin-bottom: 28px;
-        }
-
-        /* Screenshot gallery */
-        .screenshot-gallery {
-            display: flex;
-            gap: 20px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            padding-bottom: 16px;
-            scrollbar-width: none;
-        }
-        .screenshot-gallery::-webkit-scrollbar { display: none; }
-        .screenshot-gallery img {
-            height: 520px;
-            width: auto;
-            border-radius: 28px;
-            scroll-snap-align: start;
-            flex-shrink: 0;
-            box-shadow: 0 8px 32px rgba(0,0,0,.15);
-            display: block;
-        }
-
-        /* Fasting plans */
-        .plans-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-        }
-        .plan-card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 24px 20px;
-            text-align: center;
-        }
-        .plan-card.featured {
-            border: 2px solid var(--accent);
-            background: var(--accent-soft);
-        }
-        .plan-card .plan-ratio { font-size: 28px; font-weight: 900; color: var(--accent); margin-bottom: 6px; }
-        .plan-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-        .plan-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
-
-        /* Fasting stages */
-        .stages-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            border: 1px solid var(--line);
-        }
-        .stage-item {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 20px 24px;
-            background: var(--card);
-            border-bottom: 1px solid var(--line);
-        }
-        .stage-item:last-child { border-bottom: none; }
-        .stage-num {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--accent-soft);
-            border: 2px solid var(--accent-border);
-            display: grid;
-            place-items: center;
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--accent);
-            flex-shrink: 0;
-        }
-        .stage-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
-        .stage-content p { font-size: 13px; color: var(--muted); }
-        .stage-time { font-size: 12px; font-weight: 600; color: var(--accent); margin-left: auto; white-space: nowrap; }
-
-        /* Ramadan section */
-        .ramadan-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-        .ramadan-item {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 28px;
-        }
-        .ramadan-item .r-icon { font-size: 32px; margin-bottom: 12px; }
-        .ramadan-item h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
-        .ramadan-item p { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
-
-        /* Feature detail two-column */
-        .feature-detail {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            align-items: center;
-            margin-top: 32px;
-        }
-        .feature-detail.reverse { direction: rtl; }
-        .feature-detail.reverse > * { direction: ltr; }
-        .feature-detail-text h2 { font-size: 30px; font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
-        .feature-detail-text p { font-size: 16px; color: var(--ink-2); line-height: 1.7; margin-bottom: 12px; }
-        .feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-        .feature-list li { display: flex; gap: 12px; font-size: 15px; color: var(--ink-2); }
-        .feature-list li::before { content: "\2713"; font-weight: 800; color: var(--accent); flex-shrink: 0; }
-
-        .highlight-box {
-            background: var(--accent-soft);
-            border: 1px solid var(--accent-border);
-            border-radius: var(--radius);
-            padding: 28px 32px;
-        }
-        .highlight-box p { font-size: 16px; color: var(--ink-2); line-height: 1.7; margin: 0; }
-        .highlight-box strong { color: var(--ink); }
-
-        /* Free vs Premium */
-        .free-premium {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 32px;
-        }
-        .fp-block {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 36px 32px;
-        }
-        .fp-block.premium {
-            border: 2px solid var(--accent);
-            position: relative;
-            overflow: hidden;
-        }
-        .fp-block.premium::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(600px 200px at 80% -20%, color-mix(in srgb, var(--g2) 8%, transparent), transparent 60%);
-            pointer-events: none;
-        }
-        .fp-block h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
-        .fp-block .fp-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
-        .fp-note { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
-        .fp-note p { font-size: 14px; color: var(--ink-2); line-height: 1.65; }
-        .fp-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-        .fp-list li { display: flex; gap: 12px; font-size: 15px; color: var(--ink-2); }
-        .fp-list li .icon { width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft); display: grid; place-items: center; flex-shrink: 0; font-size: 14px; }
-        .fp-list li strong { display: block; font-weight: 600; color: var(--ink); font-size: 14px; }
-        .fp-list li span { font-size: 13px; color: var(--muted); }
-
-        @media (max-width: 920px) {
-            .icon-hero { margin-left: auto; margin-right: auto; }
-        }
-        @media (max-width: 900px) {
-            .plans-grid { grid-template-columns: repeat(2, 1fr); }
-            .ramadan-grid { grid-template-columns: 1fr; }
-            .feature-detail { grid-template-columns: 1fr; gap: 28px; }
-            .feature-detail.reverse { direction: ltr; }
-            .free-premium { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 600px) {
-            .plans-grid { grid-template-columns: repeat(2, 1fr); }
-            .screenshot-gallery img { height: 380px; }
-        }
-    </style>
+    <link rel="canonical" href="https://khsalman.github.io/honestfast/">
+    <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
+    <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/honestfast/hf.css?v=1">
+    <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="hf">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
             <a href="/" class="brand"><img src="/svg/lynxapp-logo.png" alt="LynxApps"></a>
-            <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+            <button class="nav-toggle" aria-label="Menu">☰</button>
             <nav class="nav">
                 <a href="/" class="muted">&#8592; All apps</a>
-                <a href="#features">Features</a>
                 <a href="#ramadan">Ramadan</a>
-                <a href="#pricing">Pricing</a>
-                <a href="/honestfast/support/" class="nav-cta">Support</a>
+                <a href="#qada">Qada</a>
+                <a href="#prayer">Prayer</a>
+                <a href="#pricing">Free and Premium</a>
+                <a href="/honestfast/support/">Support</a>
+                <a href="https://apps.apple.com/app/id6786001645" class="nav-cta" target="_blank" rel="noopener">Download</a>
             </nav>
         </div>
     </header>
 
     <!-- Hero -->
-    <section id="main" class="hero">
-        <div class="container hero-grid">
+    <section id="main" class="hf-hero">
+        <svg class="hf-stars" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="#fff"><circle cx="98" cy="74" r="1.4" opacity="0.25"/><circle cx="1193" cy="59" r="1.7" opacity="0.32"/><circle cx="856" cy="71" r="0.5" opacity="0.50"/><circle cx="1291" cy="642" r="0.8" opacity="0.23"/><circle cx="1199" cy="406" r="0.5" opacity="0.32"/><circle cx="1140" cy="136" r="0.5" opacity="0.28"/><circle cx="1396" cy="185" r="0.5" opacity="0.51"/><circle cx="1458" cy="64" r="0.8" opacity="0.54"/><circle cx="1016" cy="696" r="0.7" opacity="0.63"/><circle cx="953" cy="599" r="1.8" opacity="0.40"/><circle cx="1431" cy="249" r="0.5" opacity="0.37"/><circle cx="1013" cy="351" r="1.1" opacity="0.36"/><circle cx="1048" cy="428" r="0.5" opacity="0.39"/><circle cx="1001" cy="431" r="0.5" opacity="0.57"/><circle cx="1565" cy="571" r="0.8" opacity="0.68"/><circle cx="1423" cy="358" r="0.8" opacity="0.52"/><circle cx="934" cy="70" r="1.4" opacity="0.72"/><circle cx="970" cy="713" r="1.0" opacity="0.23"/><circle cx="1436" cy="317" r="0.9" opacity="0.75"/><circle cx="912" cy="291" r="1.1" opacity="0.69"/><circle cx="710" cy="23" r="1.8" opacity="0.40"/><circle cx="1251" cy="119" r="0.7" opacity="0.32"/><circle cx="1512" cy="253" r="0.6" opacity="0.70"/><circle cx="1016" cy="82" r="0.5" opacity="0.42"/><circle cx="1398" cy="389" r="1.9" opacity="0.28"/><circle cx="477" cy="12" r="0.7" opacity="0.52"/><circle cx="1159" cy="326" r="1.9" opacity="0.58"/><circle cx="1055" cy="632" r="0.9" opacity="0.61"/><circle cx="935" cy="696" r="1.3" opacity="0.42"/><circle cx="1299" cy="410" r="0.5" opacity="0.24"/><circle cx="1256" cy="26" r="0.5" opacity="0.31"/><circle cx="1299" cy="258" r="1.9" opacity="0.53"/><circle cx="971" cy="125" r="0.5" opacity="0.47"/><circle cx="954" cy="491" r="0.7" opacity="0.25"/><circle cx="1516" cy="271" r="0.7" opacity="0.58"/><circle cx="1057" cy="23" r="0.5" opacity="0.72"/><circle cx="1413" cy="556" r="1.7" opacity="0.62"/><circle cx="1090" cy="554" r="1.3" opacity="0.38"/><circle cx="1553" cy="199" r="1.3" opacity="0.65"/><circle cx="1515" cy="232" r="0.5" opacity="0.47"/><circle cx="1497" cy="29" r="2.1" opacity="0.63"/><circle cx="967" cy="265" r="0.5" opacity="0.53"/><circle cx="1480" cy="357" r="1.9" opacity="0.40"/><circle cx="1278" cy="624" r="1.4" opacity="0.46"/><circle cx="1337" cy="352" r="1.3" opacity="0.25"/><circle cx="1352" cy="122" r="1.7" opacity="0.63"/><circle cx="1536" cy="204" r="0.7" opacity="0.30"/><circle cx="1302" cy="340" r="0.5" opacity="0.72"/><circle cx="1478" cy="405" r="0.7" opacity="0.61"/><circle cx="260" cy="28" r="0.5" opacity="0.70"/><circle cx="1343" cy="149" r="0.9" opacity="0.53"/><circle cx="971" cy="673" r="1.8" opacity="0.29"/><circle cx="1122" cy="134" r="0.5" opacity="0.64"/><circle cx="1487" cy="665" r="0.5" opacity="0.61"/><circle cx="1026" cy="246" r="1.2" opacity="0.38"/><circle cx="1114" cy="429" r="1.4" opacity="0.23"/><circle cx="1515" cy="362" r="1.7" opacity="0.56"/><circle cx="1058" cy="430" r="1.4" opacity="0.68"/><circle cx="1045" cy="19" r="1.6" opacity="0.63"/><circle cx="1246" cy="4" r="1.2" opacity="0.28"/><circle cx="1267" cy="742" r="0.5" opacity="0.23"/><circle cx="1397" cy="530" r="0.7" opacity="0.47"/><circle cx="1590" cy="108" r="1.6" opacity="0.23"/><circle cx="1039" cy="463" r="0.8" opacity="0.62"/><circle cx="1035" cy="620" r="0.7" opacity="0.58"/><circle cx="926" cy="520" r="0.7" opacity="0.46"/><circle cx="1071" cy="265" r="1.8" opacity="0.69"/><circle cx="905" cy="323" r="0.5" opacity="0.33"/><circle cx="1371" cy="310" r="1.3" opacity="0.69"/><circle cx="1317" cy="676" r="0.6" opacity="0.34"/><circle cx="1446" cy="441" r="2.1" opacity="0.42"/><circle cx="749" cy="19" r="0.6" opacity="0.45"/><circle cx="1440" cy="18" r="0.6" opacity="0.48"/></svg>
+        <div class="container">
             <div>
-                <img src="/honestfast/HF-Icon.png" alt="HonestFast: Fasting Tracker app icon" class="icon-hero">
-                <span class="eyebrow">Fasting Tracker</span>
-                <h1>Fast with<br><span class="gradient-text">purpose.</span></h1>
-                <p class="lead">HonestFast is a fasting tracker for both intermittent fasting and Islamic fasting. Track 16:8, 18:6, 20:4, and OMAD, or use dedicated Ramadan and Sunnah fasting tools to stay consistent with your fasting routine.</p>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/honest-fast-track-your-fasts/id6786001645" class="btn btn-primary">Download on App Store</a>
-                    <a href="#features" class="btn btn-ghost">Explore features</a>
+                <div class="hf-app"><img src="/honestfast/icon.webp" width="60" height="60" alt=""><span>HonestFast for iPhone and iPad</span></div>
+                <h1>Watch your fast <em>fill the moon</em></h1>
+                <p class="lead">A new moon at Fajr, a full moon at Iftar. HonestFast keeps track of Ramadan, the fasts you still owe and the Sunnah days in between.</p>
+                <div class="hf-actions">
+                    <a href="https://apps.apple.com/app/id6786001645" class="btn btn-lg hf-btn" target="_blank" rel="noopener">Download on the App Store</a>
+                    <a href="#ramadan" class="btn btn-lg hf-line">See what it does</a>
                 </div>
-                <div class="hero-meta">
-                    <div><div class="m-val gradient-text">Free</div><div class="m-lbl">To start</div></div>
-                    <div><div class="m-val gradient-text">6</div><div class="m-lbl">Fasting stages</div></div>
-                    <div><div class="m-val gradient-text">iOS 16+</div><div class="m-lbl">iPhone</div></div>
-                </div>
+                <p class="hf-facts">Every Islamic fast is free to track. No ads. No account.</p>
             </div>
-            <div class="hero-visual">
-                <div class="device">
-                    <div class="device-screen">
-                        <div class="d-icon"><img src="/honestfast/HF-Icon.png" alt="HonestFast app icon"></div>
-                        <div class="d-title">HonestFast</div>
-                        <div class="d-sub">Fasting Tracker</div>
+            <div class="hf-moon">
+                <svg viewBox="0 0 400 400" aria-hidden="true"><defs>
+                    <radialGradient id="glow"><stop offset=".5" stop-color="#FFE8B2" stop-opacity=".42"/><stop offset=".72" stop-color="#FFE2A0" stop-opacity=".12"/><stop offset="1" stop-color="#FFE2A0" stop-opacity="0"/></radialGradient>
+                    <radialGradient id="dark"><stop offset="0" stop-color="#26345C"/><stop offset="1" stop-color="#131C36"/></radialGradient>
+                    <radialGradient id="light" cx=".62" cy=".36" r=".72"><stop offset="0" stop-color="#FFFDF4"/><stop offset=".5" stop-color="#F9EAC3"/><stop offset="1" stop-color="#E0C283"/></radialGradient>
+                    <radialGradient id="c1"><stop offset=".5" stop-color="#B8955A" stop-opacity=".8"/><stop offset="1" stop-color="#B8955A" stop-opacity="0"/></radialGradient>
+                    <radialGradient id="c2"><stop offset=".5" stop-color="#000" stop-opacity=".8"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+                    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter>
+                    <clipPath id="disc"><circle cx="200" cy="200" r="200"/></clipPath>
+                    <mask id="phase" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><path id="lit" d="M200 -40H440V440H200V400C142.0 400 94.9 310.5 94.9 200C94.9 89.5 142.0 0 200 0Z" fill="#fff" filter="url(#soft)"/></mask></defs>
+                    <circle cx="200" cy="200" r="330" fill="url(#glow)"/>
+                    <g clip-path="url(#disc)"><circle cx="200" cy="200" r="200" fill="url(#dark)"/><circle cx="144" cy="132" r="60" fill="url(#c2)" opacity="0.25"/><circle cx="220" cy="108" r="40" fill="url(#c2)" opacity="0.25"/><circle cx="252" cy="180" r="52" fill="url(#c2)" opacity="0.25"/><circle cx="160" cy="220" r="44" fill="url(#c2)" opacity="0.25"/><circle cx="280" cy="264" r="28" fill="url(#c2)" opacity="0.25"/><circle cx="108" cy="248" r="24" fill="url(#c2)" opacity="0.2"/><circle cx="208" cy="304" r="18" fill="url(#c2)" opacity="0.2"/><circle cx="316" cy="152" r="12" fill="url(#c2)" opacity="0.2"/><circle cx="184" cy="56" r="10" fill="url(#c2)" opacity="0.2"/><circle cx="244" cy="344" r="10" fill="url(#c2)" opacity="0.2"/><circle cx="76" cy="176" r="12" fill="url(#c2)" opacity="0.2"/><g mask="url(#phase)"><circle cx="200" cy="200" r="200" fill="url(#light)"/><circle cx="144" cy="132" r="60" fill="url(#c1)" opacity="0.3"/><circle cx="220" cy="108" r="40" fill="url(#c1)" opacity="0.3"/><circle cx="252" cy="180" r="52" fill="url(#c1)" opacity="0.3"/><circle cx="160" cy="220" r="44" fill="url(#c1)" opacity="0.3"/><circle cx="280" cy="264" r="28" fill="url(#c1)" opacity="0.3"/><circle cx="108" cy="248" r="24" fill="url(#c1)" opacity="0.24"/><circle cx="208" cy="304" r="18" fill="url(#c1)" opacity="0.24"/><circle cx="316" cy="152" r="12" fill="url(#c1)" opacity="0.24"/><circle cx="184" cy="56" r="10" fill="url(#c1)" opacity="0.24"/><circle cx="244" cy="344" r="10" fill="url(#c1)" opacity="0.24"/><circle cx="76" cy="176" r="12" fill="url(#c1)" opacity="0.24"/></g></g>
+                    <circle cx="200" cy="200" r="199" fill="none" stroke="#fff" stroke-opacity=".16"/></svg>
+                <label for="fast-time" class="until" id="until">Until Iftar</label>
+                <output class="hf-num" id="left" for="fast-time">2h 57m</output>
+                <div class="hf-slide">
+                    <input type="range" id="fast-time" min="0" max="746" value="569" step="1" aria-valuetext="2 hours 57 minutes until Iftar">
+                    <p><span>Fajr 5:18 AM</span><span>Iftar 5:44 PM</span></p>
+                </div>
+                <small>Drag to move through a day of Ramadan in New York.</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ramadan -->
+    <section class="hf-sec night" id="ramadan">
+        <div class="container hf-split">
+            <div>
+                <h2>Ramadan, <em>day by day</em></h2>
+                <p class="hf-intro">Start at Fajr and the app counts down to Iftar where you are. Finish a fast and its day is marked for you.</p>
+                <ul class="hf-list">
+                    <li>The whole month on one card, with its Islamic dates</li>
+                    <li>A reminder before Suhoor ends, and another at Iftar</li>
+                    <li>Move the Islamic date a day if the moon was sighted differently where you live</li>
+                </ul>
+                <div class="hf-live" role="img" aria-label="Lock Screen timer: Islamic fast, 2 hours 57 minutes until Iftar">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#3A456B" stroke-width="5"/><circle cx="24" cy="24" r="20" fill="none" stroke="#FFDF9A" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="76 100" transform="rotate(-90 24 24)"/></svg>
+                    <div><strong>Islamic fast</strong><span>Fasting</span></div>
+                    <div><b class="hf-num">2:57:43</b><span>until Iftar</span></div>
+                </div>
+                <p class="hf-cap">Turn on the Lock Screen timer and the countdown stays in view, in the Dynamic Island too. It never says which kind of fast it is, because other people can see it.</p>
+            </div>
+            <div class="hf-ph"><img src="/honestfast/screens/ramadan.webp" width="720" height="1565" alt="The Ramadan tracker in HonestFast: day 20 of 29, with 19 days marked as fasted" loading="lazy"></div>
+        </div>
+    </section>
+
+    <!-- Qada -->
+    <section class="hf-sec dusk" id="qada">
+        <div class="container hf-split">
+            <div>
+                <h2>Finish the fasts <em>you owe</em></h2>
+                <p class="hf-intro">Keep a count of your Qada fasts, pick the weekdays that suit you and see the day you'll be done. Try it here, then keep it in the app.</p>
+                <ul class="hf-list">
+                    <li>Log a Qada fast and the count goes down by itself</li>
+                    <li>If a day passes, the plan moves on. It's never shown as missed</li>
+                    <li>Reminders never mention Qada</li>
+                </ul>
+            </div>
+            <form class="hf-plan" id="planner" onsubmit="return false">
+                <label class="owe" for="owed">Fasts to make up <input type="number" id="owed" min="1" max="999" value="6" inputmode="numeric"></label>
+                <fieldset>
+                    <legend>Days that suit you</legend>
+                    <div class="hf-week">
+                        <label><input type="checkbox" value="1" checked aria-label="Monday"><span aria-hidden="true">Mon</span></label>
+                        <label><input type="checkbox" value="2" aria-label="Tuesday"><span aria-hidden="true">Tue</span></label>
+                        <label><input type="checkbox" value="3" aria-label="Wednesday"><span aria-hidden="true">Wed</span></label>
+                        <label><input type="checkbox" value="4" checked aria-label="Thursday"><span aria-hidden="true">Thu</span></label>
+                        <label><input type="checkbox" value="5" aria-label="Friday"><span aria-hidden="true">Fri</span></label>
+                        <label><input type="checkbox" value="6" aria-label="Saturday"><span aria-hidden="true">Sat</span></label>
+                        <label><input type="checkbox" value="0" aria-label="Sunday"><span aria-hidden="true">Sun</span></label>
                     </div>
-                    <div class="device-float f1"><span class="dot">&#128293;</span> 14:23 fasting</div>
-                    <div class="device-float f2"><span class="dot">&#9889;</span> Ketosis reached</div>
+                </fieldset>
+                <div class="hf-done" aria-live="polite">
+                    <span id="done-label">You'll be done by</span>
+                    <strong class="hf-num" id="done-date">Turn on JavaScript to see the date</strong>
+                    <span id="done-hijri"></span>
                 </div>
+                <p class="hf-cap">Ramadan, both Eids and the three days after Eid al-Adha are left out. Islamic dates can differ by a day where you live.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Prayer -->
+    <section class="hf-sec day" id="prayer">
+        <div class="container hf-split flip">
+            <div class="hf-pair">
+                <div class="hf-ph"><img src="/honestfast/screens/prayer.webp" width="720" height="1565" alt="Prayer times for the day, with a countdown to Asr and the sun's path across the sky" loading="lazy"></div>
+                <div class="hf-ph"><img src="/honestfast/screens/qibla.webp" width="720" height="1565" alt="The Qibla compass, green because the phone is facing the Kaaba" loading="lazy"></div>
+            </div>
+            <div>
+                <h2>Prayer times and <em>Qibla</em></h2>
+                <p class="hf-intro">Fajr to Isha for where you are, or for any of nearly 600 cities. Times are worked out on your phone from the sun's position.</p>
+                <ul class="hf-list">
+                    <li>An alert for each prayer, if you want one</li>
+                    <li>Seven calculation methods, and both Asr options</li>
+                    <li>A compass that turns green when you face the Qibla</li>
+                </ul>
+                <p class="hf-small">If your mosque's times differ, follow your mosque.</p>
             </div>
         </div>
     </section>
 
-    <!-- Screenshot gallery -->
-    <section class="section-sm">
+    <!-- Duas -->
+    <section class="hf-sec green" id="duas">
+        <div class="container hf-split">
+            <div>
+                <h2>134 duas, <em>each with its source</em></h2>
+                <p class="hf-intro">From the Quran and authentic hadith, in Arabic with the meaning in your language. Find one by what you need, save it, or share it as a card.</p>
+                <blockquote class="hf-dua">
+                    <p lang="ar" dir="rtl">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ</p>
+                    <p>Thirst is gone, the veins are moist again, and the reward is certain, if Allah wills.</p>
+                    <footer>When breaking your fast. Sunan Abi Dawud 2357, graded hasan</footer>
+                </blockquote>
+                <ul class="hf-tags" aria-label="Some of the categories">
+                    <li>Fasting</li><li>Rizq and debt</li><li>Health and healing</li><li>Forgiveness</li><li>Marriage and children</li><li>Worry and hard times</li><li>Protection</li><li>Travel</li><li>For the deceased</li>
+                </ul>
+            </div>
+            <div class="hf-ph"><img src="/honestfast/screens/duas.webp" width="720" height="1565" alt="The Duas tab, with a dua for this moment and duas sorted by need" loading="lazy"></div>
+        </div>
+    </section>
+
+    <!-- Family -->
+    <section class="hf-sec night" id="family">
+        <div class="container hf-split flip">
+            <div class="hf-fam">
+                <div class="hf-ph"><img src="/honestfast/screens/family.webp" width="720" height="1565" alt="The Family screen: two children with half day and full fast buttons, and adults marked Fasts stay private" loading="lazy"></div>
+                <img class="card" src="/honestfast/screens/first-fast.webp" width="780" height="1356" alt="A green card with lanterns and a full moon that says: Yusuf, first full fast" loading="lazy">
+            </div>
+            <div>
+                <h2>Your child's <em>first fast</em></h2>
+                <p class="hf-intro">Mark half days and full fasts for your children. When the first full one comes, there's a card to keep and send to the family.</p>
+                <ul class="hf-list">
+                    <li>Children's days are kept on your devices and in your own iCloud</li>
+                    <li>Older children and adults are never tracked: their row only says "Fasts stay private"</li>
+                    <li>An Eid card for everyone, the same for each person</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sunnah -->
+    <section class="hf-sec dusk" id="sunnah">
+        <div class="container hf-split">
+            <div>
+                <h2>Know every <em>Sunnah fast</em></h2>
+                <p class="hf-intro">See which days are coming and why they matter, and get a reminder the evening before.</p>
+                <ul class="hf-list">
+                    <li>Mondays and Thursdays</li>
+                    <li>The White Days: the 13th, 14th and 15th of each Islamic month</li>
+                    <li>Arafah, Ashura and the day before it</li>
+                    <li>The first days of Dhul Hijjah, and six days of Shawwal</li>
+                </ul>
+                <p class="hf-cap">On days when fasting isn't allowed, such as Eid, the app doesn't offer a fast.</p>
+            </div>
+            <div class="hf-ph"><img src="/honestfast/screens/days.webp" width="720" height="1565" alt="Days to fast: the Day of Arafah, White days, and Mondays and Thursdays in May and June" loading="lazy"></div>
+        </div>
+    </section>
+
+    <!-- Privacy and the rest -->
+    <section class="hf-sec deep" id="private">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">App Screenshots</span>
-                <h2>See HonestFast in action</h2>
-            </div>
+            <h2>A missed fast is <em>nobody's business</em></h2>
+            <p class="hf-intro">There are good reasons not to fast, and some of them are private. The app is built around that.</p>
+            <dl class="hf-points">
+                <div><dt>Hide your fasting days</dt><dd>One switch takes your week, streaks and Qada off the main screen. They stay in Progress, behind a tap.</dd></div>
+                <div><dt>Your journal is yours</dt><dd>Fasts are saved on your device and sync through your own iCloud. There's no account, and we can't see your journal.</dd></div>
+                <div><dt>What we do receive</dt><dd>Basic usage, such as a fast being started or ended and its type, plus crash reports, through Google Firebase. The <a href="/honestfast/privacy/">privacy policy</a> lists it all.</dd></div>
+            </dl>
         </div>
-        <div style="padding: 0 max(24px, calc((100vw - 1200px)/2));">
-            <div class="screenshot-gallery">
-                <img src="/honestfast/screenshots/HF-Splash-iPhone-01.png" alt="HonestFast - Fasting timer with metabolic stage tracking">
-                <img src="/honestfast/screenshots/HF-Splash-iPhone-02.png" alt="HonestFast - Intermittent fasting plans 16:8, 18:6, OMAD">
-                <img src="/honestfast/screenshots/HF-Splash-iPhone-03.png" alt="HonestFast - Ramadan mode with Sehri and Iftar times">
-                <img src="/honestfast/screenshots/HF-Splash-iPhone-04.png" alt="HonestFast - Prayer times and Hijri calendar">
-                <img src="/honestfast/screenshots/HF-Splash-iPhone-05.png" alt="HonestFast - Water tracking and hydration log">
-                <img src="/honestfast/screenshots/HF-Splash-iPhone-06.png" alt="HonestFast - Fasting history and streak view">
-                <img src="/honestfast/screenshots/HF-Splash-iPhone-07.png" alt="HonestFast - Analytics and fasting insights">
-                <img src="/honestfast/screenshots/HF-Splash-iPhone-08.png" alt="HonestFast - Live Activity on Lock Screen and Dynamic Island">
+    </section>
+
+    <!-- Intermittent -->
+    <section class="hf-sec night" id="intermittent">
+        <div class="container hf-split flip">
+            <div class="hf-ph"><img src="/honestfast/screens/intermittent.webp" width="720" height="1565" alt="An intermittent fast running for 12 hours 40 minutes, with its start and goal times" loading="lazy"></div>
+            <div>
+                <h2>Intermittent fasting, <em>if you want it</em></h2>
+                <p class="hf-intro">It's off until you turn it on in Settings. Then plans like 16:8 sit next to Islamic fasting, with the same moon.</p>
+                <ul class="hf-list">
+                    <li>Plans from 12:12 to 72 hours, or your own window of 10 to 48 hours</li>
+                    <li>Typical fasting stages, water and weight</li>
+                    <li>A safety check before any fast of a day or longer</li>
+                </ul>
+                <p class="hf-cap">HonestFast isn't medical advice. If you're pregnant, ill or taking medication, speak to your doctor before fasting.</p>
             </div>
         </div>
     </section>
 
-    <!-- Intermittent fasting -->
-    <section class="section" id="features">
+    <!-- Free and Premium -->
+    <section class="hf-sec paper" id="pricing">
         <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Intermittent fasting</span>
-                <h2>Intermittent fasting made simple</h2>
-                <p>Start a fast with one tap and choose from the most popular fasting plans. Track your progress in real time and see exactly how long you have been fasting.</p>
+            <h2>Every Islamic fast is free</h2>
+            <p class="hf-intro">So are prayer times, the Qibla and all the duas. Premium is for your full record, your family and longer plans.</p>
+            <div class="hf-plans table-wrap">
+                <table class="comp-table">
+                    <thead><tr><th>What you get</th><th>Free</th><th>Premium</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Ramadan, Qada and Sunnah fasts</th><td>Unlimited</td><td>Unlimited</td></tr>
+                        <tr><th scope="row">Prayer times, alerts and Qibla</th><td>Yes</td><td>Yes</td></tr>
+                        <tr><th scope="row">All 134 duas, with cards to share</th><td>Yes</td><td>Yes</td></tr>
+                        <tr><th scope="row">Qada count and finish date</th><td>Yes</td><td>Yes</td></tr>
+                        <tr><th scope="row">Qada plan</th><td>Next 3 days</td><td>Every day, with reminders</td></tr>
+                        <tr><th scope="row">Days to fast</th><td>Next 30 days</td><td>The whole year</td></tr>
+                        <tr><th scope="row">Journal</th><td>Latest 3 fasts</td><td>Every fast</td></tr>
+                        <tr><th scope="row">Streaks, calendar and patterns</th><td>Until your 3rd fast</td><td>Yes</td></tr>
+                        <tr><th scope="row">Family members</th><td>One</td><td>As many as you like</td></tr>
+                        <tr><th scope="row">Intermittent fasts</th><td>3, up to 16:8</td><td>Unlimited, any plan</td></tr>
+                        <tr><th scope="row">Ads</th><td>None</td><td>None</td></tr>
+                    </tbody>
+                </table>
             </div>
-            <div class="plans-grid reveal">
-                <div class="plan-card featured">
-                    <div class="plan-ratio">16:8</div>
-                    <h4>16:8 Fasting</h4>
-                    <p>16 hours fasting, 8-hour eating window. The most popular intermittent fasting protocol.</p>
-                </div>
-                <div class="plan-card">
-                    <div class="plan-ratio">18:6</div>
-                    <h4>18:6 Fasting</h4>
-                    <p>18 hours fasting, 6-hour eating window. A step up for experienced fasters.</p>
-                </div>
-                <div class="plan-card">
-                    <div class="plan-ratio">20:4</div>
-                    <h4>20:4 Warrior</h4>
-                    <p>20 hours fasting, 4-hour eating window. Extended fast for deeper ketosis.</p>
-                </div>
-                <div class="plan-card">
-                    <div class="plan-ratio">OMAD</div>
-                    <h4>One Meal a Day</h4>
-                    <p>23+ hours fasting, one meal. Maximum discipline and simplicity.</p>
-                </div>
-            </div>
-            <div style="margin-top: 20px;" class="reveal">
-                <div class="highlight-box">
-                    <p><strong>HonestFast Premium</strong> lets you create <strong>custom fasting plans from 10 to 48 hours</strong> - for every fasting style from 12:12 to extended multi-day fasts.</p>
+            <p class="hf-small">Fasts beyond the free limit are still saved, and open with Premium. Premium comes as a monthly or yearly subscription, or a one-time lifetime purchase. The app shows the price in your currency before you buy. This page describes version 7.0. If you used the app before it, you keep what was free for you.</p>
+
+            <div class="hf-qa" id="faq">
+                <div><h2>Questions</h2><p class="hf-intro">More answers on the <a href="/honestfast/support/">support page</a>.</p></div>
+                <div class="faq">
+                    <details class="faq-item">
+                        <summary class="faq-q"><span>I have the older version. Do I lose my fasts?</span><span class="chev" aria-hidden="true">+</span></summary>
+                        <div class="faq-a"><p>No. Update from the App Store and your saved fasts come with you. The ads are gone too.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-q"><span>Where do the duas come from?</span><span class="chev" aria-hidden="true">+</span></summary>
+                        <div class="faq-a"><p>The Quran, al-Bukhari, Muslim, and other hadith collections where the hadith is graded sahih or hasan. Each dua shows its reference, and the grade where it's outside al-Bukhari and Muslim.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-q"><span>Does it work without internet?</span><span class="chev" aria-hidden="true">+</span></summary>
+                        <div class="faq-a"><p>Yes. Prayer times, the Qibla, duas and the timer all work offline once your place is set. iCloud sync waits until you're back online.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-q"><span>Which languages does it speak?</span><span class="chev" aria-hidden="true">+</span></summary>
+                        <div class="faq-a"><p>English, Arabic, Urdu, Turkish and Indonesian.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-q"><span>Which devices does it work on?</span><span class="chev" aria-hidden="true">+</span></summary>
+                        <div class="faq-a"><p>iPhone and iPad with iOS or iPadOS 18 or later. There's no Apple Watch app.</p></div>
+                    </details>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Fasting stages -->
-    <section class="section">
+    <!-- Download -->
+    <section class="hf-sec night hf-get" id="download">
         <div class="container">
-            <div class="feature-detail reveal">
-                <div class="feature-detail-text">
-                    <span class="eyebrow">Metabolic stages</span>
-                    <h2>Understand your fasting stages</h2>
-                    <p>As your fast progresses, your body moves through distinct metabolic states. HonestFast tracks your current stage in real time so you always know exactly where you are in your fast.</p>
-                    <p>From the initial fed state all the way to deep autophagy, see your current stage update as you fast - and understand what your body is doing at every step.</p>
-                </div>
-                <div>
-                    <div class="stages-list">
-                        <div class="stage-item">
-                            <div class="stage-num">1</div>
-                            <div class="stage-content">
-                                <h4>Fed State</h4>
-                                <p>Body digesting and absorbing nutrients from the last meal</p>
-                            </div>
-                            <div class="stage-time">0-4 hrs</div>
-                        </div>
-                        <div class="stage-item">
-                            <div class="stage-num">2</div>
-                            <div class="stage-content">
-                                <h4>Catabolic State</h4>
-                                <p>Blood sugar normalizes, insulin drops, glycogen begins depleting</p>
-                            </div>
-                            <div class="stage-time">4-8 hrs</div>
-                        </div>
-                        <div class="stage-item">
-                            <div class="stage-num">3</div>
-                            <div class="stage-content">
-                                <h4>Fat Burning</h4>
-                                <p>Glycogen stores depleted, body switches to burning fat for fuel</p>
-                            </div>
-                            <div class="stage-time">8-12 hrs</div>
-                        </div>
-                        <div class="stage-item">
-                            <div class="stage-num">4</div>
-                            <div class="stage-content">
-                                <h4>Ketosis</h4>
-                                <p>Liver produces ketone bodies; brain and body run on ketones</p>
-                            </div>
-                            <div class="stage-time">12-18 hrs</div>
-                        </div>
-                        <div class="stage-item">
-                            <div class="stage-num">5</div>
-                            <div class="stage-content">
-                                <h4>Autophagy</h4>
-                                <p>Cellular cleanup begins - damaged cells are broken down and recycled</p>
-                            </div>
-                            <div class="stage-time">18-24 hrs</div>
-                        </div>
-                        <div class="stage-item">
-                            <div class="stage-num">6</div>
-                            <div class="stage-content">
-                                <h4>Deep Autophagy</h4>
-                                <p>Peak cellular renewal and immune function regeneration</p>
-                            </div>
-                            <div class="stage-time">24+ hrs</div>
-                        </div>
-                    </div>
-                </div>
+            <div>
+                <h2>Be ready <em>before Ramadan</em></h2>
+                <p class="hf-intro">Set your city, count what you owe and add your family. It takes a few minutes.</p>
+                <a href="https://apps.apple.com/app/id6786001645" class="btn btn-lg hf-btn" target="_blank" rel="noopener">Download on the App Store</a>
+            </div>
+            <div class="qr">
+                <img src="/honestfast/appstore-qr.svg" width="168" height="168" alt="Scan to download HonestFast on the App Store">
+                <span>Scan with your iPhone camera</span>
             </div>
         </div>
     </section>
 
-    <!-- Ramadan mode -->
-    <section class="section" id="ramadan">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Islamic fasting</span>
-                <h2>Built for Ramadan</h2>
-                <p>HonestFast includes a dedicated Ramadan mode with tools designed specifically for fasting during Ramadan - from automatic Sehri and Iftar times to prayer times and Qada tracking.</p>
-            </div>
-            <div class="ramadan-grid reveal">
-                <div class="ramadan-item">
-                    <div class="r-icon">&#9790;&#65039;</div>
-                    <h3>Automatic Ramadan detection</h3>
-                    <p>HonestFast uses the Hijri calendar to automatically detect Ramadan. No manual setup needed - the app knows when Ramadan begins and switches to Ramadan mode.</p>
-                </div>
-                <div class="ramadan-item">
-                    <div class="r-icon">&#127759;</div>
-                    <h3>Sehri and Iftar times</h3>
-                    <p>Astronomically calculated Sehri (Suhoor) and Iftar times for your exact location. Set individual reminders so you never miss Sehri or Iftar.</p>
-                </div>
-                <div class="ramadan-item">
-                    <div class="r-icon">&#128204;</div>
-                    <h3>Prayer times</h3>
-                    <p>Full prayer times for your location - Fajr, Dhuhr, Asr, Maghrib, and Isha. Supports both location-based and city selection for accurate times worldwide.</p>
-                </div>
-                <div class="ramadan-item">
-                    <div class="r-icon">&#128203;</div>
-                    <h3>Qada fasting tracker</h3>
-                    <p>Track missed Ramadan fasts and your Qada (makeup) fasting. Keep a clear record of which fasts still need to be made up throughout the year.</p>
-                </div>
-                <div class="ramadan-item">
-                    <div class="r-icon">&#127358;</div>
-                    <h3>Sunnah and voluntary fasts</h3>
-                    <p>Plan and track voluntary Islamic fasts alongside your regular routine. Track Ramadan, Qada, and voluntary Sunnah fasts in one place throughout the year.</p>
-                </div>
-                <div class="ramadan-item">
-                    <div class="r-icon">&#128337;</div>
-                    <h3>Voluntary Fajr to Maghrib</h3>
-                    <p>Log voluntary Sunnah fasts from Fajr to Maghrib. HonestFast calculates the fast duration automatically based on your local prayer times.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Live Activity + Water -->
-    <section class="section">
-        <div class="container">
-            <div class="feature-detail reveal">
-                <div class="feature-detail-text">
-                    <span class="eyebrow">Live Activity</span>
-                    <h2>Keep your fast visible, everywhere</h2>
-                    <p>Live Activities show your fasting timer, progress, fasting plan, and start and end times directly on the Lock Screen and Dynamic Island - so you never need to open the app to check how long you have been fasting.</p>
-                    <p>Log water directly from your Live Activity during supported fasts, without unlocking your phone.</p>
-                    <ul class="feature-list">
-                        <li>Real-time fasting timer on the Lock Screen</li>
-                        <li>Dynamic Island integration</li>
-                        <li>Fasting plan, start and end times visible at a glance</li>
-                        <li>Log water from the Lock Screen</li>
-                        <li>Home Screen widgets for quick progress check</li>
-                    </ul>
-                </div>
-                <div class="feature-detail-visual">
-                    <div style="background: linear-gradient(135deg, var(--accent-soft), var(--bg)); border-radius: var(--radius-lg); padding: 40px; text-align: center; border: 1px solid var(--accent-border);">
-                        <div style="font-size: 56px; margin-bottom: 16px;">&#127963;</div>
-                        <div style="font-size: 18px; font-weight: 800; color: var(--ink); margin-bottom: 8px;">Live Activity</div>
-                        <div style="font-size: 13px; color: var(--muted); margin-bottom: 24px;">Always visible on your Lock Screen</div>
-                        <div style="background: #1c1c1e; border-radius: 16px; padding: 16px 20px; text-align: left;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                                <span style="font-size: 12px; color: #8e8e93;">HonestFast</span>
-                                <span style="font-size: 12px; color: #8e8e93;">16:8 Fast</span>
-                            </div>
-                            <div style="font-size: 28px; font-weight: 800; color: #f97316; margin-bottom: 4px;">14h 23m</div>
-                            <div style="background: rgba(249,115,22,.2); height: 6px; border-radius: 3px; margin-bottom: 8px; overflow: hidden;">
-                                <div style="background: #f97316; height: 100%; width: 75%; border-radius: 3px;"></div>
-                            </div>
-                            <div style="font-size: 11px; color: #8e8e93;">Iftar in 1h 37m &nbsp;&#183;&nbsp; &#128167; 1.4L today</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Water tracking + Streaks -->
-    <section class="section">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Hydration and history</span>
-                <h2>Water tracking and fasting history</h2>
-                <p>Staying hydrated during a fast is essential. HonestFast makes water logging frictionless - and keeps a complete record of every fast you complete.</p>
-            </div>
-            <div class="grid grid-3 reveal">
-                <div class="feature">
-                    <div class="f-icon">&#128167;</div>
-                    <h3>Water tracking</h3>
-                    <p>Log water from the app or directly from your Lock Screen Live Activity. Daily water count resets automatically and syncs across Apple devices.</p>
-                </div>
-                <div class="feature">
-                    <div class="f-icon">&#128293;</div>
-                    <h3>Fasting streaks</h3>
-                    <p>Build consistency. See your current and longest fasting streaks, and watch your discipline compound over time.</p>
-                </div>
-                <div class="feature">
-                    <div class="f-icon">&#128218;</div>
-                    <h3>Fasting history</h3>
-                    <p>Review completed fasts with full details - duration, fasting plan, and metabolic stage reached. Create share cards to celebrate milestones.</p>
-                </div>
-                <div class="feature">
-                    <div class="f-icon">&#128200;</div>
-                    <h3>Smart insights</h3>
-                    <p>View fasting trends, heatmaps, plan performance, and metabolic stage analytics. Understand how your fasting routine changes over time. (Premium)</p>
-                </div>
-                <div class="feature">
-                    <div class="f-icon">&#10084;&#65039;</div>
-                    <h3>Apple Health</h3>
-                    <p>Connect HonestFast with Apple Health to read and write body weight data alongside your fasting records.</p>
-                </div>
-                <div class="feature">
-                    <div class="f-icon">&#9729;&#65039;</div>
-                    <h3>iCloud sync</h3>
-                    <p>Keep your fasting history available across all your Apple devices. Active fasting and water tracking can stay synchronized when supported.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Free vs Premium -->
-    <section class="section" id="pricing">
-        <div class="container">
-            <div class="section-head reveal">
-                <span class="eyebrow">Pricing</span>
-                <h2>Start free. Go deeper with Premium.</h2>
-                <p>HonestFast is free to download with all core fasting tools included. Premium unlocks advanced analytics and custom fasting plans for fasters who want to go further.</p>
-            </div>
-            <div class="free-premium reveal">
-                <div class="fp-block">
-                    <h3>HonestFast Free</h3>
-                    <p class="fp-sub">Everything you need to start fasting.</p>
-                    <ul class="fp-list">
-                        <li><span class="icon">&#9201;</span><div><strong>Fasting timer and preset plans</strong><span>16:8, 18:6, 20:4, and OMAD</span></div></li>
-                        <li><span class="icon">&#9889;</span><div><strong>Metabolic stage tracking</strong><span>Fed State to Deep Autophagy in real time</span></div></li>
-                        <li><span class="icon">&#9790;&#65039;</span><div><strong>Ramadan mode</strong><span>Automatic detection, Sehri and Iftar times</span></div></li>
-                        <li><span class="icon">&#128204;</span><div><strong>Prayer times</strong><span>Accurate times for your location</span></div></li>
-                        <li><span class="icon">&#128203;</span><div><strong>Qada and voluntary fasting</strong><span>Track Sunnah and makeup fasts</span></div></li>
-                        <li><span class="icon">&#128167;</span><div><strong>Water tracking</strong><span>Log from the app or Live Activity</span></div></li>
-                        <li><span class="icon">&#128293;</span><div><strong>Streaks and fasting history</strong><span>Complete record of every fast</span></div></li>
-                        <li><span class="icon">&#127963;</span><div><strong>Live Activity and Dynamic Island</strong><span>Timer and progress on your Lock Screen</span></div></li>
-                        <li><span class="icon">&#9729;&#65039;</span><div><strong>iCloud sync</strong><span>Fasting history across your Apple devices</span></div></li>
-                    </ul>
-                </div>
-                <div class="fp-block premium">
-                    <h3><span class="gradient-text">HonestFast Premium</span></h3>
-                    <p class="fp-sub">Everything in Free, plus deeper analysis:</p>
-                    <ul class="fp-list">
-                        <li><span class="icon">&#128200;</span><div><strong>Fasting trends and heatmaps</strong><span>See your fasting patterns over weeks and months</span></div></li>
-                        <li><span class="icon">&#128202;</span><div><strong>Detailed fasting analytics</strong><span>Fasting breakdowns and metabolic stage analytics</span></div></li>
-                        <li><span class="icon">&#127919;</span><div><strong>Plan performance insights</strong><span>Which fasting plans work best for you</span></div></li>
-                        <li><span class="icon">&#9881;&#65039;</span><div><strong>Custom fasting plans</strong><span>Create any plan from 10 to 48 hours</span></div></li>
-                    </ul>
-                    <div class="fp-note">
-                        <p>Whether you practice <strong>intermittent fasting, 16:8, OMAD, Ramadan fasting, Sunnah fasting, or voluntary fasting</strong>, HonestFast gives you the tools to track your fast, understand your progress, and stay consistent.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="section-sm">
-        <div class="container">
-            <div class="cta reveal">
-                <h2>Fast with purpose</h2>
-                <p>Download HonestFast free on the App Store. Intermittent fasting, Ramadan mode, Sunnah fasting, and more - all in one app.</p>
-                <div style="display:flex;justify-content:center;margin:8px 0 28px;">
-                    <div class="qr">
-                        <img src="/honestfast/appstore-qr.svg" alt="Scan to download HonestFast: Fasting Tracker on the App Store">
-                        <span>Scan with your iPhone camera</span>
-                    </div>
-                </div>
-                <div class="hero-cta">
-                    <a href="https://apps.apple.com/us/app/honest-fast-track-your-fasts/id6786001645" class="btn btn-white">Download on App Store</a>
-                    <a href="/honestfast/support/" class="btn btn-on-dark">Support &amp; FAQ</a>
-                </div>
-                <div style="margin-top:28px;"><span class="review-note">&#10003; Status: Live on the App Store</span></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-top">
@@ -597,36 +330,100 @@
                 </div>
                 <div class="footer-col">
                     <h4>HonestFast</h4>
-                    <a href="/honestfast/">Overview</a>
-                    <a href="/honestfast/#features">Features</a>
-                    <a href="/honestfast/#ramadan">Ramadan</a>
-                    <a href="/honestfast/#pricing">Pricing</a>
-                    <a href="/honestfast/support/">Support &amp; FAQ</a>
+                    <a href="/honestfast/">App</a>
+                    <a href="/honestfast/support/">Support</a>
+                    <a href="/honestfast/privacy/">Privacy</a>
+                    <a href="/honestfast/terms/">Terms</a>
                 </div>
                 <div class="footer-col">
-                    <h4>Legal</h4>
-                    <a href="/honestfast/privacy/">Privacy Policy</a>
-                    <a href="/honestfast/terms/">Terms of Service</a>
-                </div>
-                <div class="footer-col">
-                    <h4>More apps</h4>
-                    <a href="/vow/">Vow</a>
+                    <h4>Apps</h4>
+                    <a href="/">All apps</a>
                     <a href="/zakatbook/">Zakat Book</a>
                     <a href="/pillvault/">PillVault</a>
-                    <a href="/">All apps</a>
+                    <a href="/vow/">Vow</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="/">Home</a>
+                    <a href="mailto:lynxapps.contact@gmail.com">Contact</a>
                 </div>
             </div>
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
-                <span>
-                    <a href="/honestfast/privacy/">Privacy</a> &nbsp;&#183;&nbsp;
-                    <a href="/honestfast/terms/">Terms</a> &nbsp;&#183;&nbsp;
-                    <a href="/honestfast/support/">Support</a>
-                </span>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
+                <span>The people shown in the app pictures are examples.</span>
             </div>
         </div>
     </footer>
 
     <script src="/assets/js/lynx.js"></script>
+    <script>
+    // The moon: 0 is Fajr, 1 is Iftar. Same geometry as MoonView in the app.
+    (function () {
+        var slider = document.getElementById('fast-time'), lit = document.getElementById('lit');
+        var left = document.getElementById('left'), until = document.getElementById('until');
+        var total = +slider.max;
+        function draw(m) {
+            var p = m / total, r = 200, b = r * (1 - 2 * p), k = .5522847498, rest = Math.round(total - m);
+            lit.setAttribute('d', 'M200 -40H440V440H200V400C' + (200 + b * k) + ' 400 ' + (200 + b) + ' ' + (200 + r * k) + ' ' + (200 + b) + ' 200C' + (200 + b) + ' ' + (200 - r * k) + ' ' + (200 + b * k) + ' 0 200 0Z');
+            slider.style.setProperty('--fill', p * 100 + '%');
+            until.textContent = rest ? 'Until Iftar' : 'Iftar';
+            left.textContent = rest ? Math.floor(rest / 60) + 'h ' + (rest % 60) + 'm' : 'Time to eat';
+            slider.setAttribute('aria-valuetext', rest ? Math.floor(rest / 60) + ' hours ' + (rest % 60) + ' minutes until Iftar' : 'Iftar. The moon is full');
+        }
+        var touched = false, goal = 569;
+        slider.addEventListener('input', function () { touched = true; draw(+slider.value); });
+        slider.value = goal;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(goal); return; }
+        var start;
+        requestAnimationFrame(function step(t) {
+            if (touched) return;
+            start = start || t;
+            var x = Math.min((t - start) / 1800, 1), m = goal * (1 - Math.pow(1 - x, 3));
+            slider.value = m; draw(m);
+            if (x < 1) requestAnimationFrame(step);
+        });
+    })();
+
+    // The Qada plan, by the app's rules (QadaPlan.swift): no Ramadan and no day when fasting is forbidden.
+    (function () {
+        var form = document.getElementById('planner'), owed = document.getElementById('owed');
+        var label = document.getElementById('done-label'), date = document.getElementById('done-date'), hijri = document.getElementById('done-hijri');
+        var parts, full, plain = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+        try {
+            parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' });
+            full = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+            if (parts.resolvedOptions().calendar !== 'islamic-umalqura') throw 0;
+        } catch (e) { form.hidden = true; return; }
+        function islamic(d) {
+            var o = {};
+            parts.formatToParts(d).forEach(function (p) { o[p.type] = parseInt(p.value, 10); });
+            return o;
+        }
+        function plan() {
+            var count = Math.min(Math.max(parseInt(owed.value, 10) || 0, 0), 999);
+            var days = [].map.call(form.querySelectorAll('.hf-week input:checked'), function (i) { return +i.value; });
+            if (!count || !days.length) {
+                label.textContent = count ? 'Choose at least one day' : 'How many fasts do you owe?';
+                date.textContent = ''; hijri.textContent = '';
+                return;
+            }
+            var now = new Date(), d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+            var metRamadan = false, found = 0;
+            while (found < count) {
+                d.setUTCDate(d.getUTCDate() + 1);
+                if (days.indexOf(d.getUTCDay()) < 0) continue;
+                var h = islamic(d);
+                if (h.month === 9) { metRamadan = true; continue; }
+                if ((h.month === 10 && h.day === 1) || (h.month === 12 && h.day >= 10 && h.day <= 13)) continue;
+                found++;
+            }
+            label.textContent = "You'll be done by";
+            date.textContent = plain.format(d);
+            hijri.textContent = full.format(d) + (metRamadan ? '' : '. All done before Ramadan begins.');
+        }
+        form.addEventListener('input', plan);
+        plan();
+    })();
+    </script>
 </body>
 </html>

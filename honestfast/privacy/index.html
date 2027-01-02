@@ -3,24 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - HonestFast: Fasting Tracker</title>
-    <meta name="description" content="Privacy Policy for HonestFast: Fasting Tracker by LynxApps. Learn how we handle your fasting data, health information, and prayer time location.">
+    <title>Privacy Policy - HonestFast</title>
+    <meta name="description" content="What HonestFast stores on your device and in your iCloud, what it sends to Firebase, and how to delete your data.">
     <link rel="canonical" href="https://khsalman.github.io/honestfast/privacy/">
     <link rel="icon" type="image/svg+xml" href="/svg/lynxapps-favicon-16.svg">
     <link rel="stylesheet" href="/assets/css/lynx.css">
+    <link rel="stylesheet" href="/honestfast/hf.css?v=1">
     <script>/* Enables reveal-on-scroll hiding before first paint; keep in <head>. See CLAUDE.md. */document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="hf">
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container">
             <a href="/" class="brand"><img src="/svg/lynxapp-logo.png" alt="LynxApps"></a>
             <button class="nav-toggle" aria-label="Menu">☰</button>
             <nav class="nav">
-                <a href="/honestfast/" class="muted">← Honest Fast</a>
+                <a href="/honestfast/" class="muted">← HonestFast</a>
                 <a href="/honestfast/terms/">Terms</a>
                 <a href="/honestfast/support/">Support</a>
-                <a href="mailto:lynxapps.contact@gmail.com" class="nav-cta">Contact</a>
+                <a href="https://apps.apple.com/app/id6786001645" class="nav-cta" target="_blank" rel="noopener">Download</a>
             </nav>
         </div>
     </header>
@@ -28,129 +29,112 @@
     <section class="doc-hero">
         <div class="container-doc">
             <div class="breadcrumb">
-                <a href="/">LynxApps</a><span>/</span><a href="/honestfast/">Honest Fast</a><span>/</span><span>Privacy Policy</span>
+                <a href="/">LynxApps</a><span>/</span><a href="/honestfast/">HonestFast</a><span>/</span><span>Privacy Policy</span>
             </div>
             <h1>Privacy Policy</h1>
-            <p class="updated">Last updated: July 2026</p>
+            <p class="updated">Last updated: January 3, 2027</p>
         </div>
     </section>
 
     <main id="main" class="doc-body">
         <div class="container-doc">
             <div class="callout">
-                <p><strong>Your privacy matters.</strong> Honest Fast is designed to keep your fasting data entirely on your device. We don't collect, store, or share your personal health information.</p>
+                <p><strong>Your fasting journal is yours.</strong> It's saved on your device and, if you use iCloud, in your own iCloud account. We can't see it. We do receive usage events and crash reports, including the type of fast you start. Section 6 lists them.</p>
             </div>
 
-            <h2>1. Data We Don't Collect</h2>
-            <p>Honest Fast does not:</p>
+            <h2>1. The Short Version</h2>
             <ul>
-                <li>Collect or send your fasting logs to any server</li>
-                <li>Collect your location (except for optional Ramadan prayer time calculations stored locally)</li>
-                <li>Use analytics or tracking software</li>
-                <li>Create or require user accounts</li>
-                <li>Sell or share your data with third parties</li>
-                <li>Serve advertisements or behavioral tracking</li>
+                <li>There is no account, and we don't ask for your email</li>
+                <li>Your journal, your family's names and photos, and your location are never sent to us</li>
+                <li>There are no ads, and we don't track you across other apps or websites</li>
+                <li>We do collect usage events and crash reports through Google Firebase, described in section 6</li>
+                <li>We do not sell your personal information</li>
+            </ul>
+            <p>This policy describes version 7.0 and later. Section 7 explains what is different in earlier versions.</p>
+
+            <h2>2. What Is Stored, and Where</h2>
+            <p><strong>On your device, and in your own iCloud if you are signed in:</strong></p>
+            <ul>
+                <li><strong>Your journal:</strong> start and end times, the type of fast, and how you felt if you rate it</li>
+                <li><strong>Family:</strong> the names, relations and photos you add, and the days you mark for young children</li>
+                <li><strong>The current fast, your plan and your water count</strong></li>
+            </ul>
+            <p><strong>On your device:</strong></p>
+            <ul>
+                <li>The Ramadan days you mark, your count of Qada fasts and your Qada plan</li>
+                <li>Saved duas, your own name for cards, and your settings and reminders</li>
+                <li>Your last location or chosen city</li>
+            </ul>
+            <p>Your iCloud data is held by Apple in your private account, under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>. LynxApps has no access to it. What is on your device may also be part of your device backups.</p>
+
+            <h2>3. Family and Children</h2>
+            <p>A parent can mark the days a young child fasts and add a name and a photo. This stays on your devices and in your own iCloud, and is never sent to us. We only receive an event that says a family member was added, without a name, age or relation.</p>
+            <p>The app keeps no fasting days for older children and adults in your family. A card is shared only when you choose to share it.</p>
+            <p>HonestFast is not directed to children under 13, and we do not knowingly collect personal information from them.</p>
+
+            <h2>4. Location</h2>
+            <p>Location is optional. You can choose a city instead. If you allow it, your location is used for prayer times, Suhoor, Iftar and the direction of the Qibla.</p>
+            <ul>
+                <li>The times and the direction are worked out on your device</li>
+                <li>Your last location is saved on your device, so the times are ready when you open the app</li>
+                <li>The app asks Apple for the name and time zone of the place, which means sending Apple its coordinates</li>
+                <li>Your location is never sent to LynxApps or to Google by the app</li>
             </ul>
 
-            <h2>2. Data Stored on Your Device</h2>
-            <p>All data is stored locally on your device using CoreData and UserDefaults:</p>
+            <h2>5. Apple Health and Other Permissions</h2>
             <ul>
-                <li><strong>Fasting logs:</strong> Start time, duration, plan type, metabolic stage data - stored on your device only</li>
-                <li><strong>Water intake:</strong> Daily glass count per date - stored in app-group UserDefaults for widget access</li>
-                <li><strong>Preferences:</strong> Chosen fasting plans, notification settings, Ramadan city selection - stored locally</li>
-                <li><strong>Health data:</strong> Body weight from Apple Health (if you connect) - never leaves your device, only used for personal insights</li>
+                <li><strong>Apple Health (optional):</strong> to show your weight and save the weight you log. It is read and written on your device, and is never sent to us or used for advertising</li>
+                <li><strong>Notifications (optional):</strong> for fasts, Suhoor, Iftar, prayers and the days you ask about. They are scheduled on your device and never say which kind of fast it is</li>
+                <li><strong>Photos (optional):</strong> to save cards you make</li>
+            </ul>
+            <p>You can change these at any time in your device settings. HonestFast does not ask for permission to track you.</p>
+
+            <h2>6. Analytics and Crash Reports</h2>
+            <p>HonestFast uses two Google services, Firebase Analytics and Firebase Crashlytics, to show us which features are used and what goes wrong. They receive:</p>
+            <ul>
+                <li><strong>Fasting events:</strong> that a fast was started, ended or canceled, its length, whether it reached its goal, and its type. For an Islamic fast, the type is only "islamic" or "qada". If you gave the fast a name of your own, the name is not sent</li>
+                <li><strong>Other usage events:</strong> such as finishing the introduction, choosing a plan, adding a family member, sharing a card, opening a notification or opening the Premium screen</li>
+                <li><strong>Purchase events:</strong> which product was bought or restored, and whether you have Premium. Never your payment details</li>
+                <li><strong>Device information:</strong> such as device model, system version, language and a random ID for this installation of the app</li>
+                <li><strong>General location:</strong> Google estimates your country or city from your IP address. It does not get the location the app uses for prayer times</li>
+                <li><strong>Crash reports:</strong> the state of the app and device when something failed</li>
+            </ul>
+            <p>A fast's type can say something about your religion or your health. We don't link these events to your name, and we use them only to improve the app. Google processes this data as described in <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Privacy and Security in Firebase</a>. There is no switch for this in the app. Deleting HonestFast stops it.</p>
+
+            <h2>7. Advertising and Tracking</h2>
+            <p><strong>Version 7.0 and later:</strong> HonestFast shows no ads, contains no advertising services and does not track you.</p>
+            <p><strong>Version 6.0 and earlier:</strong> people without Premium may see ads from Google AdMob. AdMob may use your device's advertising ID, only if you allow tracking when iOS asks, and other device information as described in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google's policy</a>. Update to the latest version to remove the ads.</p>
+
+            <h2>8. Purchases</h2>
+            <p>Apple handles all payments for HonestFast Premium. We never see your card or billing details. Subscriptions are managed in your Apple Account settings.</p>
+
+            <h2>9. Keeping and Deleting Data</h2>
+            <ul>
+                <li><strong>One fast:</strong> swipe it in the Journal and tap Delete</li>
+                <li><strong>Every fast:</strong> Settings, then Clear all history. This removes them from your iCloud too</li>
+                <li><strong>A family member:</strong> use the menu on their row, then Remove from family. This removes their photo and days on all your devices</li>
+                <li><strong>Everything on a device:</strong> delete the app</li>
+                <li><strong>What is left in iCloud:</strong> in your device settings, open your name, then iCloud, then the storage settings, choose HonestFast and delete its data</li>
+                <li><strong>Apple Health:</strong> weights you logged stay in Health until you delete them there</li>
+                <li><strong>Analytics and crash data:</strong> kept by Google for a limited time and then deleted</li>
             </ul>
 
-            <h2>3. Apple Health Integration (Optional)</h2>
-            <p>If you choose to connect Apple Health:</p>
-            <ul>
-                <li>Honest Fast requests permission to read body weight from Apple Health</li>
-                <li>Weight data is read locally and never transmitted, stored, or shared</li>
-                <li>You can disconnect Apple Health at any time via Settings → Health</li>
-                <li>All data remains encrypted within Apple's Health framework on your device</li>
-            </ul>
+            <h2>10. Security</h2>
+            <p>HonestFast's data is stored in the app's own protected area on your device, where other apps can't read it. Its widgets and Lock Screen timer share only the current fast and your water count. "Hide my fasting days" keeps your record out of sight, but it is not a lock.</p>
 
-            <h2>4. Location & Prayer Times (Ramadan Mode)</h2>
-            <p>For Ramadan prayer time calculations:</p>
-            <ul>
-                <li><strong>Manual city selection:</strong> Your chosen city is stored in the app - never sent anywhere</li>
-                <li><strong>GPS location (optional):</strong> If you enable location access, Honest Fast uses GPS to reverse-geocode your location to a timezone for accurate local prayer times - location data is never stored or transmitted</li>
-                <li>Prayer time calculations are performed entirely on your device using the Muslim World League astronomical method</li>
-                <li>Timezone info is derived locally from your device or GPS coordinates - never shared with servers</li>
-            </ul>
+            <h2>11. Your Rights</h2>
+            <p>Depending on where you live, for example under GDPR or CCPA, you may have the right to access, delete or object to the use of your personal data. Your journal is on your device and in your iCloud, where you can see and delete it yourself. For anything else, email us. Because our analytics are not linked to your name, we may not be able to tell which records came from you.</p>
 
-            <h2>5. App Permissions</h2>
-            <p>Honest Fast may request:</p>
-            <ul>
-                <li><strong>Notifications:</strong> To send fasting reminders and Ramadan prayer time alerts - fully under your control via iOS settings</li>
-                <li><strong>Location:</strong> To determine your timezone for accurate Ramadan prayer times - only used locally, never stored or transmitted</li>
-                <li><strong>Health:</strong> To read/write body weight from Apple Health if you choose to connect - only with your explicit permission</li>
-            </ul>
-
-            <h2>6. Live Activities & Widgets</h2>
-            <p>Lock screen and home screen widgets:</p>
-            <ul>
-                <li>Access fasting state via app-group UserDefaults</li>
-                <li>Display real-time timer and water count</li>
-                <li>All data remains on your device and shared container</li>
-                <li>No data is sent to Apple or any third party</li>
-            </ul>
-
-            <h2>7. Data Deletion</h2>
-            <p>Your data is yours. To delete your Honest Fast data:</p>
-            <ul>
-                <li>Delete the app from your device - all local data is automatically removed</li>
-                <li>Or use Settings → Apps → Honest Fast → Delete App & Data</li>
-                <li>Your Apple Health data remains in the Health app and is not affected</li>
-            </ul>
-
-            <h2>8. Security</h2>
-            <p>Honest Fast uses:</p>
-            <ul>
-                <li>iOS native storage (CoreData) with automatic device encryption</li>
-                <li>App groups for widget/Live Activity data sharing with the same encryption</li>
-                <li>No network transmission of any health or personal data</li>
-                <li>No external servers or cloud sync (all offline-first)</li>
-            </ul>
-
-            <h2>9. Third-Party Services</h2>
-            <p>Honest Fast uses:</p>
-            <ul>
-                <li><strong>Apple App Store:</strong> For app distribution and in-app purchases only (handled by Apple's secure payment system)</li>
-                <li><strong>Apple Health:</strong> If you choose to connect - managed via iOS's native Health framework</li>
-                <li><strong>Apple's Geocoding (CLGeocoder):</strong> For optional GPS location reverse-geocoding to timezone - local-only operation, not stored</li>
-            </ul>
-
-            <h2>10. Children's Privacy</h2>
-            <p>Honest Fast is not directed to children under 13. We do not knowingly collect data from children under 13. Parents: if your child has used Honest Fast, contact us to request deletion.</p>
-
-            <h2>11. Changes to This Policy</h2>
-            <p>We may update this policy over time. Changes will be posted here with an updated "Last updated" date. Continued use means acceptance of changes.</p>
-
-            <h2>12. Your Rights (GDPR / CCPA / LGPD)</h2>
-            <p>Since Honest Fast stores all data locally on your device with no server-side collection:</p>
-            <ul>
-                <li><strong>Access:</strong> All your data is on your device; export via device backup or manual review</li>
-                <li><strong>Deletion:</strong> Delete the app to remove all data</li>
-                <li><strong>No data sale:</strong> We don't collect data to sell; GDPR/CCPA/LGPD safeguards are built-in by design</li>
-                <li><strong>Portability:</strong> Your fasting history is stored in standard iOS formats; you can export manually</li>
-            </ul>
+            <h2>12. Changes to This Policy</h2>
+            <p>We may update this policy from time to time. We will change the "Last updated" date above when we do.</p>
 
             <h2>13. Contact</h2>
-            <p>Questions about privacy? Contact us:</p>
-            <ul>
-                <li><strong>Email:</strong> <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a></li>
-                <li><strong>Response time:</strong> within 2–3 business days</li>
-            </ul>
-
-            <div class="callout callout-warn">
-                <p><strong>Privacy is our default.</strong> Honest Fast is built on the principle that your health data is yours alone. We don't monetize your data, and we've designed the app to require no servers, no accounts, and no transmission of personal information. That's not a feature - it's the foundation.</p>
-            </div>
+            <p>Email <a href="mailto:lynxapps.contact@gmail.com">lynxapps.contact@gmail.com</a>. We usually reply within 2-3 business days.</p>
 
             <div class="doc-contact">
                 <h2>Questions about your privacy?</h2>
-                <p>We're committed to transparent privacy practices. If anything is unclear, reach out.</p>
-                <a href="mailto:lynxapps.contact@gmail.com" class="btn btn-white">Contact our team</a>
+                <p>We're happy to clarify anything in plain language.</p>
+                <a href="mailto:lynxapps.contact@gmail.com?subject=HonestFast%20privacy" class="btn btn-white">Contact our team</a>
             </div>
         </div>
     </main>
@@ -158,9 +142,9 @@
     <footer class="site-footer">
         <div class="container">
             <div class="footer-bottom">
-                <span>&copy; 2026 LynxApps. All rights reserved.</span>
+                <span>&copy; 2027 LynxApps. All rights reserved.</span>
                 <span>
-                    <a href="/honestfast/">Honest Fast</a> &nbsp;·&nbsp;
+                    <a href="/honestfast/">HonestFast</a> &nbsp;·&nbsp;
                     <a href="/honestfast/terms/">Terms</a> &nbsp;·&nbsp;
                     <a href="/honestfast/support/">Support</a>
                 </span>

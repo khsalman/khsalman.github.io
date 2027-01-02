@@ -33,7 +33,7 @@ The skip link targets `#main`: use `<main id="main">` when the page has one. Lan
 | `vow` | Vow | ✅ Live | https://apps.apple.com/us/app/vow-commitment-tracker/id6777075479 |
 | `inspectkit` | InspectKit: Inspection Reports | ✅ Live | https://apps.apple.com/us/app/inspectkit-inspection-reports/id6782454914 |
 | `reefdose` | ReefDose | ✅ Live | https://apps.apple.com/us/app/reefdose-dosing-calculator/id6782320223 |
-| `honestfast` | Honest Fast | ✅ Live | https://apps.apple.com/us/app/honest-fast-track-your-fasts/id6786001645 |
+| `honestfast` | HonestFast (HonestFast: Ramadan Fasting on the App Store from 7.0) | ✅ Live | https://apps.apple.com/app/id6786001645 |
 | `homelogbook` | Home Logbook | ✅ Live | https://apps.apple.com/us/app/home-logbook/id6786788852 |
 | `renewaldesk` | RenewalDesk | ✅ Live | https://apps.apple.com/pk/app/renewaldesk/id6787748262 |
 | `closingdesk` | ClosingDesk (ClosingDesk Commission Tracker on the App Store) | ✅ Live | https://apps.apple.com/us/app/closingdesk-commission-tracker/id6787710712 |
@@ -77,7 +77,7 @@ Each app gets a `data-theme="<key>"` attribute on `<html>`, which maps to CSS va
 [data-theme="orvia"]       { --g1:#5856D6; --g2:#A855F7; --accent:#5856D6; --accent-soft:#F1F0FE; --accent-border:#D9D6FB; }
 [data-theme="subguard"]    { --g1:#10b981; --g2:#0d9488; --accent:#059669; --accent-soft:#ecfdf5; --accent-border:#a7f3d0; }
 [data-theme="reefdose"]    { --g1:#0891b2; --g2:#06b6d4; --accent:#0284c7; --accent-soft:#cffafe; --accent-border:#a5f3fc; }
-[data-theme="honestfast"]  { --g1:#f97316; --g2:#d4a017; --accent:#ea7317; --accent-soft:#fff7ed; --accent-border:#fed7aa; }
+[data-theme="honestfast"]  { --g1:#0F1833; --g2:#2B3F7C; --accent:#2B3F7C; --accent-soft:#EEF1FA; --accent-border:#C9D2EC; }
 [data-theme="homelogbook"] { --g1:#2E75B6; --g2:#1e9de0; --accent:#2E75B6; --accent-soft:#eff6ff; --accent-border:#bfdbfe; }
 [data-theme="closingdesk"] { --g1:#1B2345; --g2:#2d4a7a; --accent:#f2b841; --accent-soft:#fffbeb; --accent-border:#fde68a; }
 [data-theme="renewaldesk"] { --g1:#4F46E5; --g2:#5956F2; --accent:#5956F2; --accent-soft:#EEF2FF; --accent-border:#C7D2FE; }
@@ -137,6 +137,14 @@ All ChatTale pages load `chattale/ct.css` after `lynx.css` (`<body class="ct">`)
 The pages describe 3.0: one free story with everything open, 3 questions per chat, no ads. They also say what differs in 2.0 (ads, locked cards). Keep those notes, above all in the privacy policy, while people may still use 2.0. Limits are in `FreeTier` in the ChatTale repo. Don't write prices.
 
 Messages are saved on the device (left out of backups), so never say that only results are saved. The app sends Firebase Analytics events and crash reports, so never claim "no data collection". Use the region-free App Store link (`apps.apple.com/app/id6813243920`).
+
+## HonestFast (`honestfast/`)
+
+All HonestFast pages load `honestfast/hf.css` after `lynx.css` (`<body class="hf">`). The look follows the 7.0 app: a fast fills a moon, night blues, moonlight yellow and New York serif headlines (the system font on Apple devices, Georgia elsewhere). No orange. `screens/` and `icon.webp` are cut from `AppStore Screenshots/Source/raw/` and the app icon in the HonestFast repo, so replace them from there when the app changes. Don't use its `lock.png`: it shows a fast's name, which 7.0 hides on the Lock Screen. `HF-Icon.png` and `assets/home/icon-honestfast-android.webp` are the older icon that the Android pages and homepage row still use: do not delete them.
+
+The Qada planner on the landing page follows `QadaPlan.swift` and `FastingDays.isForbidden` in the app: no Ramadan, 1 Shawwal or 10 to 13 Dhul Hijjah. Keep them in step.
+
+The pages describe 7.0. Limits are in `PlanAccess.swift`. Never suggest that an Islamic fast needs Premium, and never show or hint at the missed fasts of adults or older children. Any dua on the site must be one from the app, copied with its reference. Keep the notes about ads in 6.0 in the privacy policy and terms while people may still use it. The app sends Firebase events that include the type of fast, so never claim "no data collection". Don't write prices.
 
 ## Adding a new app
 
